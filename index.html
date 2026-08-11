@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY PAGE</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #111;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: min(920px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  header {
+    padding: 80px 0 55px;
+    border-bottom: 1px solid #111;
+  }
+
+  .site-title {
+    margin: 0 0 8px;
+    font-size: clamp(34px, 7vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .intro {
+    margin: 0;
+    color: #555;
+    font-size: 15px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+  }
+
+  nav a, .link-button {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #111;
+    background: #fff;
+    font-size: 13px;
+    transition: .2s;
+  }
+
+  nav a:hover, .link-button:hover {
+    background: #111;
+    color: #fff;
+  }
+
+  section {
+    padding: 65px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .section-title {
+    margin: 0 0 28px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .about-text {
+    max-width: 650px;
+    font-size: 16px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .banner-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .banner {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #111;
+    background: #f7f7f7;
+    aspect-ratio: 4 / 1;
+  }
+
+  .banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: opacity .2s;
+  }
+
+  .banner:hover img { opacity: .72; }
+
+  footer {
+    padding: 35px 0 60px;
+    color: #777;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { width: min(100% - 28px, 920px); }
+    header { padding: 55px 0 40px; }
+    section { padding: 45px 0; }
+    .banner-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <!-- 사이트 이름을 바꾸세요 -->
+    <h1 class="site-title">YOUR NAME</h1>
+
+    <!-- 한 줄 소개를 바꾸세요 -->
+    <p class="intro">welcome to my personal page.</p>
+
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#links">LINKS</a>
+      <a href="#friends">BANNERS</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="about">
+      <h2 class="section-title">ABOUT</h2>
+
+      <!-- 자기소개를 바꾸세요 -->
+      <div class="about-text">
+        안녕하세요. 여기에 자기소개를 작성하세요.<br>
+        좋아하는 것, 활동, SNS 등을 자유롭게 적을 수 있습니다.
+      </div>
+    </section>
+
+    <section id="links">
+      <h2 class="section-title">LINKS</h2>
+
+      <div class="links">
+        <!-- 아래 href에 원하는 홈페이지 주소를 넣으세요 -->
+        <a class="link-button" href="https://feather.com" target="_blank" rel="noopener noreferrer">FEATHER</a>
+        <a class="link-button" href="https://toshiyuki.com" target="_blank" rel="noopener noreferrer">TOSHIYUKI</a>
+
+        <!-- 필요하면 아래처럼 링크를 계속 추가하세요 -->
+        <!--
+        <a class="link-button" href="https://example.com" target="_blank">MY LINK</a>
+        -->
+      </div>
+    </section>
+
+    <section id="friends">
+      <h2 class="section-title">BANNERS</h2>
+
+      <div class="banner-list">
+
+        <!--
+          배너를 넣으려면:
+          1. banner.jpg를 이 HTML 파일과 같은 폴더에 넣고
+          2. src="banner.jpg"로 바꾸세요.
+          3. href에 배너를 눌렀을 때 이동할 주소를 넣으세요.
+        -->
+
+        <a class="banner" href="https://feather.com" target="_blank" rel="noopener noreferrer">
+          <img src="banner-feather.jpg" alt="FEATHER">
+        </a>
+
+        <a class="banner" href="https://toshiyuki.com" target="_blank" rel="noopener noreferrer">
+          <img src="banner-toshiyuki.jpg" alt="TOSHIYUKI">
+        </a>
+
+        <!-- 배너를 추가하려면 이 블록을 복사하세요.
+        <a class="banner" href="https://example.com" target="_blank" rel="noopener noreferrer">
+          <img src="banner-example.jpg" alt="EXAMPLE">
+        </a>
+        -->
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 YOUR NAME
+  </footer>
+
+</div>
+</body>
+</html>
