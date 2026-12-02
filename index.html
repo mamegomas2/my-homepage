@@ -2,207 +2,159 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY PAGE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday</title>
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #fff;
-    color: #111;
-    font-family: Arial, "Noto Sans KR", sans-serif;
-    line-height: 1.6;
-  }
-  a { color: inherit; text-decoration: none; }
+:root{
+  --bg:#fafaf9;
+  --ink:#111;
+  --line:rgba(95,95,95,.42);
+  --red:#e5484d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+  -webkit-text-size-adjust:100%}
 
-  .wrap {
-    width: min(920px, calc(100% - 40px));
-    margin: 0 auto;
-  }
+/* ---------- 비밀번호 화면 ---------- */
+.gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:var(--bg);z-index:10;transition:opacity .5s ease,transform .5s ease}
+.gate.hide{opacity:0;transform:scale(.98);pointer-events:none}
+.gate-box{display:flex;flex-direction:column;gap:14px}
+.gate-label{width:190px;text-align:center;padding-left:2.2px;font-size:9px;font-weight:500;letter-spacing:2.2px;opacity:.42}
+.gate-row{display:flex;align-items:center;gap:8px}
+.gate-input{width:190px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  font-size:16px;letter-spacing:3px;color:var(--ink);outline:none;text-align:center;
+  transition:border-color .2s ease}
+.gate-input::placeholder{letter-spacing:1px;font-size:13px;color:rgba(0,0,0,.28)}
+.gate-input:focus{border-color:rgba(17,17,17,.7)}
+.gate-input.error,.gate-input.error:focus{border-color:var(--red)}
+.gate-input.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+.gate-btn{height:44px;padding:0 16px;border:none;border-radius:6px;background:var(--ink);color:#fff;
+  font-size:13px;font-weight:600;letter-spacing:.5px;cursor:pointer;transition:transform .15s ease,opacity .15s ease}
+.gate-btn:active{transform:scale(.96);opacity:.85}
 
-  header {
-    padding: 80px 0 55px;
-    border-bottom: 1px solid #111;
-  }
+/* ---------- 스마트폰 ---------- */
+.stage{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--bg)}
+.stage.show{display:flex;animation:stageIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes stageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-  .site-title {
-    margin: 0 0 8px;
-    font-size: clamp(34px, 7vw, 64px);
-    font-weight: 800;
-    letter-spacing: -0.05em;
-  }
+/* 폰 디자인 기준 크기 300x620, 화면에 맞춰 JS가 scale 조절 */
+.phone-fit{width:300px;height:620px;flex:0 0 auto;transform-origin:center center}
+.phone{position:relative;width:300px;height:620px;border-radius:48px;background:#16161a;padding:9px;
+  box-shadow:0 0 0 1.5px #3a3a40,0 0 0 3px #0c0c0e,0 24px 50px rgba(0,0,0,.2),0 8px 18px rgba(0,0,0,.12)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:#2b2b30;border-radius:2px}
+.phone::before{left:-4px;top:110px;height:44px;box-shadow:0 60px 0 #2b2b30}
+.phone::after{right:-4px;top:140px;height:66px}
 
-  .intro {
-    margin: 0;
-    color: #555;
-    font-size: 15px;
-  }
+.screen{position:relative;width:100%;height:100%;border-radius:39px;overflow:hidden;
+  background:linear-gradient(165deg,#fdf6f1 0%,#f6e9ee 55%,#ece6f3 100%);
+  display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+.notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:112px;height:26px;background:#16161a;
+  border-radius:0 0 17px 17px;z-index:50}
+.notch::before{content:"";position:absolute;left:30px;top:9px;width:38px;height:5px;border-radius:3px;background:#2a2a2f}
+.notch::after{content:"";position:absolute;right:24px;top:8px;width:7px;height:7px;border-radius:50%;background:#1c2233}
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 30px;
-  }
+.statusbar{position:relative;z-index:40;flex:0 0 auto;height:40px;padding:0 24px;display:flex;align-items:center;
+  justify-content:space-between;font-size:12px;font-weight:600;color:#1a1a1a}
+.sb-right{display:flex;align-items:center;gap:5px}
+.sb-right svg{display:block}
 
-  nav a, .link-button {
-    display: inline-block;
-    padding: 8px 15px;
-    border: 1px solid #111;
-    background: #fff;
-    font-size: 13px;
-    transition: .2s;
-  }
+/* 앱이 들어갈 홈 화면 영역 */
+.home{position:relative;flex:1;min-height:0;padding:14px 18px 0;overflow:hidden}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:18px;column-gap:10px;justify-items:center;align-content:start}
+/* 앱 아이콘 규격 (나중에 추가용)
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.app-icon{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.app-name{font-size:9.5px;color:#222} */
 
-  nav a:hover, .link-button:hover {
-    background: #111;
-    color: #fff;
-  }
-
-  section {
-    padding: 65px 0;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .section-title {
-    margin: 0 0 28px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-
-  .about-text {
-    max-width: 650px;
-    font-size: 16px;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 25px;
-  }
-
-  .banner-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .banner {
-    display: block;
-    overflow: hidden;
-    border: 1px solid #111;
-    background: #f7f7f7;
-    aspect-ratio: 4 / 1;
-  }
-
-  .banner img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    transition: opacity .2s;
-  }
-
-  .banner:hover img { opacity: .72; }
-
-  footer {
-    padding: 35px 0 60px;
-    color: #777;
-    font-size: 12px;
-  }
-
-  @media (max-width: 600px) {
-    .wrap { width: min(100% - 28px, 920px); }
-    header { padding: 55px 0 40px; }
-    section { padding: 45px 0; }
-    .banner-list { grid-template-columns: 1fr; }
-  }
+.dock{flex:0 0 auto;margin:0 12px 10px;height:68px;border-radius:24px;background:rgba(255,255,255,.4);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6)}
+.home-indicator{flex:0 0 auto;height:18px;display:flex;align-items:flex-start;justify-content:center}
+.home-indicator::before{content:"";width:98px;height:4px;border-radius:3px;background:rgba(0,0,0,.65)}
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
-  <header>
-    <!-- 사이트 이름을 바꾸세요 -->
-    <h1 class="site-title">YOUR NAME</h1>
+<div class="gate" id="gate"><div class="gate-box">
+  <div class="gate-label">to my ♡</div>
+  <form class="gate-row" id="gateForm" autocomplete="off">
+    <input class="gate-input" id="gateInput" type="password" placeholder="password"
+      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button class="gate-btn" type="submit">확인</button>
+  </form>
+</div></div>
 
-    <!-- 한 줄 소개를 바꾸세요 -->
-    <p class="intro">welcome to my personal page.</p>
-
-    <nav>
-      <a href="#about">ABOUT</a>
-      <a href="#links">LINKS</a>
-      <a href="#friends">BANNERS</a>
-    </nav>
-  </header>
-
-  <main>
-
-    <section id="about">
-      <h2 class="section-title">ABOUT</h2>
-
-      <!-- 자기소개를 바꾸세요 -->
-      <div class="about-text">
-        안녕하세요. 여기에 자기소개를 작성하세요.<br>
-        좋아하는 것, 활동, SNS 등을 자유롭게 적을 수 있습니다.
+<div class="stage" id="stage">
+  <div class="phone-fit" id="phoneFit">
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="notch"></div>
+        <div class="statusbar">
+          <span id="clock">9:41</span>
+          <span class="sb-right">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="#1a1a1a"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.3" y="5" width="3" height="6" rx=".8"/><rect x="8.6" y="2.5" width="3" height="8.5" rx=".8"/><rect x="12.9" y="0" width="3" height="11" rx=".8"/></svg>
+            <svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" fill="none" stroke="#1a1a1a" opacity=".45"/><rect x="2" y="2" width="14" height="7" rx="1.8" fill="#1a1a1a"/><rect x="21.6" y="3.6" width="1.6" height="3.8" rx=".8" fill="#1a1a1a" opacity=".45"/></svg>
+          </span>
+        </div>
+        <div class="home" id="home">
+          <div class="app-grid" id="appGrid"></div>
+        </div>
+        <div class="dock"></div>
+        <div class="home-indicator"></div>
       </div>
-    </section>
-
-    <section id="links">
-      <h2 class="section-title">LINKS</h2>
-
-      <div class="links">
-        <!-- 아래 href에 원하는 홈페이지 주소를 넣으세요 -->
-        <a class="link-button" href="https://feather.com" target="_blank" rel="noopener noreferrer">FEATHER</a>
-        <a class="link-button" href="https://toshiyuki.com" target="_blank" rel="noopener noreferrer">TOSHIYUKI</a>
-
-        <!-- 필요하면 아래처럼 링크를 계속 추가하세요 -->
-        <!--
-        <a class="link-button" href="https://example.com" target="_blank">MY LINK</a>
-        -->
-      </div>
-    </section>
-
-    <section id="friends">
-      <h2 class="section-title">BANNERS</h2>
-
-      <div class="banner-list">
-
-        <!--
-          배너를 넣으려면:
-          1. banner.jpg를 이 HTML 파일과 같은 폴더에 넣고
-          2. src="banner.jpg"로 바꾸세요.
-          3. href에 배너를 눌렀을 때 이동할 주소를 넣으세요.
-        -->
-
-        <a class="banner" href="https://feather.com" target="_blank" rel="noopener noreferrer">
-          <img src="banner-feather.jpg" alt="FEATHER">
-        </a>
-
-        <a class="banner" href="https://toshiyuki.com" target="_blank" rel="noopener noreferrer">
-          <img src="banner-toshiyuki.jpg" alt="TOSHIYUKI">
-        </a>
-
-        <!-- 배너를 추가하려면 이 블록을 복사하세요.
-        <a class="banner" href="https://example.com" target="_blank" rel="noopener noreferrer">
-          <img src="banner-example.jpg" alt="EXAMPLE">
-        </a>
-        -->
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    © 2026 YOUR NAME
-  </footer>
-
+    </div>
+  </div>
 </div>
+
+<script>
+(function(){
+  var PASSWORD = "1216yukishonen";
+  var gate = document.getElementById("gate");
+  var form = document.getElementById("gateForm");
+  var input = document.getElementById("gateInput");
+  var stage = document.getElementById("stage");
+  var fit = document.getElementById("phoneFit");
+
+  /* 비밀번호 확인 */
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(input.value.trim() === PASSWORD){
+      input.blur();
+      gate.classList.add("hide");
+      stage.classList.add("show");
+      fitPhone();
+      setTimeout(function(){ gate.style.display = "none"; }, 520);
+    } else {
+      input.classList.remove("shake");
+      void input.offsetWidth;
+      input.classList.add("error","shake");
+      input.select();
+    }
+  });
+  input.addEventListener("animationend", function(){ input.classList.remove("shake"); });
+  input.addEventListener("input", function(){ input.classList.remove("error"); });
+
+  /* 폰 크기를 화면에 맞춰 축소 */
+  function fitPhone(){
+    var s = Math.min(1, (window.innerHeight - 32) / 620, (window.innerWidth - 32) / 300);
+    fit.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fitPhone);
+
+  /* 상태바 시계 */
+  function tick(){
+    var d = new Date(), h = d.getHours() % 12 || 12, m = ("0" + d.getMinutes()).slice(-2);
+    document.getElementById("clock").textContent = h + ":" + m;
+  }
+  tick(); setInterval(tick, 20000);
+})();
+</script>
 </body>
 </html>
