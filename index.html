@@ -1087,6 +1087,152 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .cc em.hl{background:transparent;color:#e0314b;padding:0 1px}.cc em.mo{background:transparent;color:#9a9aa0}
 .cc{gap:0}
 .ln-tb div[data-lnt="t"] svg{stroke-width:1.45}
+
+.ln-m .bu.lg .tx{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}.ln-m .bu.lg.open .tx{display:block;overflow:visible}
+.ln-m .bu.lg .mr{margin:7px -10px -7px;padding:7px 0;border-top:1px solid #ececee;text-align:center;font-size:10.5px;color:#06c755;cursor:pointer}
+
+.ln-rh .trb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:30px;height:28px;margin-left:6px;border-radius:14px;cursor:pointer;transition:background .2s;padding:0}
+.ln-rh .trb svg{width:25px;height:25px;fill:none;stroke:#111;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ln-rh .trb .hd{fill:#111;stroke-width:.4}
+.ln-rh .trb .ar{transform-box:view-box;transform-origin:12px 12px;animation:lntrw 2.8s ease-in-out infinite}
+.ln-rh .trb.on{background:#fff}.ln-rh .trb.on svg{stroke:#06c755}.ln-rh .trb.on .hd{fill:#06c755}
+.ln-rh .trb.sp .ar{animation:lntr .7s cubic-bezier(.4,0,.2,1),lntrw 2.8s ease-in-out .7s infinite}
+@keyframes lntr{to{transform:rotate(360deg)}}
+@keyframes lntrw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.am{position:absolute;inset:0;z-index:35;background:#fff;color:#111;overflow:hidden;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);font-size:11px;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.am.open{opacity:1;transform:scale(1);pointer-events:auto}
+.am *{box-sizing:border-box}
+.am-main{position:absolute;inset:0 0 0 0;overflow-y:auto;padding:38px 0 130px;scrollbar-width:none}
+.am-main::-webkit-scrollbar{display:none}
+.am-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 4px;min-height:34px}
+.am-hd h1{margin:0;font-size:24px;font-weight:800;letter-spacing:.2px}
+.am-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#c9d3e6,#8ea8cf);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.am-bk{display:inline-flex;align-items:center;gap:3px;color:#fa233b;font-size:12.5px;cursor:pointer;padding:6px 6px 6px 0}
+.am-bk svg{width:8px;height:13px}
+.am-cv{position:relative;border-radius:5px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.18);overflow:hidden}
+.am-cv svg{width:42%;height:42%;opacity:.85}
+.am-cv.s{width:34px;height:34px;border-radius:4px}
+.am-cv.m{width:42px;height:42px;border-radius:5px}
+.am-cv.l{width:132px;height:132px;border-radius:8px;margin:0 auto}
+.am-cv.xl{width:100%;aspect-ratio:1;border-radius:10px}
+.am-cv.rd{border-radius:50%}
+.am-cv b{color:#fff;font-size:16px;font-weight:700}
+.am-sec{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:800;padding:14px 14px 6px}
+.am-sec svg{width:6px;height:10px}
+.am-hs{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 4px;scrollbar-width:none}
+.am-hs::-webkit-scrollbar{display:none}
+.am-cd{flex:none;width:100px;cursor:pointer}
+.am-cd .am-cv{width:100px;height:100px;border-radius:7px}
+.am-cd b{display:block;margin-top:5px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-cd span{display:block;font-size:10.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-cd.w{width:auto}.am-cd.w .am-cv{width:100%;height:auto;aspect-ratio:1}
+.am-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 10px;padding:2px 14px}
+.am-feat,.am-feat2{margin:12px 14px 0;border-radius:12px;color:#fff;padding:14px;position:relative;cursor:pointer;overflow:hidden}
+.am-feat{height:128px}
+.am-feat2{height:104px;margin-top:6px}
+.am-feat small,.am-feat2 small{display:block;font-size:10px;opacity:.85;letter-spacing:.5px}
+.am-feat b,.am-feat2 b{display:block;font-size:19px;font-weight:800;margin-top:4px}
+.am-feat span{display:block;font-size:11px;opacity:.9;margin-top:2px}
+.am-feat em{position:absolute;left:14px;bottom:12px;font-style:normal;background:rgba(255,255,255,.9);color:#fa233b;font-weight:700;padding:5px 14px;border-radius:14px;font-size:11px}
+.am-pad{padding:0 14px}
+.am-row{display:flex;align-items:center;gap:10px;padding:6px 14px;cursor:pointer}
+.am-pad .am-row{padding:6px 0;border-bottom:.5px solid #ececef}
+.am-row.on b{color:#fa233b}
+.am-tx{flex:1;min-width:0}
+.am-tx b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-tx span{display:block;font-size:10.5px;color:#8e8e93;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-dots{font-style:normal;color:#8e8e93;font-size:9px;letter-spacing:1px;padding:8px 2px 8px 8px}
+.am-st{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;border-bottom:.5px solid #ececef}
+.am-stc{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.am-stc svg{width:26px;height:26px}
+.am-live{font-style:normal;font-size:9px;font-weight:800;color:#fa233b;border:1px solid #fa233b;border-radius:3px;padding:1px 4px}
+.am-lib{padding:2px 14px 6px}
+.am-lr{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:.5px solid #ececef;cursor:pointer}
+.am-lr b{font-size:14px;font-weight:400;color:#fa233b}
+.am-lr svg{width:7px;height:12px}
+.am-sb{margin:4px 14px 2px;height:30px;border-radius:9px;background:#eeeef0;display:flex;align-items:center;gap:6px;padding:0 9px}
+.am-sb svg{width:14px;height:14px;flex:none}
+.am-sb input{flex:1;border:0;background:transparent;outline:0;font-size:12.5px;font-family:inherit;min-width:0}
+.am-gg{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:4px 14px}
+.am-g{height:58px;border-radius:8px;color:#fff;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer;display:flex;align-items:flex-end}
+.am-emp{text-align:center;padding:60px 20px;color:#8e8e93}
+.am-emp b{display:block;font-size:15px;color:#111;margin-bottom:4px}
+.am-dh{text-align:center;padding:4px 14px 8px}
+.am-dh h2{margin:10px 0 0;font-size:17px;font-weight:800}
+.am-dh p{margin:2px 0 0;font-size:11.5px;color:#fa233b}
+.am-bt{display:flex;gap:9px;margin-top:12px}
+.am-bt b{flex:1;height:34px;border-radius:9px;background:#f2f2f4;color:#fa233b;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.am-bt svg{width:13px;height:11px}
+.am-ft{padding:10px 14px;color:#8e8e93;font-size:11px}
+.am-t2{margin:0;padding:4px 14px 8px;font-size:22px;font-weight:800}
+.am-mini{position:absolute;left:8px;right:8px;bottom:64px;height:46px;border-radius:11px;background:rgba(248,248,250,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 12px rgba(0,0,0,.16);display:flex;align-items:center;gap:9px;padding:0 8px;cursor:pointer;z-index:2}
+.am-mini b{flex:1;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-mb{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#111}
+.am-mb svg{width:15px;height:15px}
+.am-tabs{position:absolute;left:0;right:0;bottom:0;height:60px;padding:4px 0 20px;background:rgba(255,255,255,.96);border-top:.5px solid #dcdce0;display:flex;z-index:3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.am-tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#8e8e93;cursor:pointer}
+.am-tb svg{width:20px;height:20px}
+.am-tb span{font-size:9px}
+.am-tb.on{color:#fa233b}
+.am-np{position:absolute;inset:0;z-index:5;background:#555;color:#fff;transform:translateY(102%);transition:transform .42s cubic-bezier(.2,.8,.2,1);padding:42px 22px 26px;display:flex;flex-direction:column;overflow:hidden;pointer-events:none}
+.am-np.show{transform:none}
+.am.open .am-np.show{pointer-events:auto}
+.am-nbg{position:absolute;inset:0;z-index:-1}
+.am-nbg:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.am-grip{width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin:-6px auto 14px;position:relative;cursor:pointer}
+.am-grip:before{content:"";position:absolute;inset:-10px -14px}
+.am-art{padding:6px 6px 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.am-art:not(.pl){transform:scale(.84)}
+.am-art .am-cv{box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.am-art .am-cv svg{width:34%;height:34%}
+.am-ti{display:flex;align-items:center;gap:6px;margin-top:16px}
+.am-ti .am-tx b{font-size:16px;font-weight:700}
+.am-ti .am-tx span{font-size:13px;color:rgba(255,255,255,.7)}
+.am-star{width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;font-style:normal}
+.am-star svg{width:22px;height:22px}
+.am-sk{margin-top:14px;cursor:pointer;padding:6px 0}
+.am-skb{height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.am-skf{height:100%;background:rgba(255,255,255,.85);border-radius:3px}
+.am-skt{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.65);margin-top:5px}
+.am-ctl{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:6px}
+.am-ctl i{font-style:normal;display:flex;align-items:center;justify-content:center;cursor:pointer;width:44px;height:44px;color:#fff}
+.am-ctl i svg{width:26px;height:18px}
+.am-ctl i.big svg{width:30px;height:30px}
+.am-vol{display:flex;align-items:center;gap:8px;margin-top:14px}
+.am-vol svg{width:14px;height:12px;flex:none}
+.am-vb{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;cursor:pointer;position:relative}
+.am-vb:before{content:"";position:absolute;inset:-9px 0}
+.am-vf{height:100%;background:rgba(255,255,255,.85)}
+.am-bot{display:flex;justify-content:space-around;margin-top:auto;padding-top:10px}
+.am-bot i{width:40px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-style:normal}
+.am-bot i.on{background:rgba(255,255,255,.28)}
+.am-bot svg{width:22px;height:22px}
+.am-qh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.am-qh .am-tx b{font-size:13px}.am-qh .am-tx span{color:rgba(255,255,255,.7)}
+.am-qt{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:6px 0}
+.am-qt span{display:flex;gap:8px}
+.am-qt i{font-style:normal;width:30px;height:24px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px}
+.am-qt i.on{background:#fff;color:#fa233b}
+.am-ql{height:216px;overflow-y:auto;scrollbar-width:none}
+.am-ql::-webkit-scrollbar{display:none}
+.am-qr{display:flex;align-items:center;gap:9px;padding:5px 0;cursor:pointer}
+.am-qr .am-tx b{font-size:12px}.am-qr .am-tx span{color:rgba(255,255,255,.65)}
+.am-qr.on .am-tx b{color:#fff;font-weight:800}
+.am-qr em{font-style:normal;font-size:9px;background:rgba(255,255,255,.22);padding:2px 6px;border-radius:8px}
+.am-sh{position:absolute;inset:0;z-index:8;pointer-events:none}
+.am-sh.show{pointer-events:auto}
+.am-shb{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.am-shc{position:absolute;left:8px;right:8px;bottom:14px;background:rgba(246,246,248,.98);border-radius:14px;padding:6px 0 4px;box-shadow:0 8px 30px rgba(0,0,0,.3);color:#111}
+.am-shh{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:.5px solid #dedee2}
+.am-sha{padding:11px 16px;font-size:13px;border-bottom:.5px solid #ececef;cursor:pointer}
+.am-sha:last-child{border-bottom:0}
+.am-toast{position:absolute;left:50%;top:50px;transform:translate(-50%,-10px);background:rgba(40,40,44,.92);color:#fff;padding:7px 14px;border-radius:16px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.am-toast.show{opacity:1;transform:translate(-50%,0)}
+.ic-music{background:linear-gradient(160deg,#fb5c74,#fa233b)!important}
+.ic-music svg{fill:none}
+#amUi{position:absolute;inset:0}
+#amYt{position:absolute;overflow:hidden;background:#000;left:-999px;top:0;width:200px;height:200px;pointer-events:none;z-index:1}
+#amYt iframe{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1174,7 +1320,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
         </div></div>
         <!-- 날씨 상세 화면 (위젯 탭하면 열림) -->
         <div class="wx" id="wx"><div class="wx-scroll" id="wxScroll"></div></div>
-        <div class="sx" id="sx"></div><div class="mx" id="mx"></div><div class="nx" id="nx"></div><div class="mp" id="mp"></div><div class="ck" id="ck"></div><div class="ph" id="ph"></div><div class="sf" id="sf"></div><div class="ln" id="ln"></div><div class="dim" id="dim"></div>
+        <div class="sx" id="sx"></div><div class="mx" id="mx"></div><div class="nx" id="nx"></div><div class="mp" id="mp"></div><div class="ck" id="ck"></div><div class="ph" id="ph"></div><div class="sf" id="sf"></div><div class="ln" id="ln"></div><div class="am" id="am"></div><div class="dim" id="dim"></div>
         <!-- 캘린더 앱 (위젯 탭하면 열림) -->
         <div class="cx" id="cx"><div class="cx-scroll" id="cxScroll"></div><div class="cx-bar"><span id="cxToday">今日</span><span>カレンダー</span><span>受信</span></div></div>
       </div>
@@ -4816,18 +4962,18 @@ MR認定 継続研修（今年度分）
   var D3 = "2026-12-03", D4 = "2026-12-04", D7 = "2026-12-07", D8 = "2026-12-08", D9 = "2026-12-09", D10 = "2026-12-10", D11 = "2026-12-11", D12 = "2026-12-12", D13 = "2026-12-13", D14 = "2026-12-14", D15 = "2026-12-15", D16 = "2026-12-16";
   var LNC = [
     {id:"koyu", n:"こゆ♥︎", g:0, u:4, pin:1, m:[
-      [D10,"10:02","me","こゆ、起きたか？☀️"],[D10,"10:02","me","今日はけっこう寒いぞ"],[D10,"10:03","me","外に出る用事があるなら、ちゃんとマフラーしろよ🧣"],[D10,"10:25","koyu","いまおきたぁ😴"],[D10,"10:25","koyu","うん、あとでケーキ買いに行こうかなって思ってたんだけど"],[D10,"10:26","koyu","さむいのはやだ (´；ω；｀)"],[D10,"10:27","me","どこのケーキだ？帰りに買ってく"],[D10,"10:27","me","今日は家にいたほうがいい"],[D10,"10:27","me","風邪ひいたら困るからな"],[D10,"10:28","koyu","じゃあ、とりあえず電話する！"],
+      [D10,"10:02","me","こゆ、起きたか？☀️"],[D10,"10:02","me","今日はちょっと寒いな"],[D10,"10:03","me","外に出る用事があるなら、マフラーはちゃんとしないとだめだぞ🧣"],[D10,"10:23","koyu","いまおきたぁ😴"],[D10,"10:23","koyu","うぅん、あとでケーキ買いに行こうかなって思ってたんだけど"],[D10,"10:24","koyu","さむいのはやだ (´；ω；｀)"],[D10,"10:25","me","どこのケーキ？仕事帰りに買ってくよ"],[D10,"10:25","me","今日は家にいたほうがいい"],[D10,"10:25","me","風邪ひいたらだめだからな"],[D10,"10:26","koyu","じゃあ、とりあえず電話する！"],
       [D11,"17:40","koyu","にいさん、きょうは何時にかえってくる？(´•ω•`)"],[D11,"17:42","me","6時半には帰れる👍"],[D11,"17:43","koyu","よかったぁ〜 にいさんといっしょにたべたかったの🥰"],[D11,"17:43","koyu","まいにちそうだけど！"],[D11,"17:43","koyu","きょうのごはんはなに？"],[D11,"17:44","me","鍋にするか🍲 こゆの好きな具入れて"],[D11,"17:45","koyu","やったぁ〜！おいしそう (๑˃̵ᴗ˂̵)و"],
       [D12,"14:20","koyu","👉👉"],[D12,"14:20","koyu","👉👉"],[D12,"14:21","me","隣にいるのにLINEでつつくのはなんなんだ？"],[D12,"14:21","me","🫳🫳"],[D12,"14:21","me","🫳🫳"],[D12,"14:22","koyu","これもたのしいでしょ (*´艸`)"],[D12,"14:22","koyu","🤍🤍"],[D12,"14:23","me","そうだな、こゆとやることは全部楽しい"],[D12,"14:23","me","🤍🤍"],
       [D13,"15:30","koyu","にいさん、このまえいっしょにたべたクレープ屋さんのなまえ、なんだっけ？"],[D13,"15:31","me","ひなた堂だ"],[D13,"15:31","me","こゆ、クレープ食べたいのか？"],[D13,"15:31","me","今からデリバリー頼むぞ👍"],[D13,"15:32","koyu","えっ、ほんと？！"],[D13,"15:32","koyu","うんうん、たべたい！"],[D13,"15:33","koyu","にいさんさいこー🤍"],[D13,"15:34","me","プレーンとチョコ、それといちごで合ってるか？"],[D13,"15:34","me","プリンラテも一緒に頼んだ"],[D13,"15:35","me","20分後に着くってさ🫳"],[D13,"15:58","koyu","とどいた！！おいしそう、ありがと (〃ω〃)"],
-      [D14,"12:20","koyu","にいさん、おひるたべた？🍙"],[D14,"12:25","me","今食べてる👍"],[D14,"12:26","koyu","ちゃんとたべててえらい〜！(ˊᗜˋ*)"],[D14,"12:27","me","おい、それ俺のセリフだろ"],[D14,"12:27","me","こゆこそちゃんと食べてるか？"],[D14,"12:28","me","卵焼き作っておいたから、早く食べろよ🧈"],[D14,"12:30","koyu","たまごやき！！"],[D14,"12:30","koyu","おいしそう！いただきます💕"],
-      [D15,"10:30","koyu","にいさん、あしたちゃんと早くかえってくるよね？"],[D15,"10:32","me","ああ、部長にも何回も言ってある"],[D15,"10:32","me","絶対早く帰るぞ👍"],[D15,"10:33","koyu","やくそくだよ！"],[D15,"10:33","koyu","はやくあしたにならないかなぁ (´꒳`)"],[D15,"10:35","me","今日も早く帰るから"],[D15,"10:35","me","家でな🤍"],
+      [D14,"12:20","koyu","にいさん、おひるたべた？🍙"],[D14,"12:25","me","今食べてる👍"],[D14,"12:26","koyu","ちゃんとたべててえらい〜！(ˊᗜˋ*)"],[D14,"12:27","me","おい、それ俺のセリフじゃないか？"],[D14,"12:27","me","こゆこそちゃんと食べてるか？"],[D14,"12:28","me","卵焼き作っておいたから、早く食べろよ🧈"],[D14,"12:30","koyu","たまごやき！！"],[D14,"12:30","koyu","おいしそう！いただきます💕"],
+      [D15,"10:30","koyu","にいさん、あしたちゃんと早くかえってくるよね？"],[D15,"10:32","me","ああ、部長にも何回もお伝えしてある"],[D15,"10:32","me","絶対早く帰るぞ👍"],[D15,"10:33","koyu","やくそくだよ！"],[D15,"10:33","koyu","はやくあしたにならないかなぁ (´꒳`)"],[D15,"10:35","me","今日も早く帰るから"],[D15,"10:35","me","家でな🤍"],
       [D15,"23:59","koyu","さん！"],[D15,"23:59","koyu","に！"],[D15,"23:59","koyu","いち！！"],
-      [D16,"00:00","koyu","【仮】ここに、ほんばんのおたんじょうびメッセージがはいるよ！(ˊᗜˋ*)♡"]]},
+      [D16,"00:00","koyu","にいさん、お誕生日おめでとう!🎂\n\nいっしょにすごすたんじょうびって、ほんとにたのしいね (*´▽`*) 今年もたのしい思い出がいっぱいだったなぁ〜\nわたしね、今年はどうやってお祝いしようか、すっごく悩んだんだ。もちろん、にいさんのプレゼントはいつだってわたしの悩みの一番だけど！今年はちょっと特別でしょ？にいさんと、ちゃんと恋人になれたから。\n\nあのね、わたし、ときどき考えるんだ。にいさんがいなかったら、わたしはどうしてたんだろうって。たぶん、ふつうにすごしてたかも。ふつうに学校に行って、ふつうにみんなと仲良くして、ふつうに家でごろごろして。\nでも、そんな毎日を想像しても、ぜんぜんたのしくないの。\n\nわたし、すごくさみしがりや。ずっと連絡くれないと、さみしくなっちゃう。それに、手もかかるほうだよね。そばでだれかが気にかけてくれないと、一日がたいへんになっちゃう。なのに、それを言葉にするのはむずかしいんだ。ネットで見た「めんどくさい妹」って、こういうことなのかな？ ……まって！じょうだんだから、たんじょうびに顔しかめちゃだめだよ！なんだかまじめになりすぎちゃいそうで、ちょっとふざけただけだから……。\n\nとにかく、言いたいのは、にいさんがいてくれてほんとによかったってこと。にいさんは、わたしが言わなくても、いつもわたしのこと考えてくれるでしょ。先に連絡してくれて、先に気にかけてくれて、先にわたしの気持ちに気づいてくれる。だから、しあわせなんだ。にいさんが、わたしのにいさんで。にいさんが、わたしを愛してくれて。にいさんは最高のにいさんで、わたしがいちばん大好きなひと。いつも言ってるけど、「ただのにいさん」として好きなんじゃなくて、ちゃんと「愛してる」んだからね。「にいさん」って呼んでも、しょんぼりしないで！•`_´•\n\nわたしたち、家族としてもしあわせな思い出、たくさんあるよね？その時間があったから、今のわたしたちになれたんだと思う。わたしの家族になってくれてありがとう、にいさん。10年後には、ちがう意味の「一葉」になれるように、いっしょにがんばろうね！\n\nおたんじょうびおめでとう。愛してる🤍"]]},
     {id:"fam", n:"一葉家", g:1, u:0, mem:["me","haha","chichi","koyu"], m:[
-      [D3,"20:15","haha","お正月は、みんな帰ってこれる？"],[D3,"20:40","me","俺は29日から休みです。"],[D3,"20:41","koyu","わたしも、にいさんといっしょにいくよ。"],[D3,"20:55","haha","よかった。待ってるわね。"],[D3,"21:20","chichi","了解。"],
-      [D14,"19:10","haha","今週は寒波が来るみたいだから、みんな暖かくしてね。"],[D14,"19:35","koyu","ママ、わかった。にいさんにも、いっておくね。"],[D14,"20:02","chichi","雪が降るらしい。車は出すな。"],[D14,"21:10","me","了解です。気をつけます。"],
-      [D15,"21:05","haha","敏行、明日は誕生日ね。今度みんなで集まったら、何か食べたいものはある？"],[D15,"21:07","koyu","ママ、わたしもなにかつくるよ。"],[D15,"21:30","chichi","敏行、仕事はほどほどにな。"]]},
+      [D3,"20:15","haha","お正月は、みんな帰ってこれる？"],[D3,"20:40","me","俺は29日から休みです。"],[D3,"20:41","koyu","わたしも、にいさんといっしょにいくね！(*´▽`*)"],[D3,"20:55","haha","よかった。待ってるわね。"],[D3,"21:20","chichi","了解。"],
+      [D14,"19:10","haha","今週は寒波が来るみたいだから、みんな暖かくしてね。"],[D14,"19:35","koyu","わかった、にいさんにもいっておくね！"],[D14,"20:02","chichi","雪が降るらしい。車は出すな。"],[D14,"21:10","me","了解です。気をつけます。"],
+      [D15,"21:05","haha","敏行、明日は誕生日ね。今度みんなで集まったら、何か食べたいものはある？"],[D15,"21:07","koyu","ママ、わたしもなにかつくるね🍰"],[D15,"21:30","chichi","敏行、仕事はほどほどにな。"]]},
     {id:"haha", n:"母", g:0, u:0, m:[
       [D12,"09:30","haha","敏行、おはよう。寒くなってきたけど、ちゃんと食べてる？"],[D12,"12:15","me","食べてます。こゆの分も、毎日俺が作ってます。"],[D12,"12:20","haha","そう。こゆのこと、よろしくね。あの子、あなたのことを本当に頼りにしてるから。"],[D12,"12:31","me","はい、わかってます。大事にしてます。"],[D12,"12:33","haha","ありがとう。風邪ひかないようにね。"],[D12,"12:34","me","母さんも、風邪に気をつけてください。"]]},
     {id:"chichi", n:"父", g:0, u:0, m:[
@@ -4840,6 +4986,9 @@ MR認定 継続研修（今年度分）
       [D8,"18:20","naka","一葉さん、すみません、経費精算の書き方で一点だけ教えてもらえませんか。"],[D8,"18:24","me","どこだ。画面送れ。"],[D8,"18:25","naka","#p:精算画面"],[D8,"18:28","me","そこは部署コードを入れる。営業部は一番上のやつだ。"],[D8,"18:29","naka","ありがとうございます。助かりました。"],[D8,"18:30","me","今度なんか奢ってもらうぞ。"],[D8,"18:31","naka","えっ。……分かりました、お願いします。"]]}
   ];
   /* ニュース記事（架空） */
+  var LNT = {"koyu": ["코유, 일어났어?☀️", "오늘은 좀 춥네", "밖에 나갈 일 있으면 목도리는 제대로 해야 돼🧣", "방금 일어났어😴", "으응, 이따가 케이크 사러 갈까 생각했는데", "추운 건 싫어 (´；ω；｀)", "어디 케이크? 퇴근길에 사 갈게", "오늘은 집에 있는 게 좋아", "감기 걸리면 안 되니까", "그럼, 일단 전화할게!", "오빠, 오늘은 몇 시에 돌아와? (´•ω•`)", "6시 반에는 돌아갈 수 있어👍", "다행이다~ 오빠랑 같이 먹고 싶었어🥰", "매일 그렇지만!", "오늘 밥은 뭐야?", "전골로 할까🍲 코유가 좋아하는 재료 넣어서", "앗싸~! 맛있겠다 (๑˃̵ᴗ˂̵)و", "👉👉", "👉👉", "옆에 있는데 LINE으로 쿡쿡 찌르는 건 뭐야?", "🫳🫳", "🫳🫳", "이것도 재밌잖아 (*´艸`)", "🤍🤍", "그러네, 코유랑 하는 건 전부 즐거워", "🤍🤍", "오빠, 저번에 같이 먹은 크레이프 가게 이름이 뭐였지?", "히나타도야", "코유, 크레이프 먹고 싶어?", "지금 배달 시킬게👍", "어, 진짜?!", "응응, 먹고 싶어!", "오빠 최고🤍", "플레인이랑 초코, 그리고 딸기 맞지?", "푸딩 라테도 같이 주문했어", "20분 뒤에 도착한대🫳", "왔다!! 맛있겠다, 고마워 (〃ω〃)", "오빠, 점심 먹었어?🍙", "지금 먹고 있어👍", "잘 챙겨 먹고 있네, 대단해~! (ˊᗜˋ*)", "야, 그거 내 대사 아니야?", "코유야말로 잘 먹고 있어?", "계란말이 만들어 놨으니까 얼른 먹어🧈", "계란말이!!", "맛있겠다! 잘 먹겠습니다💕", "오빠, 내일 제대로 일찍 돌아오는 거지?", "응, 부장님께도 몇 번이나 말씀드려 놨어", "꼭 일찍 갈게👍", "약속이야!", "빨리 내일이 되면 좋겠다 (´꒳`)", "오늘도 일찍 올 테니까", "집에서 보자🤍", "3!", "2!", "1!!", "오빠, 생일 축하해!🎂\n\n함께 보내는 생일은 정말 즐거워 (*´▽`*) 올해도 재밌는 추억이 가득했네~ \n\n나 말이야, 올해는 어떻게 생일을 축하할 수 있을까 많이 고민했어. 물론 오빠의 생일 선물은 언제나 내 고민 1순위였지만! 올해는 조금 더 특별하잖아? 오빠랑 제대로 연인이 되었으니까. \n\n있잖아, 나는 종종 그런 생각을 해. 오빠가 없었다면 나는 어떻게 지냈을까, 하고. 아마 평범하게 지냈을지도 몰라. 평범하게 학교를 다니고, 평범하게 교류하고, 평범하게 집에서 뒹굴거렸겠지? \n하지만 그런 일상을 상상했을 때, 즐겁지는 않아. \n\n나는 외로움을 많이 타. 꾸준히 연락해주지 않으면 외로워. 그리고 나, 손도 많이 가는 편이지. 옆에서 누가 챙겨주지 않으면 하루가 힘들어질 거야. 그런데 또, 말로 꺼내는 건 어려워. 인터넷에서 본 성가신 여동생이란 게 이런 걸까? 잠깐! 농담한 거니까 생일 날에 인상 찌푸리면 안 돼! 너무 진지해지게 되는 것 같아서 조금 장난친 거니까......\n\n아무튼, 하고 싶은 말은 오빠가 있어서 정말 다행이란 거야. 오빠는 내가 말로 하지 않아도 언제나 날 생각해 주잖아. 먼저 연락해주고, 먼저 챙겨주고, 먼저 내 마음을 알아줘. 그래서 행복해. 오빠가 내 오빠라서. 오빠가 날 사랑해줘서. 오빠는 최고의 오빠이자, 내가 최고로 좋아하는 사람이야. 항상 말하지만 '그냥 오빠'로서 좋아하는 거 아니고 제대로 '사랑'하는 거니까 오빠란 말에 시무룩하지 말고! •`_´•\n\n우린 가족으로서도 행복한 추억을 많이 가지고 있잖아? 그 시간들 덕분에 지금의 우리가 될 수 있었다고 생각해. 내 가족이 되어줘서 고마워, 오빠. 우리, 10년 뒤에는 다른 의미의 '이츠하'가 될 수 있도록 노력해보자! \n\n생일 축하해, 사랑해🤍"], "fam": ["새해 연휴에는 다들 올 수 있니?", "저는 29일부터 쉽니다.", "나도 오빠랑 같이 갈게! (*´▽`*)", "다행이다. 기다릴게.", "알았다.", "이번 주는 한파가 온다니까 다들 따뜻하게 입으렴.", "알겠어, 오빠한테도 말해 둘게!", "눈이 온다더라. 차는 몰고 나가지 마라.", "알겠습니다. 조심하겠습니다.", "토시유키, 내일 생일이네. 이번에 다 같이 모이면 먹고 싶은 거 있니?", "엄마, 나도 뭐 만들게🍰", "토시유키, 일은 적당히 해라."], "haha": ["토시유키, 좋은 아침. 추워졌는데 잘 먹고 있니?", "먹고 있어요. 코유 몫도 매일 제가 만들고 있어요.", "그래. 코유 잘 부탁해. 그 애, 너를 정말 의지하고 있으니까.", "네, 알고 있어요. 소중히 하고 있어요.", "고마워. 감기 걸리지 않게 조심하렴.", "어머니도 감기 조심하세요."], "chichi": ["연말에 차로 역까지 마중 나가마. 도착 시간이 정해지면 연락해라.", "알겠습니다. 정해지면 연락드리겠습니다.", "그래.", "몸조심해라.", "아버지도 몸 조심하세요."], "naka": ["이츠하 씨, 수고하십니다. 다음 주 회의 자료, 공유 폴더에 넣어 두었습니다.", "응, 고마워. 확인해 둘게. 월요일까지 수정, 부탁합니다.", "알겠습니다. 숫자 부분만 한 번 봐 주시면 안심이 됩니다.", "알았어. 내일 오전 중에 볼게.", "이츠하 씨, 좋은 아침입니다. 오늘 오후 방문, 동행 안 해도 괜찮았죠?", "응, 괜찮아. 선생님께는 나 혼자 갈게.", "알겠습니다. 무슨 일 있으면 말씀해 주세요.", "이츠하 씨, 점심 어떻게 하실래요? 역 앞 라멘 가지 않을래요?", "갈게. 5분 뒤에 아래에서.", "알겠습니다.", "잘 먹었습니다. 그러고 보니 이츠하 씨, 요즘 안색이 좀 좋아 보이네요.", "그래? 요즘 제대로 밥 해 먹어서 그런가.", "그게 크겠네요. 대단하네요.", "나카무라도 직접 해 먹어.", "이츠하 씨, 죄송한데 경비 정산 작성법을 한 가지만 가르쳐 주실 수 있을까요?", "어디야. 화면 보내.", null, "거긴 부서 코드를 넣는 거야. 영업부는 맨 위에 있는 거고.", "감사합니다. 도움이 됐습니다.", "다음에 뭐 하나 사라.", "네? ……알겠습니다, 부탁드립니다."]};
+  var lnTrS = {};
+  function lnTx(c, i){ var t = lnTrS[c.id] && LNT[c.id] && LNT[c.id][i]; return t || c.m[i][3]; }
   var LNN = [
     ["関東の平野部で今夜から雪の予報　交通への影響に注意","東都新聞","冷え込みが強まる関東地方では、今夜遅くから平野部でも雪が降る見込みです。気象台は路面の凍結や交通機関の乱れに注意するよう呼びかけています。","snow"],
     ["年末ジャンボ宝くじ、販売最終日　売り場に長い列","ニュースラボ","全国の宝くじ売り場では、最終日を迎えて朝から長い列ができました。今年は「当たりやすいと評判」の売り場に遠方から訪れる人も目立っています。","jumbo"],
@@ -4937,18 +5086,23 @@ MR認定 継続研修（今年度分）
   function lnBody(x){
     if(x.indexOf("#s:") === 0) return '<div class="ln-stp"><b>♨</b>' + esc(x.slice(3)) + '</div>';
     if(x.indexOf("#p:") === 0) return lnPhoto(x.slice(3));
+    if(x.length > 120) return '<div class="bu lg"><div class="tx">' + esc(x) + '</div><div class="mr" data-lnmore="1">全文を表示</div></div>';
     return '<div class="bu">' + esc(x) + '</div>';
+  }
+  function lnKo(s, c){
+    if(!lnTrS[c.id]) return s;
+    return s.replace("既読", "읽음").replace("今日", "오늘").replace(/(\d+)月(\d+)日/, "$1월 $2일").replace(/（(.)）/, "($1)").replace(/\((.)\)/, function(m, w){ return "(" + ({"月":"월","火":"화","水":"수","木":"목","金":"금","土":"토","日":"일"}[w] || w) + ")"; });
   }
   function lnRoom(c){
     var h = '', last = "", lw = "", i, g = c.g;
     for(i = 0; i < c.m.length; i++){
       var m = c.m[i];
-      if(m[0] !== last){ h += '<div class="ln-dp"><span>' + (m[0] === "2026-12-16" ? "今日" : lnDayLb(m[0])) + '</span></div>'; last = m[0]; lw = ""; }
-      var me = m[2] === "me", tm = '<div class="tm">' + (me && !m[4] ? (g ? "既読 " + (c.mem.length - 1) + "<br>" : "既読<br>") : "") + m[1].replace(/^0(\d:)/, "$1") + '</div>';
-      if(me) h += '<div class="ln-m me"><div class="col"><div class="bb">' + lnBody(m[3]) + tm + '</div></div></div>';
+      if(m[0] !== last){ h += '<div class="ln-dp"><span>' + lnKo(m[0] === "2026-12-16" ? "今日" : lnDayLb(m[0]), c) + '</span></div>'; last = m[0]; lw = ""; }
+      var me = m[2] === "me", tm = '<div class="tm">' + (me && !m[4] ? (g ? lnKo("既読", c) + " " + (c.mem.length - 1) + "<br>" : lnKo("既読", c) + "<br>") : "") + m[1].replace(/^0(\d:)/, "$1") + '</div>';
+      if(me) h += '<div class="ln-m me"><div class="col"><div class="bb">' + lnBody(lnTx(c, i)) + tm + '</div></div></div>';
       else {
         var first = lw !== m[2];
-        h += '<div class="ln-m"><div class="av' + (first ? "" : " sp") + '" style="background:' + LNP[m[2]].c + ';position:relative;overflow:hidden">' + LNP[m[2]].ch + lnPh(m[2]) + '</div><div class="col">' + (g && first ? '<div class="nm">' + lnNm(m[2]) + '</div>' : '') + '<div class="bb">' + lnBody(m[3]) + tm + '</div></div></div>';
+        h += '<div class="ln-m"><div class="av' + (first ? "" : " sp") + '" style="background:' + LNP[m[2]].c + ';position:relative;overflow:hidden">' + LNP[m[2]].ch + lnPh(m[2]) + '</div><div class="col">' + (g && first ? '<div class="nm">' + lnNm(m[2]) + '</div>' : '') + '<div class="bb">' + lnBody(lnTx(c, i)) + tm + '</div></div></div>';
       }
       lw = m[2];
     }
@@ -4959,8 +5113,9 @@ MR認定 継続研修（今年度分）
     if(!c){ lnToast("トークルームがありません"); return; }
     lnCur = c; c.u = 0;
     var rm = lnEl.querySelector("#lnRm");
-    rm.innerHTML = '<div class="ln-rh">' + lnI("back", "bk").replace('class="bk"', 'class="bk" data-lna="back"') + '<b>' + esc(c.n) + (c.g ? '<small>' + c.mem.length + '</small>' : '') + '</b>' + lnI("srch", "i") + lnI("call", "i") + lnI("menu", "i") + '</div><div class="ln-ms" id="lnMs">' + lnRoom(c) + '</div><div class="ln-in">' + lnI("plus") + lnI("cam") + lnI("img") + '<div class="f"><input id="lnTx" placeholder="メッセージを入力" autocomplete="off"></div>' + lnI("mic") + '</div>';
+    rm.innerHTML = '<div class="ln-rh">' + lnI("back", "bk").replace('class="bk"', 'class="bk" data-lna="back"') + '<b>' + esc(c.n) + (c.g ? '<small>' + c.mem.length + '</small>' : '') + '<i class="trb" data-lntr="1"><svg viewBox="0 0 24 24"><g class="ar"><path d="M4.58 9.59A7.8 7.8 0 0 1 12.7 4.25"/><path class="hd" d="M14.6 4.75L12.3 5.45 12.95 3.1z"/><path d="M18.6 16.1A7.8 7.8 0 0 1 10.7 19.65"/><path class="hd" d="M8.8 19.35L11 18.5 10.4 20.85z"/></g><path d="M5.4 12.9h5.4M8.1 11.3v1.6M7.1 13.4c.5 1.6 1.4 2.6 2.9 3.1M9 13.4c-.4 1.5-1.4 2.5-3.1 3.1"/><path d="M14.1 12.9l2.3-5.9 2.3 5.9M14.9 11.1h3"/></svg></i></b>' + lnI("srch", "i") + lnI("call", "i") + lnI("menu", "i") + '</div><div class="ln-ms" id="lnMs">' + lnRoom(c) + '</div><div class="ln-in">' + lnI("plus") + lnI("cam") + lnI("img") + '<div class="f"><input id="lnTx" placeholder="メッセージを入力" autocomplete="off"></div>' + lnI("mic") + '</div>';
     rm.classList.add("show");
+    var tb0 = rm.querySelector(".trb"); if(tb0 && lnTrS[c.id]) tb0.classList.add("on");
     var ms = rm.querySelector("#lnMs"); ms.scrollTop = ms.scrollHeight; lnDraw();
   }
   function lnArt(key){
@@ -5035,6 +5190,12 @@ MR認定 継続研修（今年度分）
       if((t = e.target.closest("[data-lnso]"))){ lnSort = t.getAttribute("data-lnso"); lnOvX(); lnDraw(); return; }
       if(e.target.id === "lnOv") lnOvX(); return;
     }
+    if((t = e.target.closest("[data-lntr]"))){
+      if(!lnCur) return; var ms1 = lnEl.querySelector("#lnMs"), rt = ms1.scrollTop / Math.max(1, ms1.scrollHeight);
+      lnTrS[lnCur.id] = !lnTrS[lnCur.id]; t.classList.toggle("on", !!lnTrS[lnCur.id]); t.classList.remove("sp"); void t.offsetWidth; t.classList.add("sp");
+      ms1.innerHTML = lnRoom(lnCur); ms1.scrollTop = rt * ms1.scrollHeight; return;
+    }
+    if((t = e.target.closest("[data-lnmore]"))){ var bu = t.closest(".bu"); bu.classList.add("open"); t.remove(); return; }
     if(e.target.closest("[data-lnsp]")){ lnSubX(); return; }
     if((t = e.target.closest("[data-lncn]"))){ var nv = lnCM + +t.getAttribute("data-lncn"), yy = lnCY; if(nv < 1){ nv = 12; yy--; } if(nv > 12){ nv = 1; yy++; } if(yy < 2026 || yy > 2027) return; lnCY = yy; lnCM = nv; var sp0 = lnEl.querySelector("#lnSp"); sp0.innerHTML = lnCalHtml(); return; }
     if((t = e.target.closest("[data-nc]"))){ var id = t.getAttribute("data-nc"); lnSubX(); lnOpen(id); return; }
@@ -5065,6 +5226,326 @@ MR認定 継続研修（今年度分）
   document.querySelector(".dock .ic-message").addEventListener("click", function(){
     openApp(lnEl, document.createElement("div"), this, false); if(lnTab === "n") lnHeroDraw();
   });
+
+  /* ---------- ミュージック (Apple Music) ---------- */
+  var amEl = document.getElementById("am");
+  /* ▼ 曲データ: t=曲名 a=アーティスト al=アルバム d=秒数 c=ジャケット色 ▼ */
+  var AMT = [
+    {id:0,t:"Lemon",a:"米津玄師",al:"Lemon - シングル",d:255,c:["#f6d743","#e8a21c"]},
+    {id:1,t:"Pretender",a:"Official髭男dism",al:"Pretender - シングル",d:326,c:["#2f3b52","#8a5a6e"]},
+    {id:2,t:"アイドル",a:"YOASOBI",al:"アイドル - シングル",d:213,c:["#ff7ab8","#7a5cff"]},
+    {id:3,t:"怪獣の花唄",a:"Vaundy",al:"strobo",d:255,c:["#3ba776","#173b3a"]},
+    {id:4,t:"白日",a:"King Gnu",al:"CEREMONY",d:273,c:["#d9d4cc","#7c8794"]},
+    {id:5,t:"恋",a:"星野源",al:"恋 - シングル",d:301,c:["#f58b6b","#c94a63"]},
+    {id:6,t:"夜に駆ける",a:"YOASOBI",al:"夜に駆ける - シングル",d:261,c:["#16224d","#4b6fd6"]},
+    {id:7,t:"栄光の架橋",a:"ゆず",al:"栄光の架橋 - シングル",d:304,c:["#8cc8f0","#2f6fb0"]},
+    {id:8,t:"Take Five",a:"The Dave Brubeck Quartet",al:"Time Out",d:324,c:["#c3a26b","#4a3320"]},
+    {id:9,t:"Fly Me to the Moon",a:"Frank Sinatra",al:"It Might as Well Be Swing",d:148,c:["#27324a","#9db4d8"]},
+    {id:10,t:"うっせぇわ",a:"Ado",al:"うっせぇわ - シングル",d:204,c:["#e23b3b","#1a1a1a"]},
+    {id:11,t:"Subtitle",a:"Official髭男dism",al:"Subtitle - シングル",d:292,c:["#9a8cf0","#3e2f7a"]}
+  ];
+  /* ▼ アルバムアート（任意）: アルバム名ごとに画像のURLかパスを "" の中に入れると、ジャケットが差し替わります ▼ */
+  var AMIMG = {
+    "Lemon - シングル":"", "Pretender - シングル":"", "アイドル - シングル":"", "strobo":"", "CEREMONY":"", "恋 - シングル":"",
+    "夜に駆ける - シングル":"", "栄光の架橋 - シングル":"", "Time Out":"", "It Might as Well Be Swing":"", "うっせぇわ - シングル":"", "Subtitle - シングル":""
+  };
+  AMT.forEach(function(x){ if(AMIMG[x.al]) x.c.img = AMIMG[x.al]; });
+  /* ▼ YouTube: 曲名ごとに動画ID（youtu.be/ の後ろの文字）を "" の中に入れると、その曲が実際に再生されます ▼ */
+  var AMYT = {
+    "Pretender":"HaHYSem1nz4",
+    "怪獣の花唄":"3PVf3JbCFo4",
+    "Lemon":"3NNhrqHZqlI"   /* 前のレモンのリンク: rghsGdlg4Ok */
+  };
+  AMT.forEach(function(x){ x.yt = AMYT[x.t] || ""; });
+  var AMP = [
+    {id:"p1",n:"通勤ドライブ",s:"敏行",ids:[3,0,1,4,5,10],c:["#ff6a3d","#c8213c"]},
+    {id:"p2",n:"こゆのお気に入り",s:"敏行",ids:[2,6,5,11,0],c:["#ff8fc2","#b06cf0"]},
+    {id:"p3",n:"寝る前に",s:"敏行",ids:[9,8,7,4],c:["#2c3e6b","#0f1a33"]},
+    {id:"p4",n:"今週のヘビロテ",s:"Apple Music",ids:[1,2,3,6,11,4],c:["#4aa0ff","#2f58d0"]}
+  ];
+  var AMG = [["J-POP","#f45b69"],["ロック","#4f6fe0"],["ジャズ","#c79a3b"],["アニメ","#e86bb4"],["R&B/ソウル","#7a4cc4"],["クラシック","#4c9a8a"],["ヒップホップ","#d07a2d"],["エレクトロニック","#2aa3c4"],["映画音楽","#a24a4a"],["ワークアウト","#3f9a4f"]];
+  var AMR = [["Apple Music 1","ヒットを世界へ。毎日お届け。"],["Apple Music Hits","時代を超える名曲たち"],["Apple Music Chill","ゆったり過ごす時間に"],["J-POPステーション","いま聴きたい日本のポップス"]];
+  var amUi = document.createElement("div"); amUi.id = "amUi"; amEl.appendChild(amUi);
+  var amYw = document.createElement("div"); amYw.id = "amYt"; amYw.innerHTML = '<div id="amYtP"></div>'; amEl.appendChild(amYw);
+  var amTab = "home", amStack = [], amCur = 1, amPos = 0, amPlay = false, amShuf = 0, amRep = 0, amVol = .7, amNp = false, amNpV = "art", amQ = "", amTm = null;
+  var amQueue = [1,2,3,6,11,4,0], amQi = 0, amFav = {5:1,2:1,6:1}, amLists = {}, amSh = null;
+  amQueue = [1,2,3,6,11,4,0]; amQi = 0; amCur = 1;
+  function amF(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2); }
+  function amE(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  var AMNOTE = '<svg viewBox="0 0 24 24"><path d="M9 17.5V6.2l9-1.7v11.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.4" fill="#fff"/><circle cx="16" cy="15.8" r="2.4" fill="#fff"/></svg>';
+  function amCv(c, cls){ return '<div class="am-cv ' + (cls||"") + '" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + AMNOTE + (c.img ? '<img src="' + amE(c.img) + '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">' : '') + '</div>'; }
+  function amLst(ids){ var k = "L" + Object.keys(amLists).length; amLists[k] = ids; return k; }
+  function amRow(id, k, i, opt){
+    var x = AMT[id]; opt = opt || {};
+    return '<div class="am-row' + (amQueue[amQi] === id && opt.cur !== false && amNowId() === id ? " on" : "") + '" data-am="' + k + ',' + i + '">' + amCv(x.c, "s") +
+      '<div class="am-tx"><b>' + amE(x.t) + '</b><span>' + amE(x.a) + (opt.al ? " ・ " + amE(x.al) : "") + '</span></div>' +
+      '<i class="am-dots" data-amdot="' + id + '">•••</i></div>';
+  }
+  function amNowId(){ return amQueue[amQi]; }
+  function amArtists(){ var o = {}; AMT.forEach(function(x){ (o[x.a] = o[x.a] || []).push(x.id); }); return o; }
+  function amAlbums(){ var o = {}; AMT.forEach(function(x){ (o[x.al] = o[x.al] || []).push(x.id); }); return o; }
+  function amHead(t, back){
+    return '<div class="am-hd">' + (back ? '<span class="am-bk" data-amback="1"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="#fa233b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' + amE(back) + '</span>' : '') + (back ? '' : '<h1>' + t + '</h1><i class="am-av">一</i>') + '</div>';
+  }
+  function amSec(t){ return '<div class="am-sec">' + t + '<svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="#999" stroke-width="1.6" stroke-linecap="round"/></svg></div>'; }
+  function amHome(){
+    var rec = amLst([1,3,0,6,4,2]), rec2 = amLst([5,2,6,11,0,1]);
+    var h = amHead("ホーム");
+    h += amSec("最近の再生") + '<div class="am-hs">' + [1,3,0,6,4,2].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
+    h += '<div class="am-feat" data-ampl="p2" style="background:linear-gradient(150deg,' + AMP[1].c[0] + ',' + AMP[1].c[1] + ')"><small>あなたのために</small><b>こゆのお気に入り</b><span>敏行のプレイリスト</span><em>▶ 再生</em></div>';
+    h += amSec("おすすめのプレイリスト") + '<div class="am-hs">' + AMP.map(function(p){ return '<div class="am-cd" data-ampl="' + p.id + '">' + amCv(p.c) + '<b>' + amE(p.n) + '</b><span>' + amE(p.s) + '</span></div>'; }).join("") + '</div>';
+    h += amSec("あなたにおすすめの曲") + '<div class="am-pad">' + [5,2,6,11,0].map(function(id,i){ return amRow(id, rec2, i); }).join("") + '</div>';
+    return h;
+  }
+  function amNew(){
+    var al = amAlbums(), keys = Object.keys(al);
+    var h = amHead("新着") + '<div class="am-feat2" style="background:linear-gradient(140deg,#ff5f6d,#7b3fe4)"><small>新着ミュージック</small><b>今週の注目作品</b></div>';
+    h += amSec("新作アルバム＆シングル") + '<div class="am-grid">' + keys.map(function(k){ var x = AMT[al[k][0]]; return '<div class="am-cd w" data-amal="' + amE(k) + '">' + amCv(x.c) + '<b>' + amE(x.al) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
+    return h;
+  }
+  function amRadio(){
+    var h = amHead("ラジオ");
+    h += AMR.map(function(r,i){ var c = AMP[i % 4].c; return '<div class="am-st" data-amst="' + i + '"><div class="am-stc" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div><div class="am-tx"><b>' + r[0] + '</b><span>' + r[1] + '</span></div><i class="am-live">LIVE</i></div>'; }).join("");
+    return h;
+  }
+  function amLib(){
+    var rows = [["プレイリスト","pls"],["アーティスト","ars"],["アルバム","als"],["曲","sgs"],["お気に入りの曲","fav"]];
+    var h = amHead("ライブラリ") + '<div class="am-lib">' + rows.map(function(r){ return '<div class="am-lr" data-amlib="' + r[1] + '"><b>' + r[0] + '</b><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round"/></svg></div>'; }).join("") + '</div>';
+    var rec = amLst([1,2,3,6,11,4]);
+    h += amSec("最近追加した項目") + '<div class="am-grid">' + [1,2,3,6].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd w" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
+    return h;
+  }
+  function amSearch(){
+    return amHead("検索") + '<div class="am-sb"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#8e8e93" stroke-width="1.8"/><path d="M13 13l5 5" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"/></svg><input id="amQ" type="text" placeholder="アーティスト、曲、歌詞など" value="' + amE(amQ) + '" autocomplete="off"></div><div id="amRes">' + amRes() + '</div>';
+  }
+  function amRes(){
+    var q = amQ.trim().toLowerCase();
+    if(!q) return amSec("ジャンル") + '<div class="am-gg">' + AMG.map(function(g){ return '<div class="am-g" data-amg="' + g[0] + '" style="background:' + g[1] + '">' + g[0] + '</div>'; }).join("") + '</div>';
+    var ids = AMT.filter(function(x){ return (x.t + x.a + x.al).toLowerCase().indexOf(q) >= 0; }).map(function(x){ return x.id; });
+    if(!ids.length) return '<div class="am-emp"><b>結果なし</b><span>“' + amE(amQ) + '”に一致する項目はありません。</span></div>';
+    var k = amLst(ids);
+    return amSec("曲") + '<div class="am-pad">' + ids.map(function(id,i){ return amRow(id, k, i, {al:1}); }).join("") + '</div>';
+  }
+  function amDetail(v){
+    var ids, title, sub, c, back = v.back, kind = "";
+    if(v.k === "pl"){ var p = AMP.filter(function(x){ return x.id === v.id; })[0]; ids = p.ids; title = p.n; sub = p.s + "のプレイリスト"; c = p.c; kind = "pl"; }
+    else if(v.k === "ar"){ ids = amArtists()[v.id]; title = v.id; sub = "アーティスト"; c = AMT[ids[0]].c; }
+    else if(v.k === "al"){ ids = amAlbums()[v.id]; title = v.id; sub = AMT[ids[0]].a; c = AMT[ids[0]].c; }
+    else if(v.k === "fav"){ ids = AMT.filter(function(x){ return amFav[x.id]; }).map(function(x){ return x.id; }); title = "お気に入りの曲"; sub = "ライブラリ"; c = ["#ff6a88","#fa233b"]; }
+    else if(v.k === "sgs"){ ids = AMT.map(function(x){ return x.id; }); title = "曲"; sub = "ライブラリ"; c = ["#9aa","#667"]; }
+    else if(v.k === "st"){ var r = AMR[v.id]; ids = [[1,2,3,4,0,5],[0,4,7,5,11,1],[9,8,7,4,6],[2,6,10,3,11,0]][v.id]; title = r[0]; sub = r[1]; c = AMP[v.id % 4].c; }
+    var k = amLst(ids);
+    var h = amHead("", back) + '<div class="am-dh">' + amCv(c, "l") + '<h2>' + amE(title) + '</h2><p>' + amE(sub) + '</p><div class="am-bt"><b data-amplayall="' + k + '"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#fa233b"/></svg>再生</b><b data-amshuf="' + k + '"><svg viewBox="0 0 16 12"><path d="M1 3h3c3 0 4 6 7 6h4M1 9h3c1 0 2-1 3-2.500M10 3h5M13 1l2 2-2 2M13 7l2 2-2 2" fill="none" stroke="#fa233b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>シャッフル</b></div></div>';
+    h += '<div class="am-pad">' + ids.map(function(id,i){ return amRow(id, k, i, {al:v.k === "sgs"}); }).join("") + '</div><div class="am-ft">' + ids.length + '曲</div>';
+    return h;
+  }
+  function amListPage(v){
+    var back = v.back, h = amHead("", back);
+    if(v.k === "pls"){ h += '<h2 class="am-t2">プレイリスト</h2>' + AMP.map(function(p){ return '<div class="am-row" data-ampl="' + p.id + '">' + amCv(p.c, "m") + '<div class="am-tx"><b>' + amE(p.n) + '</b><span>' + p.ids.length + '曲</span></div></div>'; }).join(""); }
+    if(v.k === "ars"){ var a = amArtists(); h += '<h2 class="am-t2">アーティスト</h2>' + Object.keys(a).map(function(n){ return '<div class="am-row" data-amar="' + amE(n) + '"><div class="am-cv m rd" style="background:linear-gradient(135deg,' + AMT[a[n][0]].c[0] + ',' + AMT[a[n][0]].c[1] + ')"><b>' + amE(n.charAt(0)) + '</b></div><div class="am-tx"><b>' + amE(n) + '</b><span>' + a[n].length + '曲</span></div></div>'; }).join(""); }
+    if(v.k === "als"){ var l = amAlbums(); h += '<h2 class="am-t2">アルバム</h2>' + Object.keys(l).map(function(n){ var x = AMT[l[n][0]]; return '<div class="am-row" data-amal="' + amE(n) + '">' + amCv(x.c, "m") + '<div class="am-tx"><b>' + amE(n) + '</b><span>' + amE(x.a) + '</span></div></div>'; }).join(""); }
+    return h;
+  }
+  function amView(){
+    if(amStack.length){ var v = amStack[amStack.length - 1]; return (v.k === "pls" || v.k === "ars" || v.k === "als") ? amListPage(v) : amDetail(v); }
+    return {home:amHome,"new":amNew,radio:amRadio,lib:amLib,search:amSearch}[amTab]();
+  }
+  var AMTI = {
+    home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>',
+    "new":'<svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="1.600" fill="currentColor"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.600" fill="currentColor"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.600" fill="currentColor"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.600" fill="currentColor"/></svg>',
+    radio:'<svg viewBox="0 0 24 24"><path d="M6.500 6.500a8 8 0 0 0 0 11M17.500 6.500a8 8 0 0 1 0 11M9.500 9a4 4 0 0 0 0 6M14.500 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.800" fill="currentColor"/></svg>',
+    lib:'<svg viewBox="0 0 24 24"><path d="M9 17.500V6.200l9-1.700v11.300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.500" r="2.600" fill="currentColor"/><circle cx="16" cy="15.800" r="2.600" fill="currentColor"/></svg>',
+    search:'<svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>'
+  };
+  var AMTN = {home:"ホーム","new":"新着",radio:"ラジオ",lib:"ライブラリ",search:"検索"};
+  var AMPL = '<svg viewBox="0 0 16 16"><path d="M3 1.500l11 6.500-11 6.500z" fill="currentColor"/></svg>', AMPA = '<svg viewBox="0 0 16 16"><rect x="2.500" y="1.500" width="4" height="13" rx="1" fill="currentColor"/><rect x="9.500" y="1.500" width="4" height="13" rx="1" fill="currentColor"/></svg>';
+  var AMFW = '<svg viewBox="0 0 22 14"><path d="M1 1l9 6-9 6zM11 1l9 6-9 6z" fill="currentColor"/></svg>', AMBW = '<svg viewBox="0 0 22 14"><path d="M21 1l-9 6 9 6zM11 1L2 7l9 6z" fill="currentColor"/></svg>';
+  function amDraw(){
+    var om = amEl.querySelector("#amMain"), os = om ? om.scrollTop : 0, ol = amEl.querySelector("#amNp .am-ql"), ols = ol ? ol.scrollTop : 0;
+    amLists = {};
+    var cur = AMT[amNowId()];
+    var mini = '<div class="am-mini" data-amopen="1">' + amCv(cur.c, "s") + '<b>' + amE(cur.t) + '</b><i class="am-mb" data-amtog="1">' + (amPlay ? AMPA : AMPL) + '</i><i class="am-mb" data-amnext="1">' + AMFW + '</i></div>';
+    var tabs = '<div class="am-tabs">' + ["home","new","radio","lib","search"].map(function(k){ return '<div class="am-tb' + (amTab === k ? " on" : "") + '" data-amtab="' + k + '">' + AMTI[k] + '<span>' + AMTN[k] + '</span></div>'; }).join("") + '</div>';
+    amUi.innerHTML = '<div class="am-main" id="amMain">' + amView() + '</div>' + mini + tabs + '<div class="am-np' + (amNp ? " show" : "") + '" id="amNp"></div><div class="am-sh' + (amSh ? " show" : "") + '" id="amSh"></div><div class="am-toast" id="amToast"></div>';
+    var nm = amEl.querySelector('#amMain'); if(nm) nm.scrollTop = os;
+    amNpDraw(); amShDraw();
+    var nl = amEl.querySelector('#amNp .am-ql'); if(nl) nl.scrollTop = ols;
+    amYtApply(); amYtPos();
+  }
+  function amNpDraw(){
+    var np = amEl.querySelector("#amNp"); if(!np) return;
+    var x = AMT[amNowId()], fav = amFav[x.id];
+    var h = '<div class="am-nbg" style="background:linear-gradient(170deg,' + x.c[0] + ',' + x.c[1] + ')"></div><div class="am-grip" data-amclose="1"></div>';
+    if(amNpV === "art"){
+      h += '<div class="am-art' + (amPlay ? " pl" : "") + '">' + amCv(x.c, "xl") + '</div>';
+      h += '<div class="am-ti"><div class="am-tx"><b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div><i class="am-star' + (fav ? " on" : "") + '" data-amfav="' + x.id + '"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.200.8-4.600 4.300 1.200 6.100L12 16.800 6.500 19.900l1.200-6.100L3.100 9.500l6.200-.8z" fill="' + (fav ? "#fff" : "none") + '" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/></svg></i><i class="am-star" data-amdot="' + x.id + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="rgba(255,255,255,.25)"/><circle cx="7.800" cy="12" r="1.200" fill="#fff"/><circle cx="12" cy="12" r="1.200" fill="#fff"/><circle cx="16.200" cy="12" r="1.200" fill="#fff"/></svg></i></div>';
+    } else {
+      h += '<div class="am-qh">' + amCv(x.c, "s") + '<div class="am-tx"><b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div></div><div class="am-qt">再生待ち<span><i class="' + (amShuf ? "on" : "") + '" data-amshf="1">⤮</i><i class="' + (amRep ? "on" : "") + '" data-amrep="1">' + (amRep === 2 ? "↻1" : "↻") + '</i></span></div><div class="am-ql">' + amQueue.map(function(id,i){ var y = AMT[id]; return '<div class="am-qr' + (i === amQi ? " on" : "") + '" data-amq="' + i + '">' + amCv(y.c, "s") + '<div class="am-tx"><b>' + amE(y.t) + '</b><span>' + amE(y.a) + '</span></div>' + (i === amQi ? '<em>再生中</em>' : '') + '</div>'; }).join("") + '</div>';
+    }
+    h += '<div class="am-sk" id="amSk"><div class="am-skb"><div class="am-skf" id="amSkF" style="width:' + (amPos / x.d * 100) + '%"></div></div><div class="am-skt"><span id="amT1">' + amF(amPos) + '</span><span id="amT2">-' + amF(x.d - amPos) + '</span></div></div>';
+    h += '<div class="am-ctl"><i data-amprev="1">' + AMBW + '</i><i class="big" data-amtog="1">' + (amPlay ? AMPA : AMPL) + '</i><i data-amnext="1">' + AMFW + '</i></div>';
+    h += '<div class="am-vol"><svg viewBox="0 0 14 14"><path d="M1 5h3l4-3v10L4 9H1z" fill="#fff" opacity=".7"/></svg><div class="am-vb" id="amVb"><div class="am-vf" id="amVf" style="width:' + (amVol * 100) + '%"></div></div><svg viewBox="0 0 18 14"><path d="M1 5h3l4-3v10L4 9H1zM11 4a4 4 0 0 1 0 6M13.500 2a7 7 0 0 1 0 10" fill="#fff" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".7"/></svg></div>';
+    h += '<div class="am-bot"><i class="' + (amNpV === "q" ? "" : "") + '" data-amlyr="1"><svg viewBox="0 0 24 24"><path d="M4 6.500a2.500 2.500 0 0 1 2.500-2.500h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-4.500 4v-4A2.500 2.500 0 0 1 4 13.500z" fill="#fff" opacity=".75"/></svg></i><i data-amair="1"><svg viewBox="0 0 24 24"><path d="M12 14l5 6H7zM7 16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2" fill="none" stroke="#fff" stroke-width="1.800" stroke-linejoin="round" opacity=".75"/></svg></i><i class="' + (amNpV === "q" ? "on" : "") + '" data-amqv="1"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i></div>';
+    np.innerHTML = h;
+  }
+  function amShDraw(){
+    var el = amEl.querySelector("#amSh"); if(!el) return;
+    if(!amSh){ el.innerHTML = ""; return; }
+    var x = AMT[amSh], acts = [["次に再生","next"],["最後に再生","last"],[amFav[x.id] ? "お気に入りから削除" : "お気に入りに追加","fav"],["プレイリストに追加","pl"],["ライブラリに追加","lib"],["アーティストを表示","ar"],["アルバムを表示","al"]];
+    el.innerHTML = '<div class="am-shb" data-amshx="1"></div><div class="am-shc"><div class="am-shh">' + amCv(x.c, "s") + '<div class="am-tx"><b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div></div>' + acts.map(function(a){ return '<div class="am-sha" data-amsa="' + a[1] + '">' + a[0] + '</div>'; }).join("") + '</div>';
+  }
+  function amToast(t){ var e = amEl.querySelector("#amToast"); if(!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(function(){ e.classList.remove("show"); }, 1400); }
+  function amSet(ids, i, shuf){
+    amQueue = ids.slice();
+    if(shuf){ var cur = ids[i], rest = ids.filter(function(_,j){ return j !== i; }); for(var a = rest.length - 1; a > 0; a--){ var b = Math.floor(Math.random()*(a+1)), t = rest[a]; rest[a] = rest[b]; rest[b] = t; } amQueue = [cur].concat(rest); amQi = 0; amShuf = 1; }
+    else { amQi = i; }
+    amPos = 0; amPlay = true; amTick(); amDraw();
+  }
+  function amTick(){
+    clearInterval(amTm);
+    amTm = setInterval(function(){
+      if(amYtOn()){
+        if(amYp && amYp.getPlayerState && amYp.getPlayerState() === 1 && !amEl._drag){
+          amPos = amYp.getCurrentTime(); var dd = amYp.getDuration(); if(dd > 1) AMT[amNowId()].d = dd; amUpd();
+        }
+        return;
+      }
+      if(!amPlay) return;
+      amPos += .5; var x = AMT[amNowId()];
+      if(amPos >= x.d){ amStep(1, true); return; }
+      amUpd();
+    }, 500);
+  }
+  /* ---- YouTube 再生 ---- */
+  var amYp = null, amYr = false, amYl = "", amYf = {}, amYs = false;
+  function amYtVid(){ var v = AMT[amNowId()].yt; return v && !amYf[v] ? v : ""; }
+  function amYtOn(){ return !!(amYtVid() && amYr); }
+  function amYtLoad(){
+    if(amYs) return; amYs = true;
+    window.onYouTubeIframeAPIReady = function(){
+      amYp = new YT.Player("amYtP", {width:"100%", height:"100%", videoId: amYtVid() || undefined,
+        playerVars:{playsinline:1, controls:0, disablekb:1, rel:0, fs:0, iv_load_policy:3, modestbranding:1},
+        events:{
+          onReady:function(){ amYr = true; amYl = amYtVid(); amYp.setVolume(amVol*100); amYtApply(); amYtPos(); },
+          onStateChange:function(e){
+            if(e.data === 0){ if(amRep === 2){ amYp.seekTo(0, true); amYp.playVideo(); } else amStep(1, true); }
+            else if(e.data === 1){ if(!amPlay){ amPlay = true; amDraw(); } }
+          },
+          onError:function(e){ var v = amYtVid(); if(v){ amYf[v] = 1; amYl = ""; amToast("この動画は埋め込み再生できません (" + e.data + ")"); amYtApply(); amYtPos(); } }
+        }});
+    };
+    if(window.YT && window.YT.Player){ window.onYouTubeIframeAPIReady(); return; }
+    var sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
+  }
+  function amYtApply(){
+    if(!amYr || !amYp) return;
+    var v = amYtVid();
+    if(!v){ if(amYl){ try{ amYp.pauseVideo(); }catch(e){} amYl = ""; } return; }
+    if(amYl !== v){ amYl = v; if(amPlay) amYp.loadVideoById(v, amPos); else amYp.cueVideoById(v, amPos); return; }
+    var st = amYp.getPlayerState();
+    if(amPlay && st !== 1 && st !== 3) amYp.playVideo();
+    else if(!amPlay && st === 1) amYp.pauseVideo();
+  }
+  function amYtPos(toMini){
+    var w = amEl.querySelector("#amYt"), p = document.getElementById("amYtP"); if(!w) return;
+    if(!amYtOn()){ w.style.cssText = "display:block;left:-999px;top:0;width:200px;height:200px;z-index:1"; return; }
+    var slot = null;
+    if(amNp && !toMini) slot = amEl.querySelector(amNpV === "art" ? ".am-art .am-cv" : ".am-qh .am-cv");
+    if(!slot) slot = amEl.querySelector(".am-mini .am-cv");
+    if(!slot){ w.style.cssText = "display:block;left:-999px;top:0;width:200px;height:200px;z-index:1"; return; }
+    var er = amEl.getBoundingClientRect(), sr = slot.getBoundingClientRect(), k = er.width / amEl.offsetWidth || 1;
+    var x = (sr.left - er.left)/k, y = (sr.top - er.top)/k, sz = sr.width/k;
+    w.style.cssText = "display:block;left:" + x + "px;top:" + y + "px;width:" + sz + "px;height:" + sz + "px;border-radius:" + (amNp && !toMini ? 10 : 4) + "px;z-index:" + (amNp && !toMini ? 6 : 4);
+    if(p){ var vw = sz * 16/9; p.style.cssText = "position:absolute;max-width:none;border:0;height:" + sz + "px;width:" + vw + "px;left:" + (-(vw - sz)/2) + "px;top:0"; }
+  }
+  function amUpd(){
+    var x = AMT[amNowId()], f = amEl.querySelector("#amSkF"); if(!f) return;
+    f.style.width = (amPos / x.d * 100) + "%";
+    var a = amEl.querySelector("#amT1"), b = amEl.querySelector("#amT2"); if(a) a.textContent = amF(amPos); if(b) b.textContent = "-" + amF(x.d - amPos);
+  }
+  function amStep(dir, auto){
+    if(dir > 0){
+      if(auto && amRep === 2){ amPos = 0; if(amYtOn()) amYp.seekTo(0, true); amUpd(); return; }
+      if(amQi < amQueue.length - 1) amQi++; else if(amRep === 1) amQi = 0; else { amPlay = false; amPos = 0; amDraw(); return; }
+    } else {
+      if(amPos > 3){ amPos = 0; if(amYtOn()) amYp.seekTo(0, true); amUpd(); return; }
+      if(amQi > 0) amQi--; else amQi = 0;
+    }
+    amPos = 0; amPlay = true; amDraw();
+  }
+  function amSlide(el, cb){
+    el.addEventListener("pointerdown", function(e){
+      el.setPointerCapture(e.pointerId);
+      function mv(ev){ var r = el.getBoundingClientRect(); cb(Math.max(0, Math.min(1, (ev.clientX - r.left)/r.width))); }
+      mv(e);
+      function up(){ el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); }
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+  }
+  amEl.addEventListener("pointerdown", function(e){
+    var sk = e.target.closest("#amSk .am-skb, #amSk"), vb = e.target.closest("#amVb");
+    if(sk && amEl.contains(sk) && !amEl._drag){
+      amEl._drag = 1; var bar = amEl.querySelector("#amSk .am-skb");
+      var mv = function(ev){ var r = bar.getBoundingClientRect(), x = AMT[amNowId()]; amPos = Math.max(0, Math.min(1, (ev.clientX - r.left)/r.width)) * x.d; amUpd(); };
+      mv(e); var up = function(){ amEl._drag = 0; if(amYtOn()) amYp.seekTo(amPos, true); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+    } else if(vb && !amEl._drag){
+      amEl._drag = 1;
+      var mv2 = function(ev){ var r = vb.getBoundingClientRect(); amVol = Math.max(0, Math.min(1, (ev.clientX - r.left)/r.width)); var f = amEl.querySelector("#amVf"); if(f) f.style.width = (amVol*100) + "%"; if(amYr) amYp.setVolume(amVol*100); };
+      mv2(e); var up2 = function(){ amEl._drag = 0; window.removeEventListener("pointermove", mv2); window.removeEventListener("pointerup", up2); };
+      window.addEventListener("pointermove", mv2); window.addEventListener("pointerup", up2);
+    }
+  });
+  function amGo(v){
+    var LB = {pls:"プレイリスト",ars:"アーティスト",als:"アルバム",sgs:"曲",fav:"お気に入りの曲"};
+    var pl = v.k === "pl" ? AMP.filter(function(x){ return x.id === v.id; })[0].n : null;
+    v.lab = LB[v.k] || pl || (v.k === "st" ? AMR[v.id][0] : v.id);
+    v.back = amStack.length ? amStack[amStack.length-1].lab : AMTN[amTab];
+    amStack.push(v); amDraw();
+  }
+  amEl.addEventListener("click", function(e){
+    var t = e.target, q;
+    if((q = t.closest("[data-amdot]"))){ e.stopPropagation(); amSh = +q.getAttribute("data-amdot"); amShDraw(); amEl.querySelector("#amSh").classList.add("show"); return; }
+    if((q = t.closest("[data-amshx]"))){ amSh = null; amEl.querySelector("#amSh").classList.remove("show"); amShDraw(); return; }
+    if((q = t.closest("[data-amsa]"))){
+      var a = q.getAttribute("data-amsa"), id = amSh; amSh = null; amEl.querySelector("#amSh").classList.remove("show"); amShDraw();
+      if(a === "next"){ amQueue.splice(amQi + 1, 0, id); amToast("次に再生します"); }
+      else if(a === "last"){ amQueue.push(id); amToast("最後に再生します"); }
+      else if(a === "fav"){ if(amFav[id]) delete amFav[id]; else amFav[id] = 1; amToast(amFav[id] ? "お気に入りに追加しました" : "お気に入りから削除しました"); amNpDraw(); }
+      else if(a === "pl") amToast("プレイリストに追加しました");
+      else if(a === "lib") amToast("ライブラリに追加しました");
+      else if(a === "ar"){ amNp = false; amStack = []; amGo({k:"ar", id:AMT[id].a }); }
+      else if(a === "al"){ amNp = false; amStack = []; amGo({k:"al", id:AMT[id].al }); }
+      return;
+    }
+    if((q = t.closest("[data-amfav]"))){ var fi = +q.getAttribute("data-amfav"); if(amFav[fi]) delete amFav[fi]; else { amFav[fi] = 1; amToast("お気に入りに追加しました"); } amNpDraw(); return; }
+    if(t.closest("[data-amclose]")){ amNp = false; amEl.querySelector("#amNp").classList.remove("show"); amYtPos(); return; }
+    if(t.closest("[data-amtog]")){ e.stopPropagation(); amPlay = !amPlay; amDraw(); return; }
+    if(t.closest("[data-amnext]")){ e.stopPropagation(); amStep(1); return; }
+    if(t.closest("[data-amprev]")){ amStep(-1); return; }
+    if(t.closest("[data-amqv]")){ amNpV = amNpV === "q" ? "art" : "q"; amNpDraw(); amYtPos(); return; }
+    if(t.closest("[data-amlyr]")){ amToast("この曲の歌詞は表示できません"); return; }
+    if(t.closest("[data-amair]")){ amToast("AirPlay"); return; }
+    if(t.closest("[data-amshf]")){ amShuf = amShuf ? 0 : 1; amNpDraw(); amToast(amShuf ? "シャッフル: オン" : "シャッフル: オフ"); return; }
+    if(t.closest("[data-amrep]")){ amRep = (amRep + 1) % 3; amNpDraw(); amToast(["リピート: オフ","リピート: すべて","リピート: 1曲"][amRep]); return; }
+    if((q = t.closest("[data-amq]"))){ amQi = +q.getAttribute("data-amq"); amPos = 0; amPlay = true; amDraw(); return; }
+    if(t.closest("[data-amopen]")){ amNp = true; amNpV = "art"; amNpDraw(); setTimeout(function(){ var n = amEl.querySelector("#amNp"); if(n) n.classList.add("show"); }, 10); setTimeout(function(){ if(amNp) amYtPos(); }, 470); return; }
+    if((q = t.closest("[data-amtab]"))){ var nt = q.getAttribute("data-amtab"); if(nt === amTab && !amStack.length){ var m = amEl.querySelector("#amMain"); if(m) m.scrollTop = 0; return; } amTab = nt; amStack = []; amDraw(); return; }
+    if(t.closest("[data-amback]")){ amStack.pop(); amDraw(); return; }
+    if((q = t.closest("[data-amplayall]"))){ var l = amLists[q.getAttribute("data-amplayall")]; amShuf = 0; amSet(l, 0, false); return; }
+    if((q = t.closest("[data-amshuf]"))){ var l2 = amLists[q.getAttribute("data-amshuf")]; amSet(l2, Math.floor(Math.random()*l2.length), true); return; }
+    if((q = t.closest("[data-ampl]"))){ amGo({k:"pl", id:q.getAttribute("data-ampl") }); return; }
+    if((q = t.closest("[data-amar]"))){ amGo({k:"ar", id:q.getAttribute("data-amar") }); return; }
+    if((q = t.closest("[data-amal]"))){ amGo({k:"al", id:q.getAttribute("data-amal") }); return; }
+    if((q = t.closest("[data-amst]"))){ amGo({k:"st", id:+q.getAttribute("data-amst") }); return; }
+    if((q = t.closest("[data-amlib]"))){ var k = q.getAttribute("data-amlib"); amGo({k:k }); return; }
+    if((q = t.closest("[data-amg]"))){ amQ = q.getAttribute("data-amg") === "J-POP" ? "" : ""; amToast(q.getAttribute("data-amg")); return; }
+    if((q = t.closest("[data-am]"))){ var p = q.getAttribute("data-am").split(","), L = amLists[p[0]]; if(L){ amShuf = 0; amSet(L, +p[1], false); } return; }
+  });
+  amEl.addEventListener("input", function(e){ if(e.target.id === "amQ"){ amQ = e.target.value; var r = amEl.querySelector("#amRes"); if(r) r.innerHTML = amRes(); } });
+  amEl.addEventListener("keydown", function(e){ if(e.target.id === "amQ") e.stopPropagation(); });
+  amDraw(); amTick();
+  document.querySelector(".dock .ic-music").addEventListener("click", function(){ openApp(amEl, document.createElement("div"), this, false); amYtLoad(); });
 })();
 </script>
 </body>
