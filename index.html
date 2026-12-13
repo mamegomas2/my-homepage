@@ -5602,7 +5602,7 @@ MR認定 継続研修（今年度分）
   });
   amYtLoad();   /* プレーヤーを先に用意しておく（ロック解除の操作で再生できるように） */
   var _amDoUnlock = doUnlock;
-  doUnlock = function(){ var was = unlocked; _amDoUnlock(); if(!was && unlocked){ setTimeout(function(){ if(!amEl.classList.contains("open")){ amBgOn(); amBgI.classList.add("show"); } }, 500); } };
+  doUnlock = function(){ var was = unlocked; _amDoUnlock(); if(!was && unlocked){ setTimeout(function(){ if(!amEl.classList.contains("open")){ amBgOn(); amBgI.classList.add("show"); } }, 300); } };
   new MutationObserver(function(){
     var open = amEl.classList.contains("open");
     if(open === amOpenPrev) return; amOpenPrev = open;
