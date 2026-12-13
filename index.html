@@ -2870,6 +2870,109 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
   var NFN = {all:"すべてのiCloud", trash:"最近削除した項目"}; NFOLD.forEach(function(f){ NFN[f[0]] = f[1]; });
   var NOTES = [], nxCnt = 0;
   function nn(id, f, date, pin, text, kw){ var d = new Date(date.replace(" ","T")+":00"); NOTES.push({id:id, f:f, d:d, c:new Date(d.getTime() - ((id.length*7 + id.charCodeAt(id.length-1)) % 5 + 1) * 86400000), pin:!!pin, t:text.replace(/^\n/,""), kw:kw || "", del:false}); }
+  /* ▼ ピン固定メモ「テルミーテルミー」: 本文（歌詞）は下の `` の中に自分で貼り付けてください ▼ */
+  var TELME_BODY = `大好きなきみから待っている
+정말 좋아하는 당신으로부터 기다리고 있는 
+
+電話が鳴らないまだかなまだかな待ってる
+전화가 울리지 않아 아직인가, 아직인가 기다리고 있어
+
+夕方の明かりが眩しい
+저녁놀의 빛이 눈부셔
+
+そろそろ晩御飯まだかなまだかな待ってる
+슬슬 저녁시간 아직인가, 아직인가 기다리고 있어 
+
+でも鳴らない
+하지만 울리지 않아
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+アイラビュー
+I Love you
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+アイラビュー
+I Love you
+
+きみのことが好きです 
+당신을 정말 좋아해요
+
+電話が鳴らないまだかなまだかな待ってる 
+전화가 울리지 않아 아직인가, 아직인가 기다리고 있어
+
+でも鳴らない
+하지만 울리지 않아
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+アイラビュー
+I Love you
+
+きみとぼくの距離が繋がる
+당신과 나의 거리가 이어지고
+
+愛と愛が共鳴する時
+사랑과 사랑이 공명할 때
+
+ぼくはきみの何かわかる気がするの
+내가 당신에게 있어 무엇인지 알 것 같은 기분이 들어
+
+ずっと待っています
+계속 기다리고 있어요
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+アイラビュー
+I Love you
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+テルミーテルミーテルミーウォウウォウ 
+Tell Me Tell Me Tell Me WoW WoW 
+
+アイラビュー
+I Love you
+
+きみのことが好きです
+당신을 정말 좋아해요
+
+電話が鳴ったら言いたいことがあります 
+전화벨이 울리면 말하고 싶은 것이 있어요`;
+  nn("n_telme","f0","2026-12-16 08:00",1,"テルミーテルミー\n" + TELME_BODY);
   nn("n1","f0","2026-12-15 16:05",0,`
 東都大学病院 薬剤部｜高橋先生
 # 基本
