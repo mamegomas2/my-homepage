@@ -5588,8 +5588,11 @@ MR認定 継続研修（今年度分）
   var amBgI = document.createElement("div"); amBgI.className = "am-bgi"; amBgI.innerHTML = '<svg class="n" viewBox="0 0 24 24"><path d="M9 18V5.2l10-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="18" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="16.6" cy="16" rx="3.4" ry="2.8" fill="currentColor"/></svg><i></i><span>' + AMT[22].t.split('').map(function(ch,k){ return '<b style="animation-delay:' + ((k+1)*.108).toFixed(2) + 's">' + amE(ch) + '</b>'; }).join('') + '</span>';
   screenEl.appendChild(amBgI);
   function amBgDraw(){ if(!amBgI) return; amBgI.classList.toggle("off", !(amBg && amPlay)); }
+  var amBgPos = 0;   /* ホームBGMの再生位置（アプリ内の再生とは別に保持） */
   function amBgOn(){
-    if(amNowId() !== 22){ amQueue = amBgQ.slice(); amQi = 0; amPos = 0; amShuf = 0; }
+    var same = amNowId() === 22;
+    amQueue = amBgQ.slice(); amQi = 0; amPos = amBgPos; amShuf = 0;
+    if(same && amYr && amYp){ try{ amYp.seekTo(amBgPos, true); }catch(e){} }
     amBg = true; amPlay = !amBgOff; amPrime = false; try{ if(amPlay && amYp && amYr) amYp.unMute(); }catch(e){} amDraw(); amBgDraw();
   }
   amBgI.addEventListener("click", function(e){
@@ -5599,12 +5602,12 @@ MR認定 継続研修（今年度分）
   });
   amYtLoad();   /* プレーヤーを先に用意しておく（ロック解除の操作で再生できるように） */
   var _amDoUnlock = doUnlock;
-  doUnlock = function(){ var was = unlocked; _amDoUnlock(); if(!was && unlocked){ amBgOn(); amBgI.classList.add("show"); } };
+  doUnlock = function(){ var was = unlocked; _amDoUnlock(); if(!was && unlocked){ setTimeout(function(){ if(!amEl.classList.contains("open")){ amBgOn(); amBgI.classList.add("show"); } }, 500); } };
   new MutationObserver(function(){
     var open = amEl.classList.contains("open");
     if(open === amOpenPrev) return; amOpenPrev = open;
     if(!unlocked) return;
-    if(open){ if(amBg){ amBg = false; amPlay = false; amDraw(); } }
+    if(open){ if(amBg){ amBgPos = amPos; amBg = false; amPlay = false; amPos = 0; if(amYr && amYp){ try{ amYp.pauseVideo(); amYp.seekTo(0, true); }catch(e){} } amDraw(); } }
     else { amBgOn(); }
   }).observe(amEl, {attributes:true, attributeFilter:["class"]});
   var amOpenPrev = false;
