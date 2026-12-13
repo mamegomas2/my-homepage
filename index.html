@@ -1233,6 +1233,16 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 #amUi{position:absolute;inset:0}
 #amYt{position:absolute;overflow:hidden;background:#000;left:-999px;top:0;width:200px;height:200px;pointer-events:none;z-index:1}
 #amYt iframe{pointer-events:none}
+
+.am-bgi{position:absolute;left:14px;bottom:106px;z-index:3;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:8px;letter-spacing:.2px;color:rgba(60,60,67,.42);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .4s}
+.am-bgi.show{opacity:1;pointer-events:auto}
+.am-bgi svg.n{width:10px;height:10px;flex:none;color:rgba(60,60,67,.5);animation:amBgB 2.6s ease-in-out infinite}
+.am-bgi span b{display:inline-block;font-weight:400;animation:amBgB 2.6s ease-in-out infinite}
+.am-bgi i{display:none;width:6px;height:6px;border-radius:1.2px;background:rgba(60,60,67,.45);flex:none;margin:2px}
+.am-bgi.off svg.n{display:none}
+.am-bgi.off span b{animation:none}
+.am-bgi.off i{display:block}
+@keyframes amBgB{0%,22%,100%{transform:translateY(0)}8%{transform:translateY(-1.6px)}}
 </style>
 </head>
 <body>
@@ -5231,45 +5241,63 @@ MR認定 継続研修（今年度分）
   var amEl = document.getElementById("am");
   /* ▼ 曲データ: t=曲名 a=アーティスト al=アルバム d=秒数 c=ジャケット色 ▼ */
   var AMT = [
-    {id:0,t:"Lemon",a:"米津玄師",al:"Lemon - シングル",d:255,c:["#f6d743","#e8a21c"]},
-    {id:1,t:"Pretender",a:"Official髭男dism",al:"Pretender - シングル",d:326,c:["#2f3b52","#8a5a6e"]},
-    {id:2,t:"アイドル",a:"YOASOBI",al:"アイドル - シングル",d:213,c:["#ff7ab8","#7a5cff"]},
-    {id:3,t:"怪獣の花唄",a:"Vaundy",al:"strobo",d:255,c:["#3ba776","#173b3a"]},
-    {id:4,t:"白日",a:"King Gnu",al:"CEREMONY",d:273,c:["#d9d4cc","#7c8794"]},
-    {id:5,t:"恋",a:"星野源",al:"恋 - シングル",d:301,c:["#f58b6b","#c94a63"]},
-    {id:6,t:"夜に駆ける",a:"YOASOBI",al:"夜に駆ける - シングル",d:261,c:["#16224d","#4b6fd6"]},
-    {id:7,t:"栄光の架橋",a:"ゆず",al:"栄光の架橋 - シングル",d:304,c:["#8cc8f0","#2f6fb0"]},
-    {id:8,t:"Take Five",a:"The Dave Brubeck Quartet",al:"Time Out",d:324,c:["#c3a26b","#4a3320"]},
-    {id:9,t:"Fly Me to the Moon",a:"Frank Sinatra",al:"It Might as Well Be Swing",d:148,c:["#27324a","#9db4d8"]},
-    {id:10,t:"うっせぇわ",a:"Ado",al:"うっせぇわ - シングル",d:204,c:["#e23b3b","#1a1a1a"]},
-    {id:11,t:"Subtitle",a:"Official髭男dism",al:"Subtitle - シングル",d:292,c:["#9a8cf0","#3e2f7a"]}
+    {id:0,t:"ぼくがあいつを殺した",a:"zukio",al:"ぼくがあいつを殺した - シングル",d:202,yt:"M_J4ejBrdjo",c:["#d8cf5a","#4a4a1a"]},
+    {id:1,t:"淋病エイズ梅毒",a:"るる",al:"淋病エイズ梅毒 - シングル",d:205,yt:"5QpoHqd_FXY",c:["#d6a0a8","#3a2a3a"]},
+    {id:2,t:"僕らの記憶を掠わないで",a:"鳴花ヒメ・鳴花ミコト",al:"僕らの記憶を掠わないで - シングル",d:251,yt:"hWjcI4d9odg",c:["#2a3038","#0e1014"]},
+    {id:3,t:"you are my curse",a:"nyamura",al:"you are my curse - シングル",d:138,yt:"Ug5PEHr-SxQ",c:["#e8e4f0","#8a8aa8"]},
+    {id:4,t:"画脂鏤氷",a:"かんてゐく",al:"画脂鏤氷 - シングル",d:201,yt:"ZPDpgOMB16w",c:["#a8c8d8","#2a4a6a"]},
+    {id:5,t:"カプリスキャスト",a:"鳴花ミコト",al:"カプリスキャスト - シングル",d:189,yt:"dme5-Mtg-AM",c:["#c8a0d8","#4a2a6a"]},
+    {id:6,t:"look at the sea",a:"おいしくるメロンパン",al:"look at the sea - シングル",d:208,yt:"VtqnjYMdCAQ",c:["#8ac0d8","#1a4a6a"]},
+    {id:7,t:"死ぬのがいいわ",a:"藤井風",al:"死ぬのがいいわ - シングル",d:192,yt:"dawrQnvwMTY",c:["#c9a0b0","#4a2f45"]},
+    {id:8,t:"君が死んでも許してあげるよ",a:"Kikuo",al:"君が死んでも許してあげるよ - シングル",d:240,yt:"ThOViq2fHqg",c:["#a82a3a","#1a0a10"]},
+    {id:9,t:"童話になったらいいのに",a:"電ǂ鯨",al:"童話になったらいいのに - シングル",d:199,yt:"O0bvnyGPdFM",c:["#f0d0a8","#a86a4a"]},
+    {id:10,t:"人間みたいね",a:"キタニタツヤ",al:"人間みたいね - シングル",d:241,yt:"cBxQ6bmy_9I",c:["#6a7a8a","#1a222a"]},
+    {id:11,t:"ロウワー",a:"ぬゆり",al:"ロウワー - シングル",d:230,yt:"3sEptl-psU0",c:["#d8a8c0","#5a3a5a"]},
+    {id:12,t:"三日月ステップ",a:"初音ミク",al:"三日月ステップ - シングル",d:187,yt:"YCoauaN_CMI",c:["#f0e090","#4a6aa0"]},
+    {id:13,t:"くつずれ",a:"ハチワレ(CV.田中誠人)",al:"映画ちいかわ 人魚の島のひみつ OST",d:168,yt:"XxRkIoZqf20",c:["#bfe3f0","#6fa8c9"]},
+    {id:14,t:"島のうた",a:"島民",al:"映画ちいかわ 人魚の島のひみつ OST",d:134,yt:"LF0HRg8w4ws",c:["#ffe0a8","#f08c6a"]},
+    {id:15,t:"今日の日はさようなら(ハチワレver.)",a:"ハチワレ(CV.田中誠人)",al:"映画ちいかわ 人魚の島のひみつ OST",d:150,yt:"TX-FslNs1-E",c:["#ffd0c0","#e26a6a"]},
+    {id:16,t:"島のうた(セイレーンver.)",a:"セイレーン(CV.鈴木みのり)",al:"映画ちいかわ 人魚の島のひみつ OST",d:150,yt:"8-WNv__nxlM",c:["#a8e0d8","#3a8aa8"]},
+    {id:17,t:"うさぎラップ(ソロver.)",a:"うさぎ(CV.小澤亜李)",al:"映画ちいかわ 人魚の島のひみつ OST",d:95,yt:"wFOjWCLPDDM",c:["#fff0a8","#f0b040"]},
+    {id:18,t:"うさぎラップ (リズム感のある者たちver.)",a:"うさぎ(CV.小澤亜李)",al:"映画ちいかわ 人魚の島のひみつ OST",d:110,yt:"oR7b4wJtBOY",c:["#ffe6a0","#e8a020"]},
+    {id:19,t:"今日の日はさようなら(合唱ver.)",a:"映画ちいかわ 人魚の島のひみつ",al:"映画ちいかわ 人魚の島のひみつ OST",d:150,yt:"4lN3fJcPgjU",c:["#d8c8f0","#7a6ac8"]},
+    {id:20,t:"島のうた(島二郎ver.)",a:"島二郎(CV.最上嗣生)",al:"映画ちいかわ 人魚の島のひみつ OST",d:125,yt:"BGRTt2kE-fA",c:["#f0e0a0","#c8a050"]},
+    {id:21,t:"机さする",a:"ちいかわ(CV.青木遙)",al:"映画ちいかわ 人魚の島のひみつ OST",d:185,yt:"E4gCScMIHUc",c:["#ffd6e4","#e88ab0"]},
+    {id:22,t:"テルミーテルミーテルミー",a:"歌愛ユキ",al:"テルミーテルミーテルミー - シングル",d:144,yt:"sK805I_I5s0",c:["#ffd1dc","#f58fb0"]},
+    {id:23,t:"さくらんぼ",a:"大塚 愛",al:"LOVE PUNCH",d:244,yt:"upODO6OuOOk",c:["#ffb3c1","#e8505b"]},
+    {id:24,t:"トリセツ",a:"西野カナ",al:"Just LOVE",d:269,yt:"iw_1zU2MSc8",c:["#ffe0ec","#f08cae"]},
+    {id:25,t:"Ototoioide",a:"Hanae",al:"Kamisama no Kamisama / Ototoioide",d:230,yt:"cVu2MX6eDJE",c:["#fff2a8","#8fd9b0"]}
   ];
   /* ▼ アルバムアート（任意）: アルバム名ごとに画像のURLかパスを "" の中に入れると、ジャケットが差し替わります ▼ */
   var AMIMG = {
-    "Lemon - シングル":"", "Pretender - シングル":"", "アイドル - シングル":"", "strobo":"", "CEREMONY":"", "恋 - シングル":"",
-    "夜に駆ける - シングル":"", "栄光の架橋 - シングル":"", "Time Out":"", "It Might as Well Be Swing":"", "うっせぇわ - シングル":"", "Subtitle - シングル":""
+    "ぼくがあいつを殺した - シングル":"",
+    "淋病エイズ梅毒 - シングル":"",
+    "僕らの記憶を掠わないで - シングル":"",
+    "you are my curse - シングル":"",
+    "画脂鏤氷 - シングル":"",
+    "カプリスキャスト - シングル":"",
+    "look at the sea - シングル":"",
+    "死ぬのがいいわ - シングル":"",
+    "君が死んでも許してあげるよ - シングル":"",
+    "童話になったらいいのに - シングル":"",
+    "人間みたいね - シングル":"",
+    "ロウワー - シングル":"",
+    "三日月ステップ - シングル":""
   };
   AMT.forEach(function(x){ if(AMIMG[x.al]) x.c.img = AMIMG[x.al]; });
-  /* ▼ YouTube: 曲名ごとに動画ID（youtu.be/ の後ろの文字）を "" の中に入れると、その曲が実際に再生されます ▼ */
-  var AMYT = {
-    "Pretender":"HaHYSem1nz4",
-    "怪獣の花唄":"3PVf3JbCFo4",
-    "Lemon":"3NNhrqHZqlI"   /* 前のレモンのリンク: rghsGdlg4Ok */
-  };
-  AMT.forEach(function(x){ x.yt = AMYT[x.t] || ""; });
+  /* YouTube の動画ID は各曲の yt:"" に入っています（youtu.be/ の後ろの文字） */
   var AMP = [
-    {id:"p1",n:"通勤ドライブ",s:"敏行",ids:[3,0,1,4,5,10],c:["#ff6a3d","#c8213c"]},
-    {id:"p2",n:"こゆのお気に入り",s:"敏行",ids:[2,6,5,11,0],c:["#ff8fc2","#b06cf0"]},
-    {id:"p3",n:"寝る前に",s:"敏行",ids:[9,8,7,4],c:["#2c3e6b","#0f1a33"]},
-    {id:"p4",n:"今週のヘビロテ",s:"Apple Music",ids:[1,2,3,6,11,4],c:["#4aa0ff","#2f58d0"]}
+    {id:"p7",n:"にいさん、これ聴いてっ!",s:"こゆ",ids:[22,25,24,23],c:["#ffd1dc","#f58fb0"]},
+    {id:"p6",n:"ちいかわ 人魚の島 OST",s:"こゆ",ids:[13,14,15,16,17,18,19,20,21],c:["#bfe3f0","#f4a6c2"]},
+    {id:"p1",n:"敏行",s:"敏行",ids:[0,1,2,3,4,5,6,7,8,9,10,11,12],c:["#d8cf5a","#2a3038"]}
   ];
   var AMG = [["J-POP","#f45b69"],["ロック","#4f6fe0"],["ジャズ","#c79a3b"],["アニメ","#e86bb4"],["R&B/ソウル","#7a4cc4"],["クラシック","#4c9a8a"],["ヒップホップ","#d07a2d"],["エレクトロニック","#2aa3c4"],["映画音楽","#a24a4a"],["ワークアウト","#3f9a4f"]];
   var AMR = [["Apple Music 1","ヒットを世界へ。毎日お届け。"],["Apple Music Hits","時代を超える名曲たち"],["Apple Music Chill","ゆったり過ごす時間に"],["J-POPステーション","いま聴きたい日本のポップス"]];
   var amUi = document.createElement("div"); amUi.id = "amUi"; amEl.appendChild(amUi);
   var amYw = document.createElement("div"); amYw.id = "amYt"; amYw.innerHTML = '<div id="amYtP"></div>'; amEl.appendChild(amYw);
   var amTab = "home", amStack = [], amCur = 1, amPos = 0, amPlay = false, amShuf = 0, amRep = 0, amVol = .7, amNp = false, amNpV = "art", amQ = "", amTm = null;
-  var amQueue = [1,2,3,6,11,4,0], amQi = 0, amFav = {5:1,2:1,6:1}, amLists = {}, amSh = null;
-  amQueue = [1,2,3,6,11,4,0]; amQi = 0; amCur = 1;
+  var amQueue = [22,25,24,23], amQi = 0, amFav = {}, amLists = {}, amSh = null;
+  amQueue = [22,25,24,23]; amQi = 0; amCur = 22;
   function amF(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + ("0" + (s%60)).slice(-2); }
   function amE(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   var AMNOTE = '<svg viewBox="0 0 24 24"><path d="M9 17.5V6.2l9-1.7v11.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.4" fill="#fff"/><circle cx="16" cy="15.8" r="2.4" fill="#fff"/></svg>';
@@ -5289,30 +5317,30 @@ MR認定 継続研修（今年度分）
   }
   function amSec(t){ return '<div class="am-sec">' + t + '<svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="#999" stroke-width="1.6" stroke-linecap="round"/></svg></div>'; }
   function amHome(){
-    var rec = amLst([1,3,0,6,4,2]), rec2 = amLst([5,2,6,11,0,1]);
+    var rec = amLst([22,13,14,15,16,17]), rec2 = amLst([19,20,21,13,14]);
     var h = amHead("ホーム");
-    h += amSec("最近の再生") + '<div class="am-hs">' + [1,3,0,6,4,2].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
-    h += '<div class="am-feat" data-ampl="p2" style="background:linear-gradient(150deg,' + AMP[1].c[0] + ',' + AMP[1].c[1] + ')"><small>あなたのために</small><b>こゆのお気に入り</b><span>敏行のプレイリスト</span><em>▶ 再生</em></div>';
+    h += amSec("最近の再生") + '<div class="am-hs">' + [22,13,14,15,16,17].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
+    h += '<div class="am-feat" data-ampl="' + AMP[0].id + '" style="background:linear-gradient(150deg,' + AMP[0].c[0] + ',' + AMP[0].c[1] + ')"><small>あなたのために</small><b>' + amE(AMP[0].n) + '</b><span>' + amE(AMP[0].s) + 'のプレイリスト</span><em>▶ 再生</em></div>';
     h += amSec("おすすめのプレイリスト") + '<div class="am-hs">' + AMP.map(function(p){ return '<div class="am-cd" data-ampl="' + p.id + '">' + amCv(p.c) + '<b>' + amE(p.n) + '</b><span>' + amE(p.s) + '</span></div>'; }).join("") + '</div>';
-    h += amSec("あなたにおすすめの曲") + '<div class="am-pad">' + [5,2,6,11,0].map(function(id,i){ return amRow(id, rec2, i); }).join("") + '</div>';
+    h += amSec("あなたにおすすめの曲") + '<div class="am-pad">' + [19,20,21,13,14].map(function(id,i){ return amRow(id, rec2, i); }).join("") + '</div>';
     return h;
   }
   function amNew(){
-    var al = amAlbums(), keys = Object.keys(al);
+    var al = amAlbums(), keys = Object.keys(al).filter(function(k){ return al[k][0] >= 13; });
     var h = amHead("新着") + '<div class="am-feat2" style="background:linear-gradient(140deg,#ff5f6d,#7b3fe4)"><small>新着ミュージック</small><b>今週の注目作品</b></div>';
     h += amSec("新作アルバム＆シングル") + '<div class="am-grid">' + keys.map(function(k){ var x = AMT[al[k][0]]; return '<div class="am-cd w" data-amal="' + amE(k) + '">' + amCv(x.c) + '<b>' + amE(x.al) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
     return h;
   }
   function amRadio(){
     var h = amHead("ラジオ");
-    h += AMR.map(function(r,i){ var c = AMP[i % 4].c; return '<div class="am-st" data-amst="' + i + '"><div class="am-stc" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div><div class="am-tx"><b>' + r[0] + '</b><span>' + r[1] + '</span></div><i class="am-live">LIVE</i></div>'; }).join("");
+    h += AMR.map(function(r,i){ var c = AMP[0].c; return '<div class="am-st" data-amst="' + i + '"><div class="am-stc" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div><div class="am-tx"><b>' + r[0] + '</b><span>' + r[1] + '</span></div><i class="am-live">LIVE</i></div>'; }).join("");
     return h;
   }
   function amLib(){
     var rows = [["プレイリスト","pls"],["アーティスト","ars"],["アルバム","als"],["曲","sgs"],["お気に入りの曲","fav"]];
     var h = amHead("ライブラリ") + '<div class="am-lib">' + rows.map(function(r){ return '<div class="am-lr" data-amlib="' + r[1] + '"><b>' + r[0] + '</b><svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" fill="none" stroke="#bbb" stroke-width="1.6" stroke-linecap="round"/></svg></div>'; }).join("") + '</div>';
-    var rec = amLst([1,2,3,6,11,4]);
-    h += amSec("最近追加した項目") + '<div class="am-grid">' + [1,2,3,6].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd w" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
+    var rec = amLst([21,20,19,18,17,16]);
+    h += amSec("最近追加した項目") + '<div class="am-grid">' + [21,20,19,18].map(function(id,i){ var x = AMT[id]; return '<div class="am-cd w" data-am="' + rec + ',' + i + '">' + amCv(x.c) + '<b>' + amE(x.t) + '</b><span>' + amE(x.a) + '</span></div>'; }).join("") + '</div>';
     return h;
   }
   function amSearch(){
@@ -5333,7 +5361,7 @@ MR認定 継続研修（今年度分）
     else if(v.k === "al"){ ids = amAlbums()[v.id]; title = v.id; sub = AMT[ids[0]].a; c = AMT[ids[0]].c; }
     else if(v.k === "fav"){ ids = AMT.filter(function(x){ return amFav[x.id]; }).map(function(x){ return x.id; }); title = "お気に入りの曲"; sub = "ライブラリ"; c = ["#ff6a88","#fa233b"]; }
     else if(v.k === "sgs"){ ids = AMT.map(function(x){ return x.id; }); title = "曲"; sub = "ライブラリ"; c = ["#9aa","#667"]; }
-    else if(v.k === "st"){ var r = AMR[v.id]; ids = [[1,2,3,4,0,5],[0,4,7,5,11,1],[9,8,7,4,6],[2,6,10,3,11,0]][v.id]; title = r[0]; sub = r[1]; c = AMP[v.id % 4].c; }
+    else if(v.k === "st"){ var r = AMR[v.id]; ids = [[13,14,15,16,17,18],[19,20,21,13,14],[15,16,17,18],[18,19,20,21,13,14]][v.id]; title = r[0]; sub = r[1]; c = AMP[0].c; }
     var k = amLst(ids);
     var h = amHead("", back) + '<div class="am-dh">' + amCv(c, "l") + '<h2>' + amE(title) + '</h2><p>' + amE(sub) + '</p><div class="am-bt"><b data-amplayall="' + k + '"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="#fa233b"/></svg>再生</b><b data-amshuf="' + k + '"><svg viewBox="0 0 16 12"><path d="M1 3h3c3 0 4 6 7 6h4M1 9h3c1 0 2-1 3-2.500M10 3h5M13 1l2 2-2 2M13 7l2 2-2 2" fill="none" stroke="#fa233b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>シャッフル</b></div></div>';
     h += '<div class="am-pad">' + ids.map(function(id,i){ return amRow(id, k, i, {al:v.k === "sgs"}); }).join("") + '</div><div class="am-ft">' + ids.length + '曲</div>';
@@ -5370,7 +5398,7 @@ MR認定 継続研修（今年度分）
     var nm = amEl.querySelector('#amMain'); if(nm) nm.scrollTop = os;
     amNpDraw(); amShDraw();
     var nl = amEl.querySelector('#amNp .am-ql'); if(nl) nl.scrollTop = ols;
-    amYtApply(); amYtPos();
+    amYtApply(); amYtPos(); if(typeof amBgDraw === "function" && amBgI) amBgDraw();
   }
   function amNpDraw(){
     var np = amEl.querySelector("#amNp"); if(!np) return;
@@ -5450,8 +5478,7 @@ MR認定 継続研修（今年度分）
     var w = amEl.querySelector("#amYt"), p = document.getElementById("amYtP"); if(!w) return;
     if(!amYtOn()){ w.style.cssText = "display:block;left:-999px;top:0;width:200px;height:200px;z-index:1"; return; }
     var slot = null;
-    if(amNp && !toMini) slot = amEl.querySelector(amNpV === "art" ? ".am-art .am-cv" : ".am-qh .am-cv");
-    if(!slot) slot = amEl.querySelector(".am-mini .am-cv");
+    /* 動画は表示せず、ジャケットだけを見せる（音声だけ再生） */
     if(!slot){ w.style.cssText = "display:block;left:-999px;top:0;width:200px;height:200px;z-index:1"; return; }
     var er = amEl.getBoundingClientRect(), sr = slot.getBoundingClientRect(), k = er.width / amEl.offsetWidth || 1;
     var x = (sr.left - er.left)/k, y = (sr.top - er.top)/k, sz = sr.width/k;
@@ -5546,6 +5573,31 @@ MR認定 継続研修（今年度分）
   amEl.addEventListener("keydown", function(e){ if(e.target.id === "amQ") e.stopPropagation(); });
   amDraw(); amTick();
   document.querySelector(".dock .ic-music").addEventListener("click", function(){ openApp(amEl, document.createElement("div"), this, false); amYtLoad(); });
+  /* ---- ホーム画面BGM: ロック解除→テルミー再生 / ミュージックアプリ中はOFF / アプリを閉じるとテルミーが再生 ---- */
+  var amBg = false, amBgQ = [22,25,24,23], amBgOff = false;
+  var amBgI = document.createElement("div"); amBgI.className = "am-bgi"; amBgI.innerHTML = '<svg class="n" viewBox="0 0 24 24"><path d="M9 18V5.2l10-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="18" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="16.6" cy="16" rx="3.4" ry="2.8" fill="currentColor"/></svg><i></i><span>' + AMT[22].t.split('').map(function(ch,k){ return '<b style="animation-delay:' + ((k+1)*.07).toFixed(2) + 's">' + amE(ch) + '</b>'; }).join('') + '</span>';
+  screenEl.appendChild(amBgI);
+  function amBgDraw(){ if(!amBgI) return; amBgI.classList.toggle("off", !(amBg && amPlay)); }
+  function amBgOn(){
+    if(amNowId() !== 22){ amQueue = amBgQ.slice(); amQi = 0; amPos = 0; amShuf = 0; }
+    amBg = true; amPlay = !amBgOff; amDraw(); amBgDraw();
+  }
+  amBgI.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(!amBg) return;
+    amPlay = !amPlay; amBgOff = !amPlay; amDraw(); amBgDraw();
+  });
+  amYtLoad();   /* プレーヤーを先に用意しておく（ロック解除の操作で再生できるように） */
+  var _amDoUnlock = doUnlock;
+  doUnlock = function(){ var was = unlocked; _amDoUnlock(); if(!was && unlocked){ amBgOn(); amBgI.classList.add("show"); } };
+  new MutationObserver(function(){
+    var open = amEl.classList.contains("open");
+    if(open === amOpenPrev) return; amOpenPrev = open;
+    if(!unlocked) return;
+    if(open){ if(amBg){ amBg = false; amPlay = false; amDraw(); } }
+    else { amBgOn(); }
+  }).observe(amEl, {attributes:true, attributeFilter:["class"]});
+  var amOpenPrev = false;
 })();
 </script>
 </body>
