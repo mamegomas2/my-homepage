@@ -1236,13 +1236,13 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 
 .am-bgi{position:absolute;left:14px;bottom:106px;z-index:3;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:8px;letter-spacing:.2px;color:rgba(60,60,67,.42);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .4s}
 .am-bgi.show{opacity:1;pointer-events:auto}
-.am-bgi svg.n{width:10px;height:10px;flex:none;color:rgba(60,60,67,.5);animation:amBgB 2.6s ease-in-out infinite}
-.am-bgi span b{display:inline-block;font-weight:400;animation:amBgB 2.6s ease-in-out infinite}
+.am-bgi svg.n{width:10px;height:10px;flex:none;color:rgba(60,60,67,.5);animation:amBgB 2.3s ease-in-out infinite}
+.am-bgi span b{display:inline-block;font-weight:400;animation:amBgB 2.3s ease-in-out infinite}
 .am-bgi i{display:none;width:6px;height:6px;border-radius:1.2px;background:rgba(60,60,67,.45);flex:none;margin:2px}
 .am-bgi.off svg.n{display:none}
 .am-bgi.off span b{animation:none}
 .am-bgi.off i{display:block}
-@keyframes amBgB{0%,22%,100%{transform:translateY(0)}8%{transform:translateY(-1.6px)}}
+@keyframes amBgB{0%,39%,100%{transform:translateY(0)}19.5%{transform:translateY(-1.6px)}}
 </style>
 </head>
 <body>
@@ -5454,10 +5454,10 @@ MR認定 継続研修（今年度分）
       amYp = new YT.Player("amYtP", {width:"100%", height:"100%", videoId: amYtVid() || undefined,
         playerVars:{playsinline:1, controls:0, disablekb:1, rel:0, fs:0, iv_load_policy:3, modestbranding:1},
         events:{
-          onReady:function(){ amYr = true; amYl = amYtVid(); amYp.setVolume(amVol*100); amYtApply(); amYtPos(); },
+          onReady:function(){ amYr = true; amYl = amYtVid(); amYp.setVolume(amVol*100); amYtApply(); amYtPos(); amYtPrime(); },
           onStateChange:function(e){
             if(e.data === 0){ if(amRep === 2){ amYp.seekTo(0, true); amYp.playVideo(); } else amStep(1, true); }
-            else if(e.data === 1){ if(!amPlay){ amPlay = true; amDraw(); } }
+            else if(e.data === 1){ if(amPrime){ amPrimeDone(); } else if(!amPlay){ amPlay = true; amDraw(); } }
           },
           onError:function(e){ var v = amYtVid(); if(v){ amYf[v] = 1; amYl = ""; amToast("この動画は埋め込み再生できません (" + e.data + ")"); amYtApply(); amYtPos(); } }
         }});
@@ -5465,8 +5465,18 @@ MR認定 継続研修（今年度分）
     if(window.YT && window.YT.Player){ window.onYouTubeIframeAPIReady(); return; }
     var sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
   }
+  /* 先読み: ミュートで一瞬だけ再生してバッファを溜め、停止して0秒に戻しておく（ロック解除で即再生するため） */
+  var amPrime = false;
+  function amYtPrime(){
+    if(amPlay || !amYtVid()) return;
+    try{ amPrime = true; amYp.mute(); amYp.playVideo(); setTimeout(function(){ if(amPrime) amPrimeDone(); }, 6000); }catch(e){ amPrime = false; }
+  }
+  function amPrimeDone(){
+    if(!amPrime) return; amPrime = false;
+    setTimeout(function(){ try{ if(!amPlay){ amYp.pauseVideo(); amYp.seekTo(0, true); } }catch(e){} }, 700);
+  }
   function amYtApply(){
-    if(!amYr || !amYp) return;
+    if(!amYr || !amYp || amPrime) return;
     var v = amYtVid();
     if(!v){ if(amYl){ try{ amYp.pauseVideo(); }catch(e){} amYl = ""; } return; }
     if(amYl !== v){ amYl = v; if(amPlay) amYp.loadVideoById(v, amPos); else amYp.cueVideoById(v, amPos); return; }
@@ -5575,12 +5585,12 @@ MR認定 継続研修（今年度分）
   document.querySelector(".dock .ic-music").addEventListener("click", function(){ openApp(amEl, document.createElement("div"), this, false); amYtLoad(); });
   /* ---- ホーム画面BGM: ロック解除→テルミー再生 / ミュージックアプリ中はOFF / アプリを閉じるとテルミーが再生 ---- */
   var amBg = false, amBgQ = [22,25,24,23], amBgOff = false;
-  var amBgI = document.createElement("div"); amBgI.className = "am-bgi"; amBgI.innerHTML = '<svg class="n" viewBox="0 0 24 24"><path d="M9 18V5.2l10-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="18" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="16.6" cy="16" rx="3.4" ry="2.8" fill="currentColor"/></svg><i></i><span>' + AMT[22].t.split('').map(function(ch,k){ return '<b style="animation-delay:' + ((k+1)*.07).toFixed(2) + 's">' + amE(ch) + '</b>'; }).join('') + '</span>';
+  var amBgI = document.createElement("div"); amBgI.className = "am-bgi"; amBgI.innerHTML = '<svg class="n" viewBox="0 0 24 24"><path d="M9 18V5.2l10-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="18" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="16.6" cy="16" rx="3.4" ry="2.8" fill="currentColor"/></svg><i></i><span>' + AMT[22].t.split('').map(function(ch,k){ return '<b style="animation-delay:' + ((k+1)*.108).toFixed(2) + 's">' + amE(ch) + '</b>'; }).join('') + '</span>';
   screenEl.appendChild(amBgI);
   function amBgDraw(){ if(!amBgI) return; amBgI.classList.toggle("off", !(amBg && amPlay)); }
   function amBgOn(){
     if(amNowId() !== 22){ amQueue = amBgQ.slice(); amQi = 0; amPos = 0; amShuf = 0; }
-    amBg = true; amPlay = !amBgOff; amDraw(); amBgDraw();
+    amBg = true; amPlay = !amBgOff; amPrime = false; try{ if(amPlay && amYp && amYr) amYp.unMute(); }catch(e){} amDraw(); amBgDraw();
   }
   amBgI.addEventListener("click", function(e){
     e.stopPropagation();
