@@ -620,6 +620,59 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .mp-toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(40,40,44,.9);color:#fff;font-size:11.5px;padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:9}
 .mp-toast.show{opacity:1}
 .ic-clk{background:#d4d9f3;border:0;overflow:hidden}
+.ic-cam{background:#dcdde3;border:0;overflow:hidden}
+.ic-pho{background:#fbfaf8;border:0;overflow:hidden}
+.cam,.gal{position:absolute;inset:0;z-index:35;overflow:hidden;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.cam.open,.gal.open{opacity:1;transform:scale(1);pointer-events:auto}
+.cam{background:#000;color:#fff}
+.cam-vf{position:absolute;left:0;right:0;top:46px;bottom:136px;background:#1b1b1d;overflow:hidden;border-radius:12px}
+.cam-vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1b1b1d}
+.cam-vf video.mir{transform:scaleX(-1)}
+.cam-ms{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 24px;font-size:12px;line-height:1.5;background:#1b1b1d}
+.cam-ms.show{display:flex}
+.cam-ms small{display:block;color:#9a9aa2;font-size:10.5px}
+.cam-ms em{font-style:normal;background:#fff;color:#111;font-size:12px;font-weight:600;padding:7px 18px;border-radius:16px;cursor:pointer}
+.cam-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cam-fl.go{animation:camfl .32s ease-out}
+@keyframes camfl{0%{opacity:.9}100%{opacity:0}}
+.cam-md{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;font-weight:600;color:#ffd60a;letter-spacing:.5px;pointer-events:none;text-shadow:0 0 4px rgba(0,0,0,.5)}
+.cam-bar{position:absolute;left:0;right:0;bottom:0;height:136px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 16px}
+.cam-th{width:40px;height:40px;border-radius:9px;background:#2a2a2d;overflow:hidden;cursor:pointer}
+.cam-th img{width:100%;height:100%;object-fit:cover;display:block}
+.cam-sh{width:60px;height:60px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cam-sh i{width:48px;height:48px;border-radius:50%;background:#fff;transition:transform .1s}
+.cam-sh:active i{transform:scale(.88)}
+.cam-fp{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cam-fp svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cam-dl{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center}
+.cam-dl.show{display:flex}
+.cam-al{width:256px;border-radius:14px;background:rgba(247,247,249,.97);color:#111;text-align:center;overflow:hidden}
+.cam-al .bd{padding:16px 10px 12px}
+.cam-al h4{margin:0;font-size:12.5px;font-weight:700;line-height:1.4}
+.cam-al p{margin:7px 0 0;font-size:10px;line-height:1.45;color:#2a2a2d}
+.cam-al small{display:block;color:#7b7b82;font-size:9px;letter-spacing:-.2px;line-height:1.4;font-weight:400}
+.cam-al .bt{display:flex;border-top:.5px solid rgba(0,0,0,.2)}
+.cam-al .bt div{flex:1;padding:9px 4px 8px;font-size:12.5px;line-height:1.3;color:#0a84ff;cursor:pointer}
+.cam-al .bt div+div{border-left:.5px solid rgba(0,0,0,.2);font-weight:700}
+.cam-al .bt small{font-size:9px;color:#6fa8e8}
+.gal{background:#fff;color:#111}
+.gal-sc{position:absolute;inset:0;overflow-y:auto;padding:48px 0 30px;scrollbar-width:none}
+.gal-sc::-webkit-scrollbar{display:none}
+.gal-sc h1{margin:4px 14px 0;font-size:24px;font-weight:800;letter-spacing:-.3px}
+.gal-sc .ct{margin:2px 14px 10px;font-size:11px;color:#8a8a90}
+.gal-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}
+.gal-gr img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer;background:#eee}
+.gal-em{margin-top:120px;text-align:center;font-size:14px;font-weight:600;color:#444;line-height:1.6;padding:0 24px}
+.gal-em small{display:block;font-weight:400;font-size:11px;color:#8a8a90;margin-top:6px}
+.gal-vw{position:absolute;inset:0;z-index:2;background:#000;display:none;flex-direction:column}
+.gal-vw.show{display:flex}
+.gal-vt{height:84px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 8px;color:#fff;font-size:12px}
+.gal-vt span{cursor:pointer;padding:4px 2px;display:flex;align-items:center}
+.gal-vt svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.gal-vi{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.gal-vi img{max-width:100%;max-height:100%;object-fit:contain}
+.gal-vb{height:56px;flex:none}
+
 .ck{position:absolute;inset:0;z-index:35;background:#f2f2f7;color:#111;overflow:hidden;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums}
 .ck.open{opacity:1;transform:scale(1);pointer-events:auto}
 .ck input{user-select:text;-webkit-user-select:text}
@@ -1022,7 +1075,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .ln.open .ln-rm.show{transform:none;pointer-events:auto}
 .ln-rh{flex:none;padding:40px 12px 8px;display:flex;align-items:center;gap:8px;background:linear-gradient(#8ea8cf,#8ea8cf)}
 .ln-rh .bk{width:18px;height:18px;stroke:#111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;flex:none}
-.ln-rh b{font-size:13.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln-rh b{font-size:13.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0;margin:-4px 0}
 .ln-rh b small{font-size:10px;font-weight:400;color:#223;margin-left:3px}
 .ln-rh svg.i{width:16px;height:16px;stroke:#111;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;cursor:pointer}
 .ln-ms{flex:1;overflow-y:auto;scrollbar-width:none;padding:6px 10px 10px}
@@ -1097,8 +1150,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .ln-m .bu.lg .tx{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}.ln-m .bu.lg.open .tx{display:block;overflow:visible}
 .ln-m .bu.lg .mr{margin:7px -10px -7px;padding:7px 0;border-top:1px solid #ececee;text-align:center;font-size:10.5px;color:#06c755;cursor:pointer}
 
-.ln-rh .trb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:30px;height:28px;margin-left:6px;border-radius:14px;cursor:pointer;transition:background .2s;padding:0}
-.ln-rh .trb svg{width:25px;height:25px;fill:none;stroke:#111;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ln-rh .trb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:28px;height:26px;margin-left:6px;border-radius:13px;position:relative;top:-.8px;cursor:pointer;transition:background .2s;padding:0}
+.ln-rh .trb svg{width:25px;height:25px;transform:translateX(.7px);fill:none;stroke:#111;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .ln-rh .trb .hd{fill:#111;stroke-width:.4}
 .ln-rh .trb .ar{transform-box:view-box;transform-origin:12px 12px;animation:lntrw 2.8s ease-in-out infinite}
 .ln-rh .trb.on{background:#fff}.ln-rh .trb.on svg{stroke:#06c755}.ln-rh .trb.on .hd{fill:#06c755}
@@ -1320,7 +1373,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
             </div>
           </div>
           <!-- 가운데 앱 아이콘 영역 (보류) -->
-          <div class="app-grid" id="appGrid"><div class="app-item" id="appSet"><div class="app-icon ic-set" title="設定"><img src="icons/settings.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.17 5.16 L10.52 4.75 L10.80 2.48 L13.20 2.48 L13.48 4.75 L14.83 5.16 L16.08 5.83 L17.88 4.41 L19.59 6.12 L18.17 7.92 L18.84 9.17 L19.25 10.52 L21.52 10.80 L21.52 13.20 L19.25 13.48 L18.84 14.83 L18.17 16.08 L19.59 17.88 L17.88 19.59 L16.08 18.17 L14.83 18.84 L13.48 19.25 L13.20 21.52 L10.80 21.52 L10.52 19.25 L9.17 18.84 L7.92 18.17 L6.12 19.59 L4.41 17.88 L5.83 16.08 L5.16 14.83 L4.75 13.48 L2.48 13.20 L2.48 10.80 L4.75 10.52 L5.16 9.17 L5.83 7.92 L4.41 6.12 L6.12 4.41 L7.92 5.83Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="app-lb">設定</span></div><div class="app-item" id="appMail"><div class="app-icon ic-mail" title="メール"><img src="icons/mail.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2 12 13l8.2-5.8"/></svg><span class="badge" id="mailBadge">3</span></div><span class="app-lb">メール</span></div><div class="app-item" id="appNote"><div class="app-icon ic-note" title="メモ"><img src="icons/memo.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" preserveAspectRatio="none"><rect width="48" height="14.5" fill="#f5dd92"/><rect y="14.5" width="48" height="33.5" fill="#f8f7f3"/><path d="M9 26h30M9 33.5h30M9 41h30" stroke="#d6d2c6" stroke-width="1.6"/></svg></div><span class="app-lb">メモ</span></div><div class="app-item" id="appMap"><div class="app-icon ic-map" title="マップ"><img src="icons/maps.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none"><rect width="48" height="48" fill="#c5e6b9"/><path d="M-4 42L52 27" stroke="#fbf3d6" stroke-width="9"/><path d="M31 -2C31 12 40 20 52 22" stroke="#b5dbf2" stroke-width="7"/><path d="M24 10a8.5 8.5 0 018.5 8.5c0 6.5-8.5 15-8.5 15s-8.5-8.5-8.5-15A8.5 8.5 0 0124 10z" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="18.5" r="2.8" stroke="#fff" stroke-width="2.4"/></svg></div><span class="app-lb">マップ</span></div><div class="app-item" id="appClock"><div class="app-icon ic-clk" title="時計"><img src="icons/clock.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><rect width="48" height="48" fill="#d4d9f3"/><circle cx="24" cy="24" r="15" fill="#fff"/><circle cx="24" cy="12.5" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="35.5" cy="24" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="24" cy="35.5" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="12.5" cy="24" r="1.3" fill="#b9bfe6" stroke="none"/><path d="M24 24V15.5M24 24l6 3.5" stroke="#6b72a8" stroke-width="1.7"/><path d="M24 24l-5 5" stroke="#f2a38f" stroke-width="1.1"/></svg></div><span class="app-lb">時計</span></div></div>
+          <div class="app-grid" id="appGrid"><div class="app-item" id="appSet"><div class="app-icon ic-set" title="設定"><img src="icons/settings.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.17 5.16 L10.52 4.75 L10.80 2.48 L13.20 2.48 L13.48 4.75 L14.83 5.16 L16.08 5.83 L17.88 4.41 L19.59 6.12 L18.17 7.92 L18.84 9.17 L19.25 10.52 L21.52 10.80 L21.52 13.20 L19.25 13.48 L18.84 14.83 L18.17 16.08 L19.59 17.88 L17.88 19.59 L16.08 18.17 L14.83 18.84 L13.48 19.25 L13.20 21.52 L10.80 21.52 L10.52 19.25 L9.17 18.84 L7.92 18.17 L6.12 19.59 L4.41 17.88 L5.83 16.08 L5.16 14.83 L4.75 13.48 L2.48 13.20 L2.48 10.80 L4.75 10.52 L5.16 9.17 L5.83 7.92 L4.41 6.12 L6.12 4.41 L7.92 5.83Z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="app-lb">設定</span></div><div class="app-item" id="appMail"><div class="app-icon ic-mail" title="メール"><img src="icons/mail.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2 12 13l8.2-5.8"/></svg><span class="badge" id="mailBadge">3</span></div><span class="app-lb">メール</span></div><div class="app-item" id="appNote"><div class="app-icon ic-note" title="メモ"><img src="icons/memo.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" preserveAspectRatio="none"><rect width="48" height="14.5" fill="#f5dd92"/><rect y="14.5" width="48" height="33.5" fill="#f8f7f3"/><path d="M9 26h30M9 33.5h30M9 41h30" stroke="#d6d2c6" stroke-width="1.6"/></svg></div><span class="app-lb">メモ</span></div><div class="app-item" id="appMap"><div class="app-icon ic-map" title="マップ"><img src="icons/maps.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none"><rect width="48" height="48" fill="#c5e6b9"/><path d="M-4 42L52 27" stroke="#fbf3d6" stroke-width="9"/><path d="M31 -2C31 12 40 20 52 22" stroke="#b5dbf2" stroke-width="7"/><path d="M24 10a8.5 8.5 0 018.5 8.5c0 6.5-8.5 15-8.5 15s-8.5-8.5-8.5-15A8.5 8.5 0 0124 10z" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="18.5" r="2.8" stroke="#fff" stroke-width="2.4"/></svg></div><span class="app-lb">マップ</span></div><div class="app-item" id="appClock"><div class="app-icon ic-clk" title="時計"><img src="icons/clock.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><rect width="48" height="48" fill="#d4d9f3"/><circle cx="24" cy="24" r="15" fill="#fff"/><circle cx="24" cy="12.5" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="35.5" cy="24" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="24" cy="35.5" r="1.3" fill="#b9bfe6" stroke="none"/><circle cx="12.5" cy="24" r="1.3" fill="#b9bfe6" stroke="none"/><path d="M24 24V15.5M24 24l6 3.5" stroke="#6b72a8" stroke-width="1.7"/><path d="M24 24l-5 5" stroke="#f2a38f" stroke-width="1.1"/></svg></div><span class="app-lb">時計</span></div><div class="app-item" id="appCam"><div class="app-icon ic-cam" title="カメラ"><img src="icons/camera.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><rect width="48" height="48" fill="#dcdde3"/><rect x="17.500" y="11.500" width="10" height="6" rx="2" fill="#7a7e89"/><rect x="8" y="15.500" width="32" height="21" rx="5" fill="#7a7e89"/><circle cx="24" cy="26" r="8" fill="#f1f2f6"/><circle cx="24" cy="26" r="5" fill="#a9aec2"/><circle cx="22.300" cy="24.300" r="1.400" fill="#fff" stroke="none"/><circle cx="35" cy="20" r="1.500" fill="#f4cd94" stroke="none"/></svg></div><span class="app-lb">カメラ</span></div><div class="app-item" id="appPho"><div class="app-icon ic-pho" title="写真"><img src="icons/photos.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><svg viewBox="0 0 48 48" fill="none" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%"><rect width="48" height="48" fill="#fbfaf8"/><g style="isolation:isolate"><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#f4b0a6" opacity=".82" transform="rotate(0 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#f6d197" opacity=".82" transform="rotate(45 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#cde3a4" opacity=".82" transform="rotate(90 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#a6dcc9" opacity=".82" transform="rotate(135 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#a8c7ef" opacity=".82" transform="rotate(180 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#c6b3ec" opacity=".82" transform="rotate(225 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#eeb0d4" opacity=".82" transform="rotate(270 24 24)" style="mix-blend-mode:multiply"/><ellipse cx="24" cy="14.6" rx="4.6" ry="7.6" fill="#f3a9b9" opacity=".82" transform="rotate(315 24 24)" style="mix-blend-mode:multiply"/></g></svg></div><span class="app-lb">写真</span></div></div>
         </div>
         <div class="dock">
           <!-- 레포에 icons/phone.png, safari.png, message.png, music.png 를 올리면 자동으로 그 이미지가 아이콘으로 표시됨 -->
@@ -1354,7 +1407,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
         </div></div>
         <!-- 날씨 상세 화면 (위젯 탭하면 열림) -->
         <div class="wx" id="wx"><div class="wx-scroll" id="wxScroll"></div></div>
-        <div class="sx" id="sx"></div><div class="mx" id="mx"></div><div class="nx" id="nx"></div><div class="mp" id="mp"></div><div class="ck" id="ck"></div><div class="ph" id="ph"></div><div class="sf" id="sf"></div><div class="ln" id="ln"></div><div class="am" id="am"></div><div class="dim" id="dim"></div>
+        <div class="sx" id="sx"></div><div class="mx" id="mx"></div><div class="nx" id="nx"></div><div class="mp" id="mp"></div><div class="ck" id="ck"></div><div class="ph" id="ph"></div><div class="sf" id="sf"></div><div class="ln" id="ln"></div><div class="am" id="am"></div><div class="cam" id="cam"></div><div class="gal" id="gal"></div><div class="dim" id="dim"></div>
         <!-- 캘린더 앱 (위젯 탭하면 열림) -->
         <div class="cx" id="cx"><div class="cx-scroll" id="cxScroll"></div><div class="cx-bar"><span id="cxToday">今日</span><span>カレンダー</span><span>受信</span></div></div>
       </div>
@@ -2670,7 +2723,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
   /* ---------- メール アプリ (업무용 계정: toshiyuki@sion-pharma.co.jp) ---------- */
   var mxEl = document.getElementById("mx");
   function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  var MX_NOW = new Date(2026, 11, 16, 0, 0);
+  var MX_NOW = new Date(2026, 11, 16, 12, 0);
   var ME = {n:"一葉 敏行", a:"toshiyuki@sion-pharma.co.jp"};
   var SIGN = "――――――――――――――――――\nシオン製薬株式会社\n営業部 主任　一葉 敏行\n〒100-0000 東京都千代田区桂川町1-2-3 シオンビル8F\nTEL: 03-0000-0000（代表）\nE-mail: toshiyuki@sion-pharma.co.jp\n――――――――――――――――――";
   var PP = {
@@ -2889,7 +2942,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 
   /* ---------- メモ アプリ ---------- */
   var nxEl = document.getElementById("nx");
-  var NX_NOW = new Date(2026, 11, 16, 0, 0);
+  var NX_NOW = new Date(2026, 11, 16, 12, 0);
   var NFOLD = [["f0","メモ"],["f1","報告・書類"],["f2","接待"],["f3","出張"],["f4","自宅"]];
   var NFN = {all:"すべてのiCloud", trash:"最近削除した項目"}; NFOLD.forEach(function(f){ NFN[f[0]] = f[1]; });
   var NOTES = [], nxCnt = 0;
@@ -3461,7 +3514,7 @@ MR認定 継続研修（今年度分）
     if(!ta || !n) return;
     var tx = nxFromEdit(ta.value);
     if(!tx.trim() && !keep && !(n.ink && n.ink.length)) NOTES.splice(NOTES.indexOf(n), 1);
-    else if(tx !== n.t){ n.t = tx; if(tx.trim()) n.d = new Date(NX_NOW.getTime() + 60000); }
+    else if(tx !== n.t){ n.t = tx; if(tx.trim()) n.d = new Date(NX_NOW.getTime()); }
   }
   function nxPop(){
     if(nxStack.length < 2) return;
@@ -3474,7 +3527,7 @@ MR認定 継続研修（今年度分）
   function nxNew(ent){
     if(ent.type === "note") nxSave(ent);
     var fold = ent.type === "list" && ent.arg !== "all" && ent.arg !== "trash" ? ent.arg : (ent.type === "note" ? ent.fold : "f0");
-    var id = "new" + (++nxCnt), d = new Date(NX_NOW.getTime() + 60000);
+    var id = "new" + (++nxCnt), d = new Date(NX_NOW.getTime());
     NOTES.push({id:id, f:fold, d:d, c:d, pin:false, t:"", kw:"", del:false});
     if(ent.type === "note"){ ent.arg = id; ent.edit = true; ent.draw = false; ent.focus = true; ent.fold = fold; ent.body.scrollTop = 0; nxRender(ent); }
     else nxPush("note", id, {edit:true, focus:true, fold:fold});
@@ -4092,6 +4145,93 @@ MR認定 継続研修（今年度分）
     openApp(ckEl, ckEl.querySelector(".ck-ls"), this.querySelector(".app-icon"), false);
     if(ckTab === "w") ckDraw();
   });
+
+  /* ---------- カメラ / 写真 アプリ (写真はメモリにだけ保持・どこにも保存しない) ---------- */
+  var camEl = document.getElementById("cam"), galEl = document.getElementById("gal");
+  var camPh = [], camStream = null, camFace = "environment", camAllowed = false, galIdx = -1;
+  var CAMFP = '<svg viewBox="0 0 24 24"><path d="M4.500 9A8 8 0 0 1 18.600 6.600M19.500 15A8 8 0 0 1 5.400 17.400"/><path d="M18.800 3v3.800h-3.800M5.200 21v-3.800h3.800"/></svg>';
+  camEl.innerHTML = '<div class="cam-vf"><video id="camV" autoplay playsinline muted></video><div class="cam-ms" id="camMs"></div><div class="cam-fl" id="camFl"></div><div class="cam-md">写真</div></div>'
+    + '<div class="cam-bar"><div class="cam-th" id="camTh"></div><div class="cam-sh" id="camSh"><i></i></div><div class="cam-fp" id="camFp">' + CAMFP + '</div></div>'
+    + '<div class="cam-dl" id="camDl"><div class="cam-al"><div class="bd"><h4>カメラへのアクセスを許可しますか？<small>(카메라 접근을 허용하시겠습니까?)</small></h4>'
+    + '<p>カメラを起動して、撮影できるようになります。<small>(카메라를 켜서 촬영할 수 있게 됩니다.)</small></p>'
+    + '<p>動いているふりをするだけで、写真はどこにも保存されません。<small>(작동하는 척만 할 뿐, 사진은 어디에도 저장되지 않습니다.)</small></p></div>'
+    + '<div class="bt"><div data-c="no">許可しない<small>(허용 안 함)</small></div><div data-c="ok">許可<small>(허용)</small></div></div></div></div>';
+  var camV = camEl.querySelector("#camV"), camMs = camEl.querySelector("#camMs"), camDl = camEl.querySelector("#camDl");
+  function camMsg(jp, kr, btn, act){
+    camMs.innerHTML = jp + '<small>(' + kr + ')</small>' + (btn ? '<em data-c="' + act + '">' + btn + '</em>' : "");
+    camMs.classList.add("show");
+  }
+  function camStop(){ if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream = null; } try{ camV.srcObject = null; }catch(e){} }
+  function camStart(){
+    camStop(); camMs.classList.remove("show");
+    if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){ camMsg("このブラウザではカメラを使用できません。", "이 브라우저에서는 카메라를 사용할 수 없습니다.", "", ""); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:camFace}}, audio:false}).then(function(st){
+      if(!camEl.classList.contains("open")){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
+      camStream = st; camV.srcObject = st; camV.classList.toggle("mir", camFace === "user");
+      var pr = camV.play(); if(pr && pr.catch) pr.catch(function(){});
+    }).catch(function(){
+      camMsg("カメラにアクセスできませんでした。<br>ブラウザの設定をご確認ください。", "카메라에 접근할 수 없었습니다. 브라우저 설정을 확인해 주세요.", "もう一度", "retry");
+    });
+  }
+  function camThumb(){ var th = camEl.querySelector("#camTh"); th.innerHTML = camPh.length ? '<img src="' + camPh[0] + '" alt="">' : ""; }
+  function camOpen(icon){
+    openApp(camEl, camEl.querySelector(".cam-vf"), icon, true);
+    camThumb();
+    if(camAllowed) camStart(); else camDl.classList.add("show");
+  }
+  new MutationObserver(function(){ if(!camEl.classList.contains("open")){ camStop(); camDl.classList.remove("show"); camMs.classList.remove("show"); } }).observe(camEl, {attributes:true, attributeFilter:["class"]});
+  camEl.addEventListener("click", function(e){
+    var t;
+    if((t = e.target.closest("[data-c]"))){
+      var c = t.getAttribute("data-c");
+      if(c === "ok"){ camAllowed = true; camDl.classList.remove("show"); camStart(); }
+      else if(c === "no"){ camDl.classList.remove("show"); camMsg("カメラの使用が許可されていません。", "카메라 사용이 허용되지 않았습니다.", "もう一度", "again"); }
+      else if(c === "again"){ camMs.classList.remove("show"); camDl.classList.add("show"); }
+      else if(c === "retry"){ camStart(); }
+      return;
+    }
+    if(e.target.closest("#camFp")){ camFace = camFace === "user" ? "environment" : "user"; if(camStream) camStart(); return; }
+    if(e.target.closest("#camSh")){ camShot(); return; }
+    if(e.target.closest("#camTh")){ if(camPh.length){ closeApp(); setTimeout(function(){ galOpen(document.querySelector("#appPho .app-icon")); }, 420); } return; }
+  });
+  function camShot(){
+    if(!camStream || !camV.videoWidth) return;
+    var w = camV.videoWidth, h = camV.videoHeight, k = Math.min(1, 1280 / Math.max(w, h)), cv = document.createElement("canvas");
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    var cx = cv.getContext("2d");
+    if(camFace === "user"){ cx.translate(cv.width, 0); cx.scale(-1, 1); }
+    cx.drawImage(camV, 0, 0, cv.width, cv.height);
+    camPh.unshift(cv.toDataURL("image/jpeg", .86)); if(camPh.length > 60) camPh.length = 60;
+    var fl = camEl.querySelector("#camFl"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+    camThumb();
+  }
+  document.getElementById("appCam").addEventListener("click", function(){ camOpen(this.querySelector(".app-icon")); });
+
+  function galDraw(){
+    var n = camPh.length, h = '<div class="gal-sc"><h1>ライブラリ</h1><div class="ct">' + (n ? n + '枚の写真' : '') + '</div>';
+    h += n ? '<div class="gal-gr">' + camPh.map(function(u, i){ return '<img data-g="' + i + '" src="' + u + '" alt="">'; }).join("") + '</div>'
+           : '<div class="gal-em">写真がありません<small>カメラで撮影した写真がここに表示されます。</small></div>';
+    h += '</div><div class="gal-vw" id="galVw"><div class="gal-vt"><span data-ga="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><b id="galVn" style="font-weight:500"></b><span data-ga="del"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10.500 11v6M13.500 11v6"/></svg></span></div><div class="gal-vi"></div><div class="gal-vb"></div></div>';
+    galEl.innerHTML = h;
+  }
+  function galView(i){
+    galIdx = i; var vw = galEl.querySelector("#galVw");
+    vw.querySelector(".gal-vi").innerHTML = '<img src="' + camPh[i] + '" alt="">';
+    vw.querySelector("#galVn").textContent = (i + 1) + " / " + camPh.length;
+    vw.classList.add("show"); screenEl.classList.add("in-wx");
+  }
+  function galBack(){ galIdx = -1; var vw = galEl.querySelector("#galVw"); if(vw) vw.classList.remove("show"); screenEl.classList.remove("in-wx"); }
+  function galOpen(icon){ galDraw(); galIdx = -1; openApp(galEl, galEl.querySelector(".gal-sc"), icon, false); }
+  new MutationObserver(function(){ if(!galEl.classList.contains("open")) galIdx = -1; }).observe(galEl, {attributes:true, attributeFilter:["class"]});
+  galEl.addEventListener("click", function(e){
+    var t;
+    if((t = e.target.closest("[data-g]"))){ galView(+t.getAttribute("data-g")); return; }
+    if((t = e.target.closest("[data-ga]"))){
+      if(t.getAttribute("data-ga") === "back"){ galBack(); }
+      else if(galIdx >= 0){ camPh.splice(galIdx, 1); galBack(); galDraw(); }
+    }
+  });
+  document.getElementById("appPho").addEventListener("click", function(){ galOpen(this.querySelector(".app-icon")); });
   /* ---------- 電話 アプリ ---------- */
   var phEl = document.getElementById("ph");
   var PHC = {
@@ -5123,7 +5263,7 @@ MR認定 継続研修（今年度分）
       [D8,"18:20","naka","一葉さん、すみません、経費精算の書き方で一点だけ教えてもらえませんか。"],[D8,"18:24","me","どこだ。画面送れ。"],[D8,"18:25","naka","#p:精算画面"],[D8,"18:28","me","そこは部署コードを入れる。営業部は一番上のやつだ。"],[D8,"18:29","naka","ありがとうございます。助かりました。"],[D8,"18:30","me","今度なんか奢ってもらうぞ。"],[D8,"18:31","naka","えっ。……分かりました、お願いします。"]]}
   ];
   /* ニュース記事（架空） */
-  var LNT = {"koyu": ["코유, 일어났어?☀️", "오늘 좀 춥더라고", "밖에 나갈 일 있으면 꼭 목도리 해야 돼🧣", "지금 일어났어😴", "으응, 이따가 케이크 사러 갈까 생각 중이었는데", "추운 건 싫어 (´；ω；｀)", "어디 케이크? 퇴근할 때 사 갈게", "오늘은 집에 있는 게 좋아", "감기 걸리면 안 되니까", "그럼 일단 전화할래!", "오빠, 오늘은 몇 시에 와？\n(´•ω•`)", "6시 반에는 갈 수 있어👍", "다행이다~ 오빠랑 같이 먹고 싶었어🥰", "매일 그렇지만!", "오늘 밥은 뭐야?", "전골로 할까🍲 코유가 좋아하는 재료 넣어서", "야호~! 맛있겠다 (๑˃̵ᴗ˂̵)و", "👉👉", "👉👉", "옆에 있으면서 라인으로 찌르는 건 뭐야?", "🫳🫳", "🫳🫳", "이것도 재밌잖아 (*´艸`)", "🤍🤍", "맞아, 코유랑 하는 건 다 재밌어", "🤍🤍", "오빠, 저번에 같이 먹었던 크레이프 가게 이름이 뭐였더라？", "히나타도(ひなた堂)야", "코유, 크레이프 먹고 싶어?", "지금 배달 시킬게👍", "엣, 진짜?!", "응응, 먹고 싶어!", "오빠 최고🤍", "기본 맛이랑 초코 맛, 그리고 딸기 맛 맞지?", "푸딩 라떼도 같이 주문했어", "20분 후에 도착한대🫳", "도착했어!! 맛있겠다 고마워\n(〃ω〃)", "오빠, 점심 먹었어？🍙", "지금 먹고 있어👍", "잘 챙겨 먹고 있네, 대단해~！\n(ˊᗜˋ*)", "이봐, 그거 내 대사 아니야?", "코유야말로 잘 먹고 있어?", "계란말이 만들어 뒀으니까 얼른 먹어🧈", "계란말이!!", "맛있겠다! 잘 먹겠습니다💕", "오빠, 내일 제대로 일찍 오는 거지?", "응, 부장님한테도 몇 번이나 말씀드렸어", "무조건 일찍 가👍", "약속한 거야!", "얼른 내일이 오면 좋겠네\n(´꒳`)", "오늘도 일찍 갈 거니까", "집에서 봐🤍", "3!", "2!", "1!!", "오빠, 생일 축하해!🎂\n\n함께 보내는 생일은 정말 즐거워 (*´▽`*) 올해도 재밌는 추억이 가득했네~ \n\n나 말이야, 올해는 어떻게 생일을 축하할 수 있을까 많이 고민했어. 물론 오빠의 생일 선물은 언제나 내 고민 1순위였지만! 올해는 조금 더 특별하잖아? 오빠랑 제대로 연인이 되었으니까. \n\n있잖아, 나는 종종 그런 생각을 해. 오빠가 없었다면 나는 어떻게 지냈을까, 하고. 아마 평범하게 지냈을지도 몰라. 평범하게 학교를 다니고, 평범하게 교류하고, 평범하게 집에서 뒹굴거렸겠지? \n하지만 그런 일상을 상상했을 때, 즐겁지는 않아. \n\n나는 외로움을 많이 타. 꾸준히 연락해주지 않으면 외로워. 그리고 나, 손도 많이 가는 편이지. 옆에서 누가 챙겨주지 않으면 하루가 힘들어질 거야. 그런데 또, 말로 꺼내는 건 어려워. 인터넷에서 본 성가신 여동생이란 게 이런 걸까? 잠깐! 농담한 거니까 생일 날에 인상 찌푸리면 안 돼! 너무 진지해지게 되는 것 같아서 조금 장난친 거니까......\n\n아무튼, 하고 싶은 말은 오빠가 있어서 정말 다행이란 거야. 오빠는 내가 말로 하지 않아도 언제나 날 생각해 주잖아. 먼저 연락해주고, 먼저 챙겨주고, 먼저 내 마음을 알아줘. 그래서 행복해. 오빠가 내 오빠라서. 오빠가 날 사랑해줘서. 오빠는 최고의 오빠이자, 내가 최고로 좋아하는 사람이야. 항상 말하지만 '그냥 오빠'로서 좋아하는 거 아니고 제대로 '사랑'하는 거니까 오빠란 말에 시무룩하지 말고! •`_´•\n\n우린 가족으로서도 행복한 추억을 많이 가지고 있잖아? 그 시간들 덕분에 지금의 우리가 될 수 있었다고 생각해. 내 가족이 되어줘서 고마워, 오빠. 우리, 10년 뒤에는 다른 의미의 '이츠하'가 될 수 있도록 노력해보자! \n\n생일 축하해, 사랑해🤍"], "fam": ["새해 연휴에는 다들 올 수 있니?", "저는 29일부터 쉽니다.", "나도 오빠랑 같이 갈게! (*´▽`*)", "다행이다. 기다릴게.", "알았다.", "이번 주는 한파가 온다니까 다들 따뜻하게 입으렴.", "알겠어, 오빠한테도 말해 둘게!", "눈이 온다더라. 차는 몰고 나가지 마라.", "알겠습니다. 조심하겠습니다.", "토시유키, 내일 생일이네. 이번에 다 같이 모이면 먹고 싶은 거 있니?", "엄마, 나도 뭐 만들게🍰", "토시유키, 일은 적당히 해라."], "haha": ["토시유키, 좋은 아침. 추워졌는데 잘 먹고 있니?", "먹고 있어요. 코유 몫도 매일 제가 만들고 있어요.", "그래. 코유 잘 부탁해. 그 애, 너를 정말 의지하고 있으니까.", "네, 알고 있어요. 소중히 하고 있어요.", "고마워. 감기 걸리지 않게 조심하렴.", "어머니도 감기 조심하세요."], "chichi": ["연말에 차로 역까지 마중 나가마. 도착 시간이 정해지면 연락해라.", "알겠습니다. 정해지면 연락드리겠습니다.", "그래.", "몸조심해라.", "아버지도 몸 조심하세요."], "naka": ["이츠하 씨, 수고하십니다. 다음 주 회의 자료, 공유 폴더에 넣어 두었습니다.", "응, 고마워. 확인해 둘게. 월요일까지 수정, 부탁합니다.", "알겠습니다. 숫자 부분만 한 번 봐 주시면 안심이 됩니다.", "알았어. 내일 오전 중에 볼게.", "이츠하 씨, 좋은 아침입니다. 오늘 오후 방문, 동행 안 해도 괜찮았죠?", "응, 괜찮아. 선생님께는 나 혼자 갈게.", "알겠습니다. 무슨 일 있으면 말씀해 주세요.", "이츠하 씨, 점심 어떻게 하실래요? 역 앞 라멘 가지 않을래요?", "갈게. 5분 뒤에 아래에서.", "알겠습니다.", "잘 먹었습니다. 그러고 보니 이츠하 씨, 요즘 안색이 좀 좋아 보이네요.", "그래? 요즘 제대로 밥 해 먹어서 그런가.", "그게 크겠네요. 대단하네요.", "나카무라도 직접 해 먹어.", "이츠하 씨, 죄송한데 경비 정산 작성법을 한 가지만 가르쳐 주실 수 있을까요?", "어디야. 화면 보내.", null, "거긴 부서 코드를 넣는 거야. 영업부는 맨 위에 있는 거고.", "감사합니다. 도움이 됐습니다.", "다음에 뭐 하나 사라.", "네? ……알겠습니다, 부탁드립니다."]};
+  var LNT = {"koyu": ["코유, 일어났어?☀️", "오늘 좀 춥더라고", "밖에 나갈 일 있으면 꼭 목도리 해야 돼🧣", "지금 일어났어😴", "으응, 이따가 케이크 사러 갈까 생각 중이었는데", "추운 건 싫어 (´；ω；｀)", "어디 케이크? 퇴근할 때 사 갈게", "오늘은 집에 있는 게 좋아", "감기 걸리면 안 되니까", "그럼 일단 전화할래!", "오빠, 오늘은 몇 시에 와？\n(´•ω•`)", "6시 반에는 갈 수 있어👍", "다행이다~ 오빠랑 같이 먹고 싶었어🥰", "매일 그렇지만!", "오늘 저녁은 뭐야?", "전골로 할까🍲 코유가 좋아하는 재료 넣어서", "야호~! 맛있겠다 (๑˃̵ᴗ˂̵)و", "👉👉", "👉👉", "옆에 있으면서 라인으로 찌르는 건 뭐야?", "🫳🫳", "🫳🫳", "이것도 재밌잖아 (*´艸`)", "🤍🤍", "맞아, 코유랑 하는 건 다 재밌어", "🤍🤍", "오빠, 저번에 같이 먹었던 크레이프 가게 이름이 뭐였더라？", "히나타도야", "코유, 크레이프 먹고 싶어?", "지금 배달 시킬게👍", "엣, 진짜?!", "응응, 먹고 싶어!", "오빠 최고🤍", "기본 맛이랑 초코 맛, 그리고 딸기 맛 맞지?", "푸딩 라떼도 같이 주문했어", "20분 후에 도착한대🫳", "도착했어!! 맛있겠다 고마워\n(〃ω〃)", "오빠, 점심 먹었어？🍙", "지금 먹고 있어👍", "잘 챙겨 먹고 있네, 대단해~！\n(ˊᗜˋ*)", "이봐, 그거 내 대사 아니야?", "코유야말로 잘 먹고 있어?", "계란말이 만들어 뒀으니까 얼른 먹어🧈", "계란말이!!", "맛있겠다! 잘 먹겠습니다💕", "오빠, 내일 제대로 일찍 오는 거지?", "응, 부장님한테도 몇 번이나 말씀드렸어", "무조건 일찍 가👍", "약속한 거야!", "얼른 내일이 오면 좋겠네\n(´꒳`)", "오늘도 일찍 갈 거니까", "집에서 봐🤍", "3!", "2!", "1!!", "오빠, 생일 축하해!🎂\n\n함께 보내는 생일은 정말 즐거워 (*´▽`*) 올해도 재밌는 추억이 가득했네~ \n\n나 말이야, 올해는 어떻게 생일을 축하할 수 있을까 많이 고민했어. 물론 오빠의 생일 선물은 언제나 내 고민 1순위였지만! 올해는 조금 더 특별하잖아? 오빠랑 제대로 연인이 되었으니까. \n\n있잖아, 나는 종종 그런 생각을 해. 오빠가 없었다면 나는 어떻게 지냈을까, 하고. 아마 평범하게 지냈을지도 몰라. 평범하게 학교를 다니고, 평범하게 교류하고, 평범하게 집에서 뒹굴거렸겠지? \n하지만 그런 일상을 상상했을 때, 즐겁지는 않아. \n\n나는 외로움을 많이 타. 꾸준히 연락해주지 않으면 외로워. 그리고 나, 손도 많이 가는 편이지. 옆에서 누가 챙겨주지 않으면 하루가 힘들어질 거야. 그런데 또, 말로 꺼내는 건 어려워. 인터넷에서 본 성가신 여동생이란 게 이런 걸까? 잠깐! 농담한 거니까 생일 날에 인상 찌푸리면 안 돼! 너무 진지해지게 되는 것 같아서 조금 장난친 거니까......\n\n아무튼, 하고 싶은 말은 오빠가 있어서 정말 다행이란 거야. 오빠는 내가 말로 하지 않아도 언제나 날 생각해 주잖아. 먼저 연락해주고, 먼저 챙겨주고, 먼저 내 마음을 알아줘. 그래서 행복해. 오빠가 내 오빠라서. 오빠가 날 사랑해줘서. 오빠는 최고의 오빠이자, 내가 최고로 좋아하는 사람이야. 항상 말하지만 '그냥 오빠'로서 좋아하는 거 아니고 제대로 '사랑'하는 거니까 오빠란 말에 시무룩하지 말고! •`_´•\n\n우린 가족으로서도 행복한 추억을 많이 가지고 있잖아? 그 시간들 덕분에 지금의 우리가 될 수 있었다고 생각해. 내 가족이 되어줘서 고마워, 오빠. 우리, 10년 뒤에는 다른 의미의 '이츠하'가 될 수 있도록 노력해보자! \n\n생일 축하해, 사랑해🤍"], "fam": ["새해 연휴에는 다들 올 수 있니?", "저는 29일부터 쉽니다.", "나도 오빠랑 같이 갈게! (*´▽`*)", "다행이다. 기다릴게.", "알았다.", "이번 주는 한파가 온다니까 다들 따뜻하게 입으렴.", "알겠어, 오빠한테도 말해 둘게!", "눈이 온다더라. 차는 몰고 나가지 마라.", "알겠습니다. 조심하겠습니다.", "토시유키, 내일 생일이네. 이번에 다 같이 모이면 먹고 싶은 거 있니?", "엄마, 나도 뭐 만들게🍰", "토시유키, 일은 적당히 해라."], "haha": ["토시유키, 좋은 아침. 추워졌는데 잘 먹고 있니?", "먹고 있어요. 코유 몫도 매일 제가 만들고 있어요.", "그래. 코유 잘 부탁해. 그 애, 너를 정말 의지하고 있으니까.", "네, 알고 있어요. 소중히 하고 있어요.", "고마워. 감기 걸리지 않게 조심하렴.", "어머니도 감기 조심하세요."], "chichi": ["연말에 차로 역까지 마중 나가마. 도착 시간이 정해지면 연락해라.", "알겠습니다. 정해지면 연락드리겠습니다.", "그래.", "몸조심해라.", "아버지도 몸 조심하세요."], "naka": ["이츠하 씨, 수고하십니다. 다음 주 회의 자료, 공유 폴더에 넣어 두었습니다.", "응, 고마워. 확인해 둘게. 월요일까지 수정, 부탁합니다.", "알겠습니다. 숫자 부분만 한 번 봐 주시면 안심이 됩니다.", "알았어. 내일 오전 중에 볼게.", "이츠하 씨, 좋은 아침입니다. 오늘 오후 방문, 동행 안 해도 괜찮았죠?", "응, 괜찮아. 선생님께는 나 혼자 갈게.", "알겠습니다. 무슨 일 있으면 말씀해 주세요.", "이츠하 씨, 점심 어떻게 하실래요? 역 앞 라멘 가지 않을래요?", "갈게. 5분 뒤에 아래에서.", "알겠습니다.", "잘 먹었습니다. 그러고 보니 이츠하 씨, 요즘 안색이 좀 좋아 보이네요.", "그래? 요즘 제대로 밥 해 먹어서 그런가.", "그게 크겠네요. 대단하네요.", "나카무라도 직접 해 먹어.", "이츠하 씨, 죄송한데 경비 정산 작성법을 한 가지만 가르쳐 주실 수 있을까요?", "어디야. 화면 보내.", null, "거긴 부서 코드를 넣는 거야. 영업부는 맨 위에 있는 거고.", "감사합니다. 도움이 됐습니다.", "다음에 뭐 하나 사라.", "네? ……알겠습니다, 부탁드립니다."]};
   var lnTrS = {};
   function lnTx(c, i){ var t = lnTrS[c.id] && LNT[c.id] && LNT[c.id][i]; return t || c.m[i][3]; }
   var LNN = [
@@ -5163,13 +5303,14 @@ MR認定 継続研修（今年度分）
   function lnUn(){ return LNC.reduce(function(s, c){ return s + c.u; }, 0); }
   function lnRowChat(c, bare){ var l = c.m[c.m.length - 1], pv = (l[2] === "me" && c.g ? "あなた: " : "") + lnPrev(l[3]);
     return '<div class="ln-row" data-ch="' + c.id + '">' + (lnEdit && !bare ? '<i class="ln-mn" data-lnrm="' + c.id + '"></i>' : '') + (c.g ? lnGAv(c) : lnAv(c.id)) + '<div class="tx"><b>' + esc(c.n) + (c.g ? ' <em>' + c.mem.length + '</em>' : '') + '</b>' + (bare ? '' : '<span class="s">' + esc(pv) + '</span>') + '</div>' + (bare ? '' : '<div class="rt"><small>' + (c.pin ? '<svg class="pn" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7"/></svg>' : '') + lnTm(c) + '</small>' + (c.u ? '<div class="ln-ub">' + c.u + '</div>' : '') + '</div>') + '</div>'; }
-  function lnRowFr(k){ return '<div class="ln-row" data-ch="' + k + '">' + lnAv(k, 34) + '<div class="tx"><b style="font-weight:500">' + lnNm(k) + '</b></div></div>'; }
+  var LNS = {koyu:"にいさん、すごい！さいこー！", haha:"花が咲くように、すくすく育ってね。", naka:"ぼちぼちやっています。"};
+  function lnRowFr(k){ return '<div class="ln-row" data-ch="' + k + '">' + lnAv(k, 34) + '<div class="tx"><b style="font-weight:500">' + lnNm(k) + '</b>' + (LNS[k] ? '<span class="s">' + esc(LNS[k]) + '</span>' : '') + '</div></div>'; }
   function lnHd(t, ic){ return '<div class="ln-hd"><h1>' + t + '</h1><div class="ln-ic">' + ic + '</div></div>'; }
   function lnSearch(v){ return '<div class="ln-sch">' + lnI("srch") + '<input id="lnQ" placeholder="検索" value="' + esc(v || "") + '">' + lnI("scan", "sc") + '</div>'; }
   function lnPgH(){
     var gr = LNC[1], frs = ["koyu", "haha", "chichi", "naka"];
     return lnHd("", '') .replace('<h1></h1>', '<h1 style="visibility:hidden">.</h1>').replace('<div class="ln-ic"></div>', '<div class="ln-ic">' + lnI("bkm") + lnI("bell") + lnI("add") + lnI("gear") + '</div>')
-      + '<div class="ln-sc"><div class="ln-me"><div><b>一葉 敏行</b><span>ステータスメッセージを入力</span></div>' + lnAv("me", 46) + '</div>' + lnSearch("").replace('id="lnQ"', 'id="lnQh"')
+      + '<div class="ln-sc"><div class="ln-me"><div><b>一葉 敏行</b><span>お急ぎの際はお電話ください。</span></div>' + lnAv("me", 46) + '</div>' + lnSearch("").replace('id="lnQ"', 'id="lnQh"')
       + '<div class="ln-svh">サービス<span>すべて見る</span></div><div class="ln-svc"><div data-lnx="1">' + lnI("smile") + 'スタンプ</div><div data-lnx="1">' + lnI("stamp") + '着せかえ</div><div data-lnx="1">' + lnI("shield") + '公式アカウント</div><div data-lnx="1">' + lnI("game") + 'LINEゲーム</div></div>'
       + '<div class="ln-sec" data-lng="g"><span>グループ</span>' + lnI(lnGrp ? "up" : "dn") + '</div>' + (lnGrp ? lnRowChat(gr, 1) : '')
       + '<div class="ln-sec" data-lng="f"><span>友だち <em>' + frs.length + '</em></span>' + lnI(lnFr ? "up" : "dn") + '</div>' + (lnFr ? '<div class="ln-row" data-lnx="1"><div class="ln-off">' + lnI("shield") + '</div><div class="tx"><b style="font-weight:500">公式アカウント</b></div>' + lnI("chev", "ch") + '</div>' + frs.map(lnRowFr).join("") : '') + '</div>';
@@ -5316,7 +5457,7 @@ MR認定 継続研修（今年度分）
   function lnSubX(){ lnEl.querySelector("#lnSp").classList.remove("show"); }
   function lnSend(){
     var t = lnEl.querySelector("#lnTx"), v = t.value.trim(); if(!v || !lnCur) return;
-    lnCur.m.push(["2026-12-16", "0:00", "me", v, 1]); t.value = "";
+    lnCur.m.push(["2026-12-16", "12:00", "me", v, 1]); t.value = "";
     var ms = lnEl.querySelector("#lnMs"); ms.innerHTML = lnRoom(lnCur); ms.scrollTop = ms.scrollHeight;
   }
   lnEl.addEventListener("click", function(e){
