@@ -5910,7 +5910,7 @@ MR認定 継続研修（今年度分）
   }
   amBgI.addEventListener("click", function(e){
     e.stopPropagation();
-    if(!amBg) return;
+    if(!amBg){ amBgOff = false; amBgPos = 0; amBgOn(); return; }   /* アプリで再生した曲が流れている間はテルミーOFF。タップで最初から再生 */
     amPlay = !amPlay; amBgOff = !amPlay; amDraw(); amBgDraw();
   });
   amYtLoad();   /* プレーヤーを先に用意しておく（ロック解除の操作で再生できるように） */
@@ -5921,7 +5921,7 @@ MR認定 継続研修（今年度分）
     if(open === amOpenPrev) return; amOpenPrev = open;
     if(!unlocked) return;
     if(open){ if(amBg){ amBgPos = amPos; amIdle = true; amBg = false; amPlay = false; amPos = 0; if(amYr && amYp){ try{ amYp.pauseVideo(); amYp.seekTo(0, true); }catch(e){} } amDraw(); } }
-    else { amBgOn(); }
+    else { if(amIdle){ amBgOn(); } else { amBgOff = true; amBgPos = 0; amBgDraw(); } }   /* アプリで曲を再生した後は、閉じても再生を続け、テルミーはOFFのまま */
   }).observe(amEl, {attributes:true, attributeFilter:["class"]});
   var amOpenPrev = false;
 })();
