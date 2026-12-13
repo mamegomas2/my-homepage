@@ -638,6 +638,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .cam-md{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;font-weight:600;color:#ffd60a;letter-spacing:.5px;pointer-events:none;text-shadow:0 0 4px rgba(0,0,0,.5)}
 .cam-bar{position:absolute;left:0;right:0;bottom:0;height:136px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 16px}
 .cam-th{width:40px;height:40px;border-radius:9px;background:#2a2a2d;overflow:hidden;cursor:pointer}
+.cam-th.pop{animation:campop .28s ease-out}
+@keyframes campop{0%{transform:scale(.8)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .cam-th img{width:100%;height:100%;object-fit:cover;display:block}
 .cam-sh{width:60px;height:60px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cam-sh i{width:48px;height:48px;border-radius:50%;background:#fff;transition:transform .1s}
@@ -4153,8 +4155,7 @@ MR認定 継続研修（今年度分）
   camEl.innerHTML = '<div class="cam-vf"><video id="camV" autoplay playsinline muted></video><div class="cam-ms" id="camMs"></div><div class="cam-fl" id="camFl"></div><div class="cam-md">写真</div></div>'
     + '<div class="cam-bar"><div class="cam-th" id="camTh"></div><div class="cam-sh" id="camSh"><i></i></div><div class="cam-fp" id="camFp">' + CAMFP + '</div></div>'
     + '<div class="cam-dl" id="camDl"><div class="cam-al"><div class="bd"><h4>カメラへのアクセスを許可しますか？<small>(카메라 접근을 허용하시겠습니까?)</small></h4>'
-    + '<p>カメラを起動して、撮影できるようになります。<small>(카메라를 켜서 촬영할 수 있게 됩니다.)</small></p>'
-    + '<p>動いているふりをするだけで、写真はどこにも保存されません。<small>(작동하는 척만 할 뿐, 사진은 어디에도 저장되지 않습니다.)</small></p></div>'
+    + '<p>実際にカメラは起動して動作しますが、<br>写真はどこにも保存されず、<br>撮影したふりをするだけです。<small>(실제로 카메라가 켜지고 작동하지만,<br>사진은 어디에도 저장되지 않고<br>찍는 척만 합니다.)</small></p></div>'
     + '<div class="bt"><div data-c="no">許可しない<small>(허용 안 함)</small></div><div data-c="ok">許可<small>(허용)</small></div></div></div></div>';
   var camV = camEl.querySelector("#camV"), camMs = camEl.querySelector("#camMs"), camDl = camEl.querySelector("#camDl");
   function camMsg(jp, kr, btn, act){
@@ -4173,7 +4174,7 @@ MR認定 継続研修（今年度分）
       camMsg("カメラにアクセスできませんでした。<br>ブラウザの設定をご確認ください。", "카메라에 접근할 수 없었습니다. 브라우저 설정을 확인해 주세요.", "もう一度", "retry");
     });
   }
-  function camThumb(){ var th = camEl.querySelector("#camTh"); th.innerHTML = camPh.length ? '<img src="' + camPh[0] + '" alt="">' : ""; }
+  function camThumb(){}
   function camOpen(icon){
     openApp(camEl, camEl.querySelector(".cam-vf"), icon, true);
     camThumb();
@@ -4190,27 +4191,24 @@ MR認定 継続研修（今年度分）
       else if(c === "retry"){ camStart(); }
       return;
     }
-    if(e.target.closest("#camFp")){ camFace = camFace === "user" ? "environment" : "user"; if(camStream) camStart(); return; }
+    if(e.target.closest("#camFp")){ return; }
     if(e.target.closest("#camSh")){ camShot(); return; }
-    if(e.target.closest("#camTh")){ if(camPh.length){ closeApp(); setTimeout(function(){ galOpen(document.querySelector("#appPho .app-icon")); }, 420); } return; }
+    if(e.target.closest("#camTh")){ return; }
   });
+  var camCols = ["#ffffff", "#d9d9dd", "#8e8e93", "#4a4a4f", "#111113", "#ecdcc8", "#bcd4ea", "#f0c9d4", "#bcdcc4", "#f3e3a8"], camCi = -1;
   function camShot(){
     if(!camStream || !camV.videoWidth) return;
-    var w = camV.videoWidth, h = camV.videoHeight, k = Math.min(1, 1280 / Math.max(w, h)), cv = document.createElement("canvas");
-    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-    var cx = cv.getContext("2d");
-    if(camFace === "user"){ cx.translate(cv.width, 0); cx.scale(-1, 1); }
-    cx.drawImage(camV, 0, 0, cv.width, cv.height);
-    camPh.unshift(cv.toDataURL("image/jpeg", .86)); if(camPh.length > 60) camPh.length = 60;
     var fl = camEl.querySelector("#camFl"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
-    camThumb();
+    var n; do{ n = Math.floor(Math.random() * camCols.length); }while(n === camCi); camCi = n;
+    var th = camEl.querySelector("#camTh"); th.style.background = camCols[n];
+    th.classList.remove("pop"); void th.offsetWidth; th.classList.add("pop");
   }
   document.getElementById("appCam").addEventListener("click", function(){ camOpen(this.querySelector(".app-icon")); });
 
   function galDraw(){
     var n = camPh.length, h = '<div class="gal-sc"><h1>ライブラリ</h1><div class="ct">' + (n ? n + '枚の写真' : '') + '</div>';
     h += n ? '<div class="gal-gr">' + camPh.map(function(u, i){ return '<img data-g="' + i + '" src="' + u + '" alt="">'; }).join("") + '</div>'
-           : '<div class="gal-em">写真がありません<small>カメラで撮影した写真がここに表示されます。</small></div>';
+           : '<div class="gal-em">写真がありません</div>';
     h += '</div><div class="gal-vw" id="galVw"><div class="gal-vt"><span data-ga="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><b id="galVn" style="font-weight:500"></b><span data-ga="del"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10.500 11v6M13.500 11v6"/></svg></span></div><div class="gal-vi"></div><div class="gal-vb"></div></div>';
     galEl.innerHTML = h;
   }
