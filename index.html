@@ -5012,8 +5012,8 @@ MR認定 継続研修（今年度分）
     print:'<path d="M7 9V4h10v5M7 17H5a1 1 0 01-1-1v-5a2 2 0 012-2h12a2 2 0 012 2v5a1 1 0 01-1 1h-2"/><rect x="7" y="14" width="10" height="6"/>'
   };
   function sfI(k){ return '<svg viewBox="0 0 24 24">' + SFI[k] + '</svg>'; }
-  var SFF = [["シオン製薬","https://www.sion-pharma.co.jp/","#2f6fb5","シ"],["乗換案内","https://norikae.jp/","#2e9e6a","乗"],["ニュース","https://newsnavi.jp/","#d9534f","N"],["レシピノート","https://recipe-note.jp/","#f0a030","レ"],["天気","https://tenki-now.jp/tokyo/","#4aa3df","天"],["ギフトモール","https://giftmall.jp/","#c45a9a","G"],["神楽坂グルメ","https://kagurazaka-gourmet.jp/","#8a5a3c","神"],["ことばペディア","https://kotoba-pedia.jp/","#6a6a74","辞"]];
-  var SFHOME = {"sion-pharma.co.jp":"シオン製薬","norikae.jp":"乗換案内","newsnavi.jp":"ニュース","recipe-note.jp":"レシピノート","tenki-now.jp":"天気","giftmall.jp":"ギフトモール","kagurazaka-gourmet.jp":"神楽坂グルメ","kotoba-pedia.jp":"ことばペディア"};
+  var SFF = [["シオン製薬","https://www.sion-pharma.co.jp/","#2f6fb5","シ"],["乗換案内","https://norikae.jp/","#2e9e6a","乗"],["ニュース","https://newsnavi.jp/","#d9534f","N"],["レシピノート","https://recipe-note.jp/","#f0a030","レ"],["天気","https://tenki-now.jp/tokyo/","#4aa3df","天"],["ギフトモール","https://giftmall.jp/","#c45a9a","G"],["神楽坂グルメ","https://kagurazaka-gourmet.jp/","#8a5a3c","神"],["ひなたどや","https://hinata-doya.jp/","#e58fa8","ひ"]];
+  var SFHOME = {"sion-pharma.co.jp":"シオン製薬","norikae.jp":"乗換案内","newsnavi.jp":"ニュース","recipe-note.jp":"レシピノート","tenki-now.jp":"天気","giftmall.jp":"ギフトモール","kagurazaka-gourmet.jp":"神楽坂グルメ","kotoba-pedia.jp":"ことばペディア","hinata-doya.jp":"ひなたどや"};
   function sfHost(u){ var m = /^https?:\/\/([^\/]+)/.exec(u); return m ? m[1].replace(/^www\./, "") : ""; }
   function sfGu(t, h){ return "gen://" + encodeURIComponent(h) + "|" + encodeURIComponent(t); }
   function sfLn(t, d, u){ return '<div class="sf-ln" data-go="' + u + '"><span>' + esc(t) + '</span><small>' + d + '</small></div>'; }
@@ -5054,6 +5054,10 @@ MR認定 継続研修（今年度分）
       var s = [["珈琲 月灯り","カフェ ・ ★4.3 ・ 〜21:00"],["神楽坂 そば処 くろの","和食 ・ ★4.2 ・ 〜22:00"],["グリル あおい","洋食 ・ ★4.4 ・ 〜22:30"],["甘味処 みつばち","甘味 ・ ★4.5 ・ 〜19:00"],["酒房 ひなた","居酒屋 ・ ★4.1 ・ 〜24:00"]];
       return {t:"神楽坂グルメ", h:'<div class="sfp">' + sfSh("神楽坂グルメ", "#8a5a3c", "石畳の街のお店ガイド") + '<h3>人気のお店</h3>' + s.map(function(x){ return sfBox(x[0], x[1], sfGu(x[0], "kagurazaka-gourmet.jp")); }).join("") + '</div>'};
     },
+    "hinata-doya.jp": function(){
+      var m = [["ストロベリーカスタード","¥680"],["チョコバナナ","¥650"],["塩キャラメルナッツ","¥700"],["抹茶あずきホイップ","¥680"]];
+      return {t:"ひなたどや 神楽坂店 | クレープ専門店", h:'<div class="sfp">' + sfSh("ひなたどや", "#e58fa8", "神楽坂のクレープ専門店") + '<div class="sf-hero" style="background:linear-gradient(135deg,#f6b5c6,#ffe3c8);color:#6e3347">焼きたての生地に、ひなたのやさしさを。<small>神楽坂の石畳の路地にある小さなクレープ屋さん</small></div><h3>人気メニュー</h3>' + m.map(function(x){ return sfBox(x[0], x[1] + " ・ 税込", sfGu(x[0], "hinata-doya.jp")); }).join("") + '<h3>店舗情報</h3><div class="sf-box"><b>神楽坂店</b><br><span class="mu">営業 11:00〜19:00 ・ 水曜定休<br>テイクアウトのみ ・ ご予約は承っておりません</span></div></div>'};
+    },
     "kotoba-pedia.jp": function(){
       return {t:"ことばペディア", h:'<div class="sfp">' + sfSh("ことばペディア", "#6a6a74", "ことばの意味・使い方辞典") + '<div class="sf-sr"><input placeholder="ことばを調べる"></div><h3>今日のことば</h3>' + sfBox("寒中見舞い", "松の内が明けてから立春までに出す、寒さを気づかう便り。", sfGu("寒中見舞い", "kotoba-pedia.jp")) + '<h3>よく調べられていることば</h3>' + sfLn("誕生日の語源", "", sfGu("誕生日の語源", "kotoba-pedia.jp")) + sfLn("ご無沙汰の使い方", "", sfGu("ご無沙汰の使い方", "kotoba-pedia.jp")) + sfLn("労いと労うの違い", "", sfGu("労いと労うの違い", "kotoba-pedia.jp")) + '</div>'};
     }
@@ -5092,11 +5096,11 @@ MR認定 継続研修（今年度分）
     return {t:"ページを開けません", host:h || u, h:'<div class="sf-er"><b>ページを開けません</b>「' + esc(h || u) + '」に接続できませんでした。<br><span class="sf-bt" data-go="about:start">スタートページへ</span></div>'};
   }
   /* 履歴・ブックマーク */
-  var SFHIST = [["昨日", [["神楽坂グルメ","https://kagurazaka-gourmet.jp/"],["乗換案内","https://norikae.jp/"],["シオン製薬 ニュースリリース", ZU + "news/"]]], ["12月13日", [["なめらか焼きプリン | レシピノート", RU + "pudding/"],["東京の天気","https://tenki-now.jp/tokyo/"]]], ["12月10日", [["誕生日プレゼントランキング | ギフトモール", GU],["カシミヤ混マフラー", sfGu("カシミヤ混マフラー", "giftmall.jp")]]], ["12月7日", [["ことばペディア","https://kotoba-pedia.jp/"],["ニュース","https://newsnavi.jp/"]]]];
-  var SFRL = [["冬の夜にぐっすり眠るための5つの習慣","matome-navi.jp"],["商談で「また会いたい」と思われる話し方","hitokoto.blog"],["家で簡単に作れる、冬のあったか鍋レシピ","recipe-note.jp"]];
+  var SFHIST = [["昨日", [["ひなたどや 神楽坂店 | クレープ専門店","https://hinata-doya.jp/"],["クレープ 神楽坂 持ち帰り","search://"+encodeURIComponent("クレープ 神楽坂 持ち帰り")],["神楽坂グルメ","https://kagurazaka-gourmet.jp/"],["乗換案内","https://norikae.jp/"],["シオン製薬 ニュースリリース", ZU + "news/"]]], ["12月13日", [["なめらか焼きプリン | レシピノート", RU + "pudding/"],["東京の天気","https://tenki-now.jp/tokyo/"]]], ["12月10日", [["うさぎ ぬいぐるみ プレゼント","search://"+encodeURIComponent("うさぎ ぬいぐるみ プレゼント")],["誕生日プレゼントランキング | ギフトモール", GU],["カシミヤ混マフラー", sfGu("カシミヤ混マフラー", "giftmall.jp")]]], ["12月7日", [["ことばペディア","https://kotoba-pedia.jp/"],["ニュース","https://newsnavi.jp/"]]]];
+  var SFRL = [["冬の夜にぐっすり眠るための5つの習慣","matome-navi.jp"],["商談で「また会いたい」と思われる話し方","hitokoto.blog"],["家で簡単に作れる、冬のあったか鍋レシピ","recipe-note.jp"],["妹に喜ばれる、冬の手作りスイーツ5選","matome-navi.jp"]];
   var sfBmL = SFF.map(function(f){ return [f[0], f[1], f[2], f[3]]; });
-  var sfVis = [], sfCleared = false, sfTabs = [{h:["about:start"], p:0}, {h:[RU + "pudding/"], p:0}, {h:[ZU + "news/"], p:0}], sfCur = 0, sfZm = [100, 110, 125], sfZi = 0;
-  function sfRecent(n){ return sfCleared ? [] : sfVis.slice(0, n).map(function(x){ return [x[0], x[1]]; }).concat(sfCleared ? [] : [["神楽坂グルメ","https://kagurazaka-gourmet.jp/"],["乗換案内","https://norikae.jp/"]]).slice(0, n); }
+  var sfVis = [], sfCleared = false, sfTabs = [{h:["about:start"], p:0}, {h:[RU + "pudding/"], p:0}, {h:["https://hinata-doya.jp/"], p:0}, {h:[ZU + "news/"], p:0}], sfCur = 0, sfZm = [100, 110, 125], sfZi = 0;
+  function sfRecent(n){ return sfCleared ? [] : sfVis.slice(0, n).map(function(x){ return [x[0], x[1]]; }).concat(sfCleared ? [] : [["ひなたどや 神楽坂店","https://hinata-doya.jp/"],["乗換案内","https://norikae.jp/"]]).slice(0, n); }
   sfEl.innerHTML = '<div class="sf-pg" id="sfPg"></div>'
     + '<div class="sf-bot"><div class="sf-ab" id="sfAb"><div class="aa" data-sf="aa"><span style="font-size:8px">A</span><small>A</small></div><svg class="lk" viewBox="0 0 24 24">' + SFI.lock + '</svg><input id="sfIn" placeholder="検索または Web サイト名を入力" autocomplete="off" spellcheck="false"><div class="rl" data-sf="rl"><svg class="r" viewBox="0 0 24 24">' + SFI.rl + '</svg><svg class="x" viewBox="0 0 24 24">' + SFI.x + '</svg></div><div class="ld" id="sfLd"></div></div>'
     + '<div class="sf-tb"><div data-sf="bk" id="sfBk">' + sfI("back") + '</div><div data-sf="fw" id="sfFw">' + sfI("fwd") + '</div><div data-sf="sh">' + sfI("share") + '</div><div data-sf="bm">' + sfI("book") + '</div><div data-sf="tv">' + sfI("tabs") + '</div></div></div>'
@@ -5137,14 +5141,15 @@ MR認定 継続研修（今年度分）
     sfMode = k; var h = '<div class="tp"><span style="visibility:hidden">x</span><span data-sf="close">完了</span></div><div class="sg"><div data-bk="f"' + (k === "f" ? ' class="on"' : '') + '>ブックマーク</div><div data-bk="h"' + (k === "h" ? ' class="on"' : '') + '>履歴</div><div data-bk="r"' + (k === "r" ? ' class="on"' : '') + '>読書リスト</div></div><div class="sf-q' + (k === "h" ? " on" : "") + '"><input id="sfHq" placeholder="履歴を検索"></div><div class="bd" id="sfBb">' + sfBmBody(k, "") + '</div>';
     sfBm.innerHTML = h;
   }
+  function sfSb(u){ return u.indexOf("search://") === 0 ? "検索" : u.indexOf("gen://") === 0 ? decodeURIComponent(u.slice(6).split("|")[0]) : (sfHost(u) || u); }
   function sfIt(a, b, u, c, ch){ return '<div class="it" data-go="' + u + '"><i style="background:' + (c || "#8a8a8f") + '">' + (ch || "·") + '</i><div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>'; }
   function sfBmBody(k, q){
     if(k === "f") return '<div class="gl">お気に入り</div><div class="cd">' + sfBmL.map(function(f){ return sfIt(f[0], sfHost(f[1]), f[1], f[2], f[3]); }).join("") + '</div>';
     if(k === "r") return '<div class="gl">未読</div><div class="cd">' + SFRL.map(function(x){ return sfIt(x[0], x[1], sfGu(x[0], x[1]), "#6a6a74", "R"); }).join("") + '</div>';
     if(sfCleared) return '<div class="no">履歴はありません</div>';
     var out = "", today = sfVis.filter(function(x){ return !q || x[0].indexOf(q) >= 0; });
-    if(today.length) out += '<div class="gl">今日</div><div class="cd">' + today.map(function(x){ return sfIt(x[0], sfHost(x[1]) || x[1], x[1]); }).join("") + '</div>';
-    SFHIST.forEach(function(d){ var it = d[1].filter(function(x){ return !q || x[0].indexOf(q) >= 0; }); if(it.length) out += '<div class="gl">' + d[0] + '</div><div class="cd">' + it.map(function(x){ return sfIt(x[0], sfHost(x[1]) || x[1], x[1]); }).join("") + '</div>'; });
+    if(today.length) out += '<div class="gl">今日</div><div class="cd">' + today.map(function(x){ return sfIt(x[0], sfSb(x[1]), x[1]); }).join("") + '</div>';
+    SFHIST.forEach(function(d){ var it = d[1].filter(function(x){ return !q || x[0].indexOf(q) >= 0; }); if(it.length) out += '<div class="gl">' + d[0] + '</div><div class="cd">' + it.map(function(x){ return sfIt(x[0], sfSb(x[1]), x[1]); }).join("") + '</div>'; });
     return (out || '<div class="no">該当なし</div>') + '<div class="cl" data-sf="clh">履歴を消去</div>';
   }
   function sfTvDraw(){
