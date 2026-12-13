@@ -815,7 +815,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .ph-end svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(135deg)}
 .ph-toast{position:absolute;left:50%;top:60px;transform:translateX(-50%) translateY(-20px);background:rgba(40,40,44,.92);color:#fff;font-size:12px;padding:9px 16px;border-radius:16px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;z-index:12}
 .ph-toast.show{opacity:1;transform:translateX(-50%)}
-.ph-n{font-size:13px;font-weight:500;color:#8a8a8f;margin-left:4px;padding:6px 8px;margin-right:-8px;cursor:pointer;letter-spacing:0}
+.ph-n{font-size:13px;font-weight:500;color:#8a8a8f;margin-left:4px;padding:6px 8px;margin-right:-8px;cursor:pointer;letter-spacing:0;display:inline-block;animation:phNs 1.6s ease-in-out .3s infinite}
+@keyframes phNs{0%,31%,100%{transform:translateX(0) rotate(0)}4.4%{transform:translateX(-.8px) rotate(-1.5deg)}8.8%{transform:translateX(.8px) rotate(1.5deg)}13.2%{transform:translateX(-.7px) rotate(-1.2deg)}17.6%{transform:translateX(.7px) rotate(1.2deg)}22%{transform:translateX(-.4px) rotate(-.6deg)}26.4%{transform:translateX(.4px) rotate(.6deg)}}
 .ph-sub{font-size:11px;color:#8a8a8f;margin:-8px 0 12px}
 .ph-vt .pl{display:none;align-items:center;gap:8px;margin-top:8px}
 .ph-vt.op .pl{display:flex}
@@ -3057,7 +3058,7 @@ I Love you
 
 電話が鳴ったら言いたいことがあります 
 전화벨이 울리면 말하고 싶은 것이 있어요`;
-  nn("n_telme","f0","2026-12-16 08:00",1,"テルミーテルミー\n" + TELME_BODY);
+  nn("n_telme","f0","2026-12-16 00:00",1,"テルミーテルミー\n" + TELME_BODY);
   nn("n1","f0","2026-12-15 16:05",0,`
 東都大学病院 薬剤部｜高橋先生
 # 基本
@@ -5544,8 +5545,8 @@ MR認定 継続研修（今年度分）
     {id:20,t:"島のうた(島二郎ver.)",a:"島二郎(CV.最上嗣生)",al:"映画ちいかわ 人魚の島のひみつ OST",d:125,yt:"BGRTt2kE-fA",c:["#f0e0a0","#c8a050"]},
     {id:21,t:"机さする",a:"ちいかわ(CV.青木遙)",al:"映画ちいかわ 人魚の島のひみつ OST",d:185,yt:"E4gCScMIHUc",c:["#ffd6e4","#e88ab0"]},
     {id:22,t:"テルミーテルミーテルミー",a:"歌愛ユキ",al:"テルミーテルミーテルミー - シングル",d:144,yt:"sK805I_I5s0",c:["#ffd1dc","#f58fb0"]},
-    {id:23,t:"さくらんぼ",a:"大塚 愛",al:"LOVE PUNCH",d:244,ss:8,yt:"upODO6OuOOk",c:["#ffb3c1","#e8505b"]},
-    {id:24,t:"トリセツ",a:"西野カナ",al:"Just LOVE",d:269,ss:10.5,yt:"iw_1zU2MSc8",c:["#ffe0ec","#f08cae"]},
+    {id:23,t:"さくらんぼ",a:"大塚 愛",al:"LOVE PUNCH",d:236,ss:8,yt:"upODO6OuOOk",c:["#ffb3c1","#e8505b"]},
+    {id:24,t:"トリセツ",a:"西野カナ",al:"Just LOVE",d:258.5,ss:10.5,yt:"iw_1zU2MSc8",c:["#ffe0ec","#f08cae"]},
     {id:25,t:"Ototoioide",a:"Hanae",al:"Kamisama no Kamisama / Ototoioide",d:230,yt:"cVu2MX6eDJE",c:["#fff2a8","#8fd9b0"]}
   ];
   /* ▼ アルバムアート（任意）: アルバム名ごとに画像のURLかパスを "" の中に入れると、ジャケットが差し替わります ▼ */
@@ -5606,7 +5607,7 @@ MR認定 継続研修（今年度分）
   var AMR = [["Apple Music 1","ヒットを世界へ。毎日お届け。"],["Apple Music Hits","時代を超える名曲たち"],["Apple Music Chill","ゆったり過ごす時間に"],["J-POPステーション","いま聴きたい日本のポップス"]];
   var amUi = document.createElement("div"); amUi.id = "amUi"; amEl.appendChild(amUi);
   var amYw = document.createElement("div"); amYw.id = "amYt"; amYw.innerHTML = '<div id="amYtP"></div>'; amEl.appendChild(amYw);
-  function amSs(id){ return (AMT[id] && AMT[id].ss) || 0; }   /* 曲ごとの再生開始位置（秒） */
+  function amSs(id){ return (AMT[id] && AMT[id].ss) || 0; }   /* 曲ごとの実際の動画上の開始位置（秒）。アプリ上の表示は常に0秒から */
   var amIdle = false, amTab = "home", amStack = [], amCur = 1, amPos = 0, amPlay = false, amShuf = 0, amRep = 0, amVol = .7, amNp = false, amNpV = "art", amQ = "", amTm = null;
   var amQueue = [22,25,24,23], amQi = 0, amFav = {}, amLists = {}, amSh = null;
   amQueue = [22,25,24,23]; amQi = 0; amCur = 22;
@@ -5740,14 +5741,14 @@ MR認定 継続研修（今年度分）
     amQueue = ids.slice();
     if(shuf){ var cur = ids[i], rest = ids.filter(function(_,j){ return j !== i; }); for(var a = rest.length - 1; a > 0; a--){ var b = Math.floor(Math.random()*(a+1)), t = rest[a]; rest[a] = rest[b]; rest[b] = t; } amQueue = [cur].concat(rest); amQi = 0; amShuf = 1; }
     else { amQi = i; }
-    amPos = amSs(amNowId()); amPlay = true; amTick(); amDraw();
+    amPos = 0; amPlay = true; amTick(); amDraw();
   }
   function amTick(){
     clearInterval(amTm);
     amTm = setInterval(function(){
       if(amYtOn()){
         if(amYp && amYp.getPlayerState && amYp.getPlayerState() === 1 && !amEl._drag){
-          amPos = amYp.getCurrentTime(); var dd = amYp.getDuration(); if(dd > 1) AMT[amNowId()].d = dd; amUpd();
+          var oz = amSs(amNowId()); amPos = Math.max(0, amYp.getCurrentTime() - oz); var dd = amYp.getDuration(); if(dd > 1 + oz) AMT[amNowId()].d = dd - oz; amUpd();
         }
         return;
       }
@@ -5769,7 +5770,7 @@ MR認定 継続研修（今年度分）
         events:{
           onReady:function(){ amYr = true; amYl = amYtVid(); amYp.setVolume(amVol*100); amYtApply(); amYtPos(); amYtPrime(); },
           onStateChange:function(e){
-            if(e.data === 0){ if(amRep === 2 || amBg){ amYp.seekTo(0, true); amYp.playVideo(); } else amStep(1, true); }
+            if(e.data === 0){ if(amRep === 2 || amBg){ amYp.seekTo(amSs(amNowId()), true); amYp.playVideo(); } else amStep(1, true); }
             else if(e.data === 1){ if(amPrime){ amPrimeDone(); } else if(!amPlay){ amPlay = true; amDraw(); } }
           },
           onError:function(e){ var v = amYtVid(); if(v){ amYf[v] = 1; amYl = ""; amToast("この動画は埋め込み再生できません (" + e.data + ")"); amYtApply(); amYtPos(); } }
@@ -5792,7 +5793,7 @@ MR認定 継続研修（今年度分）
     if(!amYr || !amYp || amPrime) return;
     var v = amYtVid();
     if(!v){ if(amYl){ try{ amYp.pauseVideo(); }catch(e){} amYl = ""; } return; }
-    if(amYl !== v){ amYl = v; if(amPlay) amYp.loadVideoById(v, amPos); else amYp.cueVideoById(v, amPos); return; }
+    if(amYl !== v){ amYl = v; if(amPlay) amYp.loadVideoById(v, amPos + amSs(amNowId())); else amYp.cueVideoById(v, amPos + amSs(amNowId())); return; }
     var st = amYp.getPlayerState();
     if(amPlay && st !== 1 && st !== 3) amYp.playVideo();
     else if(!amPlay && st === 1) amYp.pauseVideo();
@@ -5815,13 +5816,13 @@ MR認定 継続研修（今年度分）
   }
   function amStep(dir, auto){
     if(dir > 0){
-      if(auto && (amRep === 2 || amBg)){ amPos = amSs(amNowId()); if(amYtOn()) amYp.seekTo(amPos, true); amUpd(); return; }
+      if(auto && (amRep === 2 || amBg)){ amPos = 0; if(amYtOn()) amYp.seekTo(amSs(amNowId()), true); amUpd(); return; }
       if(amQi < amQueue.length - 1) amQi++; else if(amRep === 1) amQi = 0; else { amPlay = false; amPos = 0; amDraw(); return; }
     } else {
-      if(amPos > amSs(amNowId()) + 3){ amPos = amSs(amNowId()); if(amYtOn()) amYp.seekTo(amPos, true); amUpd(); return; }
+      if(amPos > 3){ amPos = 0; if(amYtOn()) amYp.seekTo(amSs(amNowId()), true); amUpd(); return; }
       if(amQi > 0) amQi--; else amQi = 0;
     }
-    amPos = amSs(amNowId()); amPlay = true; amDraw();
+    amPos = 0; amPlay = true; amDraw();
   }
   function amSlide(el, cb){
     el.addEventListener("pointerdown", function(e){
@@ -5837,7 +5838,7 @@ MR認定 継続研修（今年度分）
     if(sk && amEl.contains(sk) && !amEl._drag){
       amEl._drag = 1; var bar = amEl.querySelector("#amSk .am-skb");
       var mv = function(ev){ var r = bar.getBoundingClientRect(), x = AMT[amNowId()]; amPos = Math.max(0, Math.min(1, (ev.clientX - r.left)/r.width)) * x.d; amUpd(); };
-      mv(e); var up = function(){ amEl._drag = 0; if(amYtOn()) amYp.seekTo(amPos, true); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
+      mv(e); var up = function(){ amEl._drag = 0; if(amYtOn()) amYp.seekTo(amPos + amSs(amNowId()), true); window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
       window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
     } else if(vb && !amEl._drag){
       amEl._drag = 1;
@@ -5878,7 +5879,7 @@ MR認定 継続研修（今年度分）
     if(t.closest("[data-amair]")){ amToast("AirPlay"); return; }
     if(t.closest("[data-amshf]")){ amShuf = amShuf ? 0 : 1; amNpDraw(); amToast(amShuf ? "シャッフル: オン" : "シャッフル: オフ"); return; }
     if(t.closest("[data-amrep]")){ amRep = (amRep + 1) % 3; amNpDraw(); amToast(["リピート: オフ","リピート: すべて","リピート: 1曲"][amRep]); return; }
-    if((q = t.closest("[data-amq]"))){ amQi = +q.getAttribute("data-amq"); amPos = amSs(amNowId()); amPlay = true; amDraw(); return; }
+    if((q = t.closest("[data-amq]"))){ amQi = +q.getAttribute("data-amq"); amPos = 0; amPlay = true; amDraw(); return; }
     if(t.closest("[data-amopen]")){ amNp = true; amNpV = "art"; amNpDraw(); setTimeout(function(){ var n = amEl.querySelector("#amNp"); if(n) n.classList.add("show"); }, 10); setTimeout(function(){ if(amNp) amYtPos(); }, 470); return; }
     if((q = t.closest("[data-amtab]"))){ var nt = q.getAttribute("data-amtab"); if(nt === amTab && !amStack.length){ var m = amEl.querySelector("#amMain"); if(m) m.scrollTop = 0; return; } amTab = nt; amStack = []; amDraw(); return; }
     if(t.closest("[data-amback]")){ amStack.pop(); amDraw(); return; }
@@ -5905,7 +5906,7 @@ MR認定 継続研修（今年度分）
   function amBgOn(){
     var same = amNowId() === 22;
     amQueue = amBgQ.slice(); amQi = 0; amPos = amBgPos; amShuf = 0;
-    if(same && amYr && amYp){ try{ amYp.seekTo(amBgPos, true); }catch(e){} }
+    if(same && amYr && amYp){ try{ amYp.seekTo(amBgPos + amSs(22), true); }catch(e){} }
     amIdle = false; amBg = true; amPlay = !amBgOff; amPrime = false; try{ if(amPlay && amYp && amYr) amYp.unMute(); }catch(e){} amDraw(); amBgDraw();
   }
   amBgI.addEventListener("click", function(e){
