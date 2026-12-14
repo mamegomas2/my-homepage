@@ -633,10 +633,10 @@ function startHome(){ S.mode="home"; S.hmT=0; S.panelDone=false; S.score=calcSco
 function homeStep(){
   S.hmT+=DT; var t=S.hmT;
   bgSet(t>HM.fade?"calm":null);
-  if(S.hmFx<1&&t>=HM.door){S.hmFx=1;beep(220,180,.14,"triangle",.08);beep(170,130,.18,"sine",.065,.12);}
+  if(S.hmFx<1&&t>=HM.door){S.hmFx=1;beep(220,180,.14,"triangle",.15);beep(170,130,.18,"sine",.12,.12);beep(420,300,.22,"sawtooth",.05,.02);beep(1000,350,.03,"square",.05);}
   if(S.hmFx<2&&t>=HM.k1){S.hmFx=2;sGoal();}
-  if(t>=HM.e0&&t<HM.e1){var st=Math.floor((t-HM.e0)/.3);if(st!==S.hmStep){S.hmStep=st;beep(150,70,.06,"triangle",.11);}}
-  if(t>=HM.k0&&t<HM.k1){var s2=Math.floor((t-HM.k0)/.14);if(s2!==S.hmStep2){S.hmStep2=s2;beep(260,200,.04,"triangle",.045);}}
+  if(t>=HM.e0&&t<HM.e1){var st=Math.floor((t-HM.e0)/.3);if(st!==S.hmStep){S.hmStep=st;beep(150,70,.06,"triangle",.16);beep(320,140,.04,"triangle",.04);}}
+  if(t>=HM.k0&&t<HM.k1){var s2=Math.floor((t-HM.k0)/.14);if(s2!==S.hmStep2){S.hmStep2=s2;beep(260,200,.04,"triangle",.07);}}
   if(t>=HM.end&&!S.panelDone){S.panelDone=true;showPanel("clear");}
 }
 function heartPx(x,y,sz,col){
