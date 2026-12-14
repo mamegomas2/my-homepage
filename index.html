@@ -1651,7 +1651,7 @@ function startChase(){
   for(var i=0;i<S.obs.length;i++){var o=S.obs[i];for(var k=0;k<5;k++)S.parts.push({x:o.x+o.w/2,y:o.y+o.h/2,vx:(rnd()-.5)*60,vy:-20-rnd()*30,life:.4,t:0,k:"dust"});}
   S.obs=[];S.lastObs=null;S.acc=0;
 }
-function startBoost(){S.ph="boost";S.bt=0;S.bf=0;S.bfx=S.bossX;sBoost();S.shake=.25;S.flash=.12;addPop(S.hx,GROUND-70,"BOOST!");}
+function startBoost(){S.ph="boost";S.bt=0;S.bf=0;S.bN=Math.max(25,Math.min(32,Math.round(28.4+(rnd()+rnd()-1)*4.5)));S.bK=0;S.bfx=S.bossX;sBoost();S.shake=.25;S.flash=.12;addPop(S.hx,GROUND-70,"BOOST!");}
 function boostObs(){
   var air=rnd()<.5,d=typeDef("rock");
   if(rnd()<.5){d.sk="paper";d.w=20;d.h=14;d.hb=[3,3,14,9];}else{d.sk="crow";d.w=18;d.h=16;d.hb=[3,4,11,10];}
@@ -1678,7 +1678,7 @@ function phaseStep(){
   } else if(P==="boost"){
     S.bt+=DT;S.bf+=DT;
     S.ot-=DT; if(S.ot<=0&&S.bt<BOOST_T-1.1){S.ot=.2+rnd()*.14;boostObs();}
-    S.ct-=DT; if(S.ct<=0&&S.bt<BOOST_T-.6){S.ct=.2;cakeAt(W+8,8+rnd()*74);}
+    S.ct-=DT; if(S.ct<=0&&S.bK<S.bN&&S.bt<BOOST_T-1.2){S.ct=(BOOST_T-1.2-.1)/S.bN;S.bK++;cakeAt(W+8,8+rnd()*74);}
     for(var k=0;k<5;k++)fire(S.hx+4+rnd()*18,top+6+rnd()*24,-70-rnd()*80,-25-rnd()*50,.35+rnd()*.25);
     fire(S.hx+8+rnd()*10,top-1,-20+rnd()*40,-40-rnd()*30,.3);
     if(S.bt>=BOOST_T)endBoost();
@@ -1740,7 +1740,7 @@ function spawn(){
   S.midDone=false;
   // 3-cake arc: follows the jump parabola, centred where a normal jump peaks (tested against late/early jumps)
   var sp=Math.max(13,S.speed*.1), drop=.5*1150*Math.pow(sp/S.speed,2), ccx=d.x+d.hb[0]+d.hb[2]/2+S.speed*.03;
-  if(rnd()<(com?.68:.62)){
+  if(S.ph!=="boost"&&rnd()<(com?.68:.62)){
     var hs3=(k==="boss")?[80,86,80]:[52-drop,52,52-drop];   // boss: above the speech bubble (needs the 2nd jump)
     for(var i=0;i<3;i++)cakeAt(ccx-6+(i-1)*sp,hs3[i]);
   }
@@ -1801,7 +1801,7 @@ function step(){
   if(mode==="play"||mode==="arrive"){
     if(mode==="play"&&!com)phaseStep();
     if(mode==="play"){S.acc+=dx; if(S.ph==="chase"){} else if(!S.lastObs||S.acc-S.lastW>=S.nextGap) spawn();
-      else if(S.lastObs&&!S.midDone&&S.acc-S.lastW>=S.nextGap*.5){S.midDone=true;if(rnd()<(com?.72:.9)){var hs=[14,30,44];cakeAt(W+6,hs[Math.floor(rnd()*3)]);}}}
+      else if(S.lastObs&&!S.midDone&&S.acc-S.lastW>=S.nextGap*.5){S.midDone=true;if(S.ph!=="boost"&&rnd()<(com?.72:.9)){var hs=[14,30,44];cakeAt(W+6,hs[Math.floor(rnd()*3)]);}}}
     var hb=heroBox();
     if(S.ph==="boost")hb={x:hb.x-6,y:hb.y-22,w:hb.w+20,h:hb.h+44};
     for(i=S.obs.length-1;i>=0;i--){
