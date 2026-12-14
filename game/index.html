@@ -151,7 +151,7 @@ function bgTick(){
 setInterval(bgTick,40);
 var lpT=null;
 sndBtn.addEventListener("pointerup",function(){clearTimeout(lpT);});sndBtn.addEventListener("pointerleave",function(){clearTimeout(lpT);});
-sndBtn.addEventListener("pointerdown",function(e){clearTimeout(lpT);lpT=setTimeout(function(){muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){}sndLabel();var done=eggDone;eggDone=false;try{localStorage.setItem("tsh_egg","0");localStorage.setItem("tsh_chalN",done?"5":"0");}catch(er){}chalN=done?5:0;toastMsg=done?"EGG: replay ready":"EGG: reset";toastT=2.2;},1800);e.stopPropagation();e.preventDefault();muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){} sndLabel();ensureAC();});
+sndBtn.addEventListener("pointerdown",function(e){clearTimeout(lpT);lpT=setTimeout(function(){muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){}sndLabel();var done=eggDone;eggDone=false;EGGST.done=false;chalN=done?5:0;EGGST.n=chalN;toastMsg=done?"EGG: replay ready":"EGG: reset";toastT=2.2;},1800);e.stopPropagation();e.preventDefault();muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){} sndLabel();ensureAC();});
 // ---------- world (background) ----------
 var bgR=mulberry(7);
 function mkBuildings(minW,maxW,minH,maxH,gap,total){var arr=[],x=-20;while(x<total){var w=Math.floor(minW+bgR()*(maxW-minW)),h=Math.floor(minH+bgR()*(maxH-minH));var cols=Math.floor((w-4)/5),rows=Math.floor((h-4)/7),lit=[];for(var i=0;i<cols*rows;i++)lit.push(bgR());arr.push({x:x,w:w,h:h,cols:cols,rows:rows,lit:lit,ant:bgR()<.3,bal:bgR()<.5});x+=w+Math.floor(gap*(0.4+bgR()));}return arr;}
@@ -163,10 +163,13 @@ var best=0; try{best=parseInt(localStorage.getItem("tsh_best")||"0",10)||0;}catc
 function topScore(){return best;}
 function noteBest(s){var nb=s>best&&s>0; if(nb){best=s;try{localStorage.setItem("tsh_best",String(best));}catch(e){}} return nb;}
 // ---------- game state ----------
-var chalN=0; try{chalN=parseInt(localStorage.getItem("tsh_chalN")||"0",10)||0;}catch(e){}
+/* 도전 횟수·이스터에그: 저장하지 않음. 페이지를 새로고침하면 0부터.
+   생일 페이지 안에서는 앱을 닫았다 열어도 유지되도록 부모 페이지 메모리에 둔다 */
+var EGGST=(function(){try{if(window.parent&&window.parent!==window){window.parent.__tshEgg=window.parent.__tshEgg||{n:0,done:false};return window.parent.__tshEgg;}}catch(e){}return {n:0,done:false};})();
+var chalN=EGGST.n;
 var S={};
-var HERO_X=52, eggDone=false;
-try{eggDone=localStorage.getItem("tsh_egg")==="1";}catch(e){}
+var HERO_X=52, eggDone=EGGST.done;
+
 function reset(mode,gm){
   var keepSel=S.sel||0;
   S={mode:mode,gm:gm||"commute",sel:keepSel,t:0,tick:0,dist:0,speed:70,score:0,cakes:0,
@@ -609,7 +612,7 @@ function render(){
 var EGG={w1a:.8,w1b:3.2,b1a:3.5,b1b:4.6,b2a:4.7,b2b:6.4,shA:6.5,shB:7.7,w2a:8.0,w2b:10.4,bossA:10.8,bossB:12.8,end:13.4},EGGSTEP=.32;
 function startEgg(){ reset("egg","chal"); S.egT=0; S.bh=false; S.egStep=0; bgSet(null); }
 function eggFinish(){
-  eggDone=true; try{localStorage.setItem("tsh_egg","1");}catch(e){}
+  eggDone=true;EGGST.done=true;
   reset("play","chal");
 }
 function eggPos(t){
@@ -681,7 +684,7 @@ function showPanel(kind){
     stats([["ケーキ (케이크)",S.cakes+"/"+GOAL],["スコア (점수)",S.score]]);
   } else {
     var nb=noteBest(S.score);
-    try{chalN=(parseInt(localStorage.getItem("tsh_chalN")||"0",10)||0)+1;localStorage.setItem("tsh_chalN",String(chalN));}catch(e){chalN++;}
+    chalN++;EGGST.n=chalN;
     setTxt("pt","おつかれさま！");setTxt("pk","(수고했어!)");
     if(nb){setTxt("pl","ベスト更新！");setTxt("plk","(최고 기록 갱신!)");}
     stats([["スコア (점수)",S.score],["ケーキ (케이크)",S.cakes],["ベスト (최고)",best]]);
