@@ -1647,7 +1647,7 @@ function cakeAt(x,base){S.items.push({x:x,y:GROUND-base-6,w:12,h:12,t:rnd()*6});
 var GMAX=18,GDEC=1.5,BOOST_T=5,BOOST_MUL=.95,CFX="E";
 function fire(x,y,vx,vy,life){S.parts.push({x:x,y:y,vx:vx,vy:vy,life:life,t:0,k:"fire"});}
 function startChase(){
-  S.ph="chase";S.pt=0;S.gauge=0;S.bossX=-34;S.bBase=S.cakes;S.bNeed=45;sBoss();S.shake=.2;
+  S.ph="chase";S.pt=0;S.gauge=0;S.bossX=-34;S.bBase=S.cakes;S.bI=S.bI||0;S.bNeed=[45,47,50,52,55,57,60][Math.min(S.bI,6)];S.bI++;sBoss();S.shake=.2;
   for(var i=0;i<S.obs.length;i++){var o=S.obs[i];for(var k=0;k<5;k++)S.parts.push({x:o.x+o.w/2,y:o.y+o.h/2,vx:(rnd()-.5)*60,vy:-20-rnd()*30,life:.4,t:0,k:"dust"});}
   S.obs=[];S.lastObs=null;S.acc=0;
 }
