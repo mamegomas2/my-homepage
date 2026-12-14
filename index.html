@@ -1331,13 +1331,6 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .gm{position:absolute;inset:0;z-index:35;background:#0d1020;overflow:hidden;opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .gm.open{opacity:1;transform:scale(1);pointer-events:auto}
 .gm-box{position:absolute;left:0;right:0;top:36px;bottom:18px;overflow:hidden}
-.gm-rot{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(13,16,32,.84);color:#fff2c8;text-align:center;pointer-events:none;opacity:1;transition:opacity .6s ease}
-.gm-rot.off{opacity:0}
-.gm-rot .gm-ph{width:46px;height:78px;border:4px solid #fff2c8;border-radius:9px;position:relative;animation:gmRot 2.4s ease-in-out infinite;box-sizing:content-box}
-.gm-rot .gm-ph:after{content:"";position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;background:#fff2c8;border-radius:2px}
-.gm-rot b{display:block;font-size:18px;font-weight:700}
-.gm-rot small{display:block;margin-top:5px;font-size:13px;color:#ffd9d0;font-weight:500}
-@keyframes gmRot{0%,15%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 .gm-box iframe{position:absolute;border:0;background:#0d1020;transform:rotate(90deg);transform-origin:50% 50%}
 .app-icon.ic-game{background:#c9b6f2;border:0;overflow:hidden}
 .app-icon.ic-game img{image-rendering:pixelated;image-rendering:crisp-edges}
@@ -1513,7 +1506,10 @@ var AC=null, muted=false, sndBtn=document.getElementById("snd");
 try{ if(localStorage.getItem("tsh_mute")==="1"){muted=true;} }catch(e){}
 function sndLabel(){sndBtn.textContent=muted?"×":"♪";}
 sndLabel();
-function ensureAC(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} try{if(AC){var ub=AC.createBuffer(1,1,22050),us=AC.createBufferSource();us.buffer=ub;us.connect(AC.destination);us.start(0);}}catch(e2){} } if(AC&&AC.state!=="running"){try{AC.resume();}catch(e3){}} }
+function ensureAC(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} try{if(AC){var ub=AC.createBuffer(1,1,22050),us=AC.createBufferSource();us.buffer=ub;us.connect(AC.destination);us.start(0);}}catch(e2){} } if(AC&&AC.state!=="running"&&!document.hidden){try{AC.resume();}catch(e3){}} }
+function pauseAudio(){try{if(AC&&AC.state==="running")AC.suspend();}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)pauseAudio();else{try{if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}});
+window.addEventListener("pagehide",pauseAudio);
 ["pointerup","touchend","click","keyup"].forEach(function(ev){window.addEventListener(ev,function(){ensureAC();},{passive:true});});
 function beep(f0,f1,d,type,vol,delay){ if(muted||!AC)return; try{var t0=AC.currentTime+(delay||0);var o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.setValueAtTime(f0,t0);o.frequency.linearRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(vol||.05,t0);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02);}catch(e){} }
 function sJump(){beep(330,620,.12,"square",.04);}
@@ -2506,14 +2502,9 @@ window.__game={S:function(){return S;},step:function(n){for(var i=0;i<(n||1);i++
     f.style.left = ((w - h) / 2) + "px"; f.style.top = ((h - w) / 2) + "px";
     f.srcdoc = document.getElementById("gmSrc").textContent.replace(/<\\\/script/g, "</script");
     gmBox.appendChild(f); gmFrame = f;
-    var rt = document.createElement("div"); rt.className = "gm-rot";
-    rt.innerHTML = '<div class="gm-ph"></div><div><b>スマホを横向きにしてね</b><small>(휴대폰을 가로로 돌려주세요)</small></div>';
-    gmBox.appendChild(rt);
-    setTimeout(function(){ rt.classList.add("off"); }, 3200);
-    setTimeout(function(){ if(rt.parentNode) rt.remove(); }, 3900);
     f.addEventListener("load", function(){ try{ f.contentWindow.focus(); }catch(e){} });
   }
-  function gmStop(){ if(gmFrame){ gmFrame.remove(); gmFrame = null; } var o = gmBox.querySelector(".gm-rot"); if(o) o.remove(); }
+  function gmStop(){ if(gmFrame){ gmFrame.remove(); gmFrame = null; } }
   document.getElementById("appGame").addEventListener("click", function(){
     openApp(gmEl, gmEl, this.querySelector(".app-icon"), true);
     if(appEl === gmEl) gmStart();
@@ -6792,6 +6783,16 @@ MR認定 継続研修（今年度分）
     if(open){ if(amBg){ amBgPos = amPos; amIdle = true; amBg = false; amPlay = false; amPos = 0; if(amYr && amYp){ try{ amYp.pauseVideo(); amYp.seekTo(0, true); }catch(e){} } amDraw(); } }
     else { if(amIdle){ amBgOn(); } else { amBgOff = true; amBgPos = 0; amBgDraw(); } }   /* アプリで曲を再生した後は、閉じても再生を続け、テルミーはOFFのまま */
   }).observe(amEl, {attributes:true, attributeFilter:["class"]});
+  /* ゲームアプリを開いている間はホームBGMを止める（閉じたら音楽アプリと同じく再開） */
+  var gmOpenPrev = false, gmOff = false, gmElm = document.getElementById("gm");
+  new MutationObserver(function(){
+    var open = gmElm.classList.contains("open");
+    if(open === gmOpenPrev) return; gmOpenPrev = open;
+    if(!unlocked) return;
+    if(open){
+      if(amBg){ gmOff = true; amBgPos = amPos; amIdle = true; amBg = false; amPlay = false; amPos = 0; if(amYr && amYp){ try{ amYp.pauseVideo(); amYp.seekTo(0, true); }catch(e){} } amDraw(); amBgDraw(); }
+    } else if(gmOff){ gmOff = false; if(amIdle && !amEl.classList.contains("open")) amBgOn(); }
+  }).observe(gmElm, {attributes:true, attributeFilter:["class"]});
   var amOpenPrev = false;
 })();
 </script>
