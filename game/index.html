@@ -70,10 +70,17 @@ var AC=null, muted=false, sndBtn=document.getElementById("snd");
 try{ if(localStorage.getItem("tsh_mute")==="1"){muted=true;} }catch(e){}
 function sndLabel(){sndBtn.textContent=muted?"×":"♪";}
 sndLabel();
-function ensureAC(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} try{if(AC){var ub=AC.createBuffer(1,1,22050),us=AC.createBufferSource();us.buffer=ub;us.connect(AC.destination);us.start(0);}}catch(e2){} } if(AC&&AC.state!=="running"&&!document.hidden){try{AC.resume();}catch(e3){}} }
+function ensureAC(){ if(!AC){ try{ /* 생일 페이지 안에서는 부모 페이지의 AudioContext로 만들어 잠금 화면 터치의 활성화를 그대로 이어받는다 */
+    var PW=null; try{ if(window.parent&&window.parent!==window&&(window.parent.AudioContext||window.parent.webkitAudioContext))PW=window.parent; }catch(ep){}
+    var Ctor=PW?(PW.AudioContext||PW.webkitAudioContext):(window.AudioContext||window.webkitAudioContext);
+    AC=new Ctor(); if(PW){ PW.__gmAC=AC; }
+  }catch(e){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e3){} } try{if(AC){var ub=AC.createBuffer(1,1,22050),us=AC.createBufferSource();us.buffer=ub;us.connect(AC.destination);us.start(0);}}catch(e2){} } if(AC&&AC.state!=="running"&&!document.hidden){try{AC.resume();}catch(e3){}} }
+/* 로드 직후부터 오디오 시작을 시도 (생일 페이지에서는 잠금 화면 터치가 이미 활성화로 인정됨). 막혀 있으면 허용될 때까지 재시도 */
+ensureAC();
+var acRetry=setInterval(function(){ if(document.hidden)return; ensureAC(); if(AC&&AC.state==="running")clearInterval(acRetry); },300);
 function pauseAudio(){try{if(AC&&AC.state==="running")AC.suspend();}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.hidden)pauseAudio();else{try{if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}});
-window.addEventListener("pagehide",pauseAudio);
+window.addEventListener("pagehide",function(){pauseAudio();try{if(window.parent&&window.parent!==window&&AC){AC.close();window.parent.__gmAC=null;}}catch(e){}});
 ["pointerup","touchend","click","keyup"].forEach(function(ev){window.addEventListener(ev,function(){ensureAC();},{passive:true});});
 function beep(f0,f1,d,type,vol,delay){ if(muted||!AC)return; try{var t0=AC.currentTime+(delay||0);var o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.setValueAtTime(f0,t0);o.frequency.linearRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(vol||.05,t0);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02);}catch(e){} }
 function sJump(){beep(330,620,.12,"square",.04);}
