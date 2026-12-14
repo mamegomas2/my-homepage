@@ -1743,7 +1743,7 @@ function spawn(){
     var hs3=(k==="boss")?[80,86,80]:[52-drop,52,52-drop];   // boss: above the speech bubble (needs the 2nd jump)
     for(var i=0;i<3;i++)cakeAt(ccx-6+(i-1)*sp,hs3[i]);
   }
-  S.nextGap=com?S.speed*(1.0+rnd()*.95)+40:S.speed*(.85+rnd()*.95)+34;
+  S.nextGap=com?S.speed*(1.0+rnd()*.95)+40:S.speed*(.76+rnd()*.86)+30;
 }
 function addPop(x,y,txt){S.parts.push({x:x,y:y,vx:0,vy:-24,life:.7,t:0,k:"txt",txt:txt});}
 function calcScore(){return Math.floor(S.dist/8)+S.cakes*20+(S.bonus||0);}
@@ -1764,8 +1764,8 @@ function step(){
   if(S.mode==="egg"){eggStep();return;}
   var mode=S.mode, com=S.gm==="commute";
   if(mode==="play"){
-    S.speed=com?Math.min(160,121+S.t*.8):(function(v){return Math.min(400,v>290?290+(v-290)*.5:v);})(130+S.t*3.1);
-    if(S.ph==="boost")S.speed=Math.min(640,S.speed*(1+BOOST_MUL*Math.min(1,S.bt/.3)));
+    S.speed=com?Math.min(160,121+S.t*.8):(function(v){return Math.min(520,v>300?300+(v-300)*.7:v);})(130+S.t*4.3);
+    if(S.ph==="boost")S.speed=Math.min(780,S.speed*(1+BOOST_MUL*Math.min(1,S.bt/.3)));
     S.dist+=S.speed*DT; S.score=calcScore();
   } else if(mode==="arrive"){
     S.speed=Math.max(100,S.speed-45*DT); S.dist+=S.speed*DT; S.score=calcScore();
