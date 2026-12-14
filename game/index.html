@@ -5,8 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Do+Hyeon&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#0d1020;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:'DotGothic16','Do Hyeon','Hiragino Sans','Noto Sans JP','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;--u:3px}
-#wrap{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;--u:3px}
+#wrap{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
 #cv{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
 #snd{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2);width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:calc(var(--u)*5.5);padding:0;cursor:pointer;z-index:3}
 #panel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,26,.55);z-index:4}
@@ -787,12 +787,20 @@ panel.addEventListener("pointerdown",function(e){e.stopPropagation();});
 el("shot").addEventListener("pointerdown",function(e){e.stopPropagation();});
 // ---------- loop / orientation ----------
 
+var rotated=false;
 function portrait(){return false;}
 function layout(){
-  var w=el("wrap").clientWidth; document.getElementById("stage").style.setProperty("--u",(w/320)+"px");
-  
+  var iw=window.innerWidth, ih=window.innerHeight, st=document.getElementById("stage"), wp=el("wrap");
+  rotated=ih>iw;                       // 세로 화면이면 게임 전체를 90° 눕혀서 가로로 표시
+  var ew=rotated?ih:iw, eh=rotated?iw:ih;
+  st.style.width=ew+"px"; st.style.height=eh+"px";
+  st.style.position="fixed"; st.style.left="0"; st.style.top="0";
+  st.style.transformOrigin="0 0";
+  st.style.transform=rotated?("translate("+iw+"px,0) rotate(90deg)"):"none";
+  var w=Math.min(ew,eh*16/9); wp.style.width=w+"px";
+  st.style.setProperty("--u",(w/320)+"px");
 }
-window.addEventListener("resize",layout);window.addEventListener("orientationchange",layout);layout();
+window.addEventListener("resize",layout);window.addEventListener("orientationchange",layout);if(window.visualViewport)window.visualViewport.addEventListener("resize",layout);layout();
 var last=0,acc=0;
 function frame(ts){
   if(!last)last=ts;var dt=Math.min(.1,(ts-last)/1000);last=ts;
@@ -801,7 +809,7 @@ function frame(ts){
 }
 requestAnimationFrame(frame);
 // ---------- input ----------
-function logical(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+function logical(e){var r=cv.getBoundingClientRect();if(rotated)return {x:(e.clientY-r.top)/r.height*W,y:(r.right-e.clientX)/r.width*H};return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 function inR(pt,b){return pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h;}
 document.getElementById("stage").addEventListener("pointerdown",function(e){
   if(e.target===sndBtn||panelOpen||portrait())return;
