@@ -1581,7 +1581,7 @@ function bgTick(){
   var now=AC.currentTime;
   if(BG.cur!==BG.want){
     if(BG.cur!==null){BG.master.gain.cancelScheduledValues(now);BG.master.gain.setTargetAtTime(0,now,.12);BG.cur=null;BG.hold=now+.5;return;}
-    if(BG.want!==null&&now>=BG.hold){BG.cur=BG.want;BG.idx=0;BG.t=now+.08;BG.master.gain.cancelScheduledValues(now);BG.master.gain.setTargetAtTime(.8,now,.15);}
+    if(BG.want!==null&&now>=BG.hold){BG.cur=BG.want;BG.idx=0;BG.t=now+.08;BG.master.gain.cancelScheduledValues(now);BG.master.gain.setTargetAtTime((typeof S!=="undefined"&&S&&S.mode==="home")?.52:.8,now,.15);}
   }
   if(BG.cur===null)return;
   if(BG.t<now-.1)BG.t=now+.05;
@@ -1625,7 +1625,7 @@ function reset(mode,gm){
 }
 reset("title");
 function heroBox(){ var top=GROUND-HT()-S.hy; return S.bh?{x:S.hx+8,y:top+14,w:12,h:22}:{x:S.hx+7,y:top+9,w:13,h:20}; }
-function startGame(gm){ ensureAC(); hidePanel(); if(gm==="chal"&&chalN>=5&&!eggDone){startEgg();return;} reset("play",gm); }
+function startGame(gm){ ensureAC(); hidePanel(); if(gm==="chal"&&chalN>=4&&!eggDone){startEgg();return;} reset("play",gm); }
 function doJump(second){
   S.hv=second?300:350; S.onG=false; S.jumps++; S.hy=Math.max(S.hy,0);
   if(second){sJump2();for(var i=0;i<6;i++){S.parts.push({x:S.hx+14,y:GROUND-HT()-S.hy+34,vx:Math.cos(i*1.05)*40,vy:Math.sin(i*1.05)*14,life:.3,t:0,k:"dust"});}}
@@ -2069,10 +2069,10 @@ function startHome(){ S.mode="home"; S.hmT=0; S.panelDone=false; S.score=calcSco
 function homeStep(){
   S.hmT+=DT; var t=S.hmT;
   bgSet(t>HM.fade?"calm":null);
-  if(S.hmFx<1&&t>=HM.door){S.hmFx=1;beep(220,180,.14,"triangle",.05);beep(170,130,.18,"sine",.04,.12);}
+  if(S.hmFx<1&&t>=HM.door){S.hmFx=1;beep(220,180,.14,"triangle",.08);beep(170,130,.18,"sine",.065,.12);}
   if(S.hmFx<2&&t>=HM.k1){S.hmFx=2;sGoal();}
-  if(t>=HM.e0&&t<HM.e1){var st=Math.floor((t-HM.e0)/.3);if(st!==S.hmStep){S.hmStep=st;beep(150,70,.06,"triangle",.05);}}
-  if(t>=HM.k0&&t<HM.k1){var s2=Math.floor((t-HM.k0)/.14);if(s2!==S.hmStep2){S.hmStep2=s2;beep(260,200,.04,"triangle",.025);}}
+  if(t>=HM.e0&&t<HM.e1){var st=Math.floor((t-HM.e0)/.3);if(st!==S.hmStep){S.hmStep=st;beep(150,70,.06,"triangle",.11);}}
+  if(t>=HM.k0&&t<HM.k1){var s2=Math.floor((t-HM.k0)/.14);if(s2!==S.hmStep2){S.hmStep2=s2;beep(260,200,.04,"triangle",.045);}}
   if(t>=HM.end&&!S.panelDone){S.panelDone=true;showPanel("clear");}
 }
 function heartPx(x,y,sz,col){
@@ -2333,7 +2333,7 @@ function makeShotRaw(blink){
     g.globalAlpha=.25;g.fillStyle="#000";if(i===0)g.fillRect(tx-cm[2]*cs/2-6,GY-6,cm[2]*cs+12,10);g.globalAlpha=1;
     g.drawImage(sheet,cm[0],cm[1],cm[2],cm[3],Math.round(tx-cm[2]*cs/2+jx),Math.round(cy),cm[2]*cs,cm[3]*cs);}
   var hw=hm[2]*hs,hh=hm[3]*hs, hyy=Math.round(GY-hh+hs), hxx=Math.round(hx-hw/2);
-  var gone=chalN>=5&&S.gm==="chal"&&!S.bh;
+  var gone=chalN>=4&&S.gm==="chal"&&!S.bh;
   if(!gone){
     g.globalAlpha=.3;g.fillStyle="#000";g.fillRect(hx-hw/2,GY-4,hw,8);g.globalAlpha=1;
     g.drawImage(sheet,hm[0],hm[1],hm[2],hm[3],hxx,hyy,hw,hh);
@@ -2404,7 +2404,7 @@ var blinkT=null;
 function stopBlink(){if(blinkT){clearInterval(blinkT);blinkT=null;}}
 function openShot(){
   stopBlink();shotCanvas=makeShot(true);var img=el("shotimg");img.src=shotCanvas.toDataURL("image/png");el("shot").classList.add("on");
-  if(S.gm==="chal"&&chalN>=5&&!S.bh){var off=makeShot(false).toDataURL("image/png"),on=img.src,f=true;blinkT=setInterval(function(){f=!f;img.src=f?on:off;},550);}
+  if(S.gm==="chal"&&chalN>=4&&!S.bh){var off=makeShot(false).toDataURL("image/png"),on=img.src,f=true;blinkT=setInterval(function(){f=!f;img.src=f?on:off;},550);}
 }
 el("psave").addEventListener("click",openShot);
 el("shotclose").addEventListener("click",function(){stopBlink();el("shot").classList.remove("on");});
