@@ -1441,8 +1441,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Do+Hyeon&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#0d1020;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:'DotGothic16','Do Hyeon','Hiragino Sans','Noto Sans JP','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;--u:3px}
-#wrap{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;--u:3px}
+#wrap{position:relative;width:min(100vw,calc(100vh*16/9));width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
 #cv{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
 #snd{position:absolute;top:calc(var(--u)*2);right:calc(var(--u)*2);width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:calc(var(--u)*5.5);padding:0;cursor:pointer;z-index:3}
 #panel{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,8,26,.55);z-index:4}
@@ -1587,7 +1587,7 @@ function bgTick(){
 setInterval(bgTick,40);
 var lpT=null;
 sndBtn.addEventListener("pointerup",function(){clearTimeout(lpT);});sndBtn.addEventListener("pointerleave",function(){clearTimeout(lpT);});
-sndBtn.addEventListener("pointerdown",function(e){clearTimeout(lpT);lpT=setTimeout(function(){muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){}sndLabel();var done=eggDone;eggDone=false;try{localStorage.setItem("tsh_egg","0");localStorage.setItem("tsh_chalN",done?"5":"0");}catch(er){}chalN=done?5:0;toastMsg=done?"EGG: replay ready":"EGG: reset";toastT=2.2;},1800);e.stopPropagation();e.preventDefault();muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){} sndLabel();ensureAC();});
+sndBtn.addEventListener("pointerdown",function(e){clearTimeout(lpT);lpT=setTimeout(function(){muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){}sndLabel();var done=eggDone;eggDone=false;EGGST.done=false;chalN=done?5:0;EGGST.n=chalN;toastMsg=done?"EGG: replay ready":"EGG: reset";toastT=2.2;},1800);e.stopPropagation();e.preventDefault();muted=!muted;try{localStorage.setItem("tsh_mute",muted?"1":"0");}catch(er){} sndLabel();ensureAC();});
 // ---------- world (background) ----------
 var bgR=mulberry(7);
 function mkBuildings(minW,maxW,minH,maxH,gap,total){var arr=[],x=-20;while(x<total){var w=Math.floor(minW+bgR()*(maxW-minW)),h=Math.floor(minH+bgR()*(maxH-minH));var cols=Math.floor((w-4)/5),rows=Math.floor((h-4)/7),lit=[];for(var i=0;i<cols*rows;i++)lit.push(bgR());arr.push({x:x,w:w,h:h,cols:cols,rows:rows,lit:lit,ant:bgR()<.3,bal:bgR()<.5});x+=w+Math.floor(gap*(0.4+bgR()));}return arr;}
@@ -1599,10 +1599,13 @@ var best=0; try{best=parseInt(localStorage.getItem("tsh_best")||"0",10)||0;}catc
 function topScore(){return best;}
 function noteBest(s){var nb=s>best&&s>0; if(nb){best=s;try{localStorage.setItem("tsh_best",String(best));}catch(e){}} return nb;}
 // ---------- game state ----------
-var chalN=0; try{chalN=parseInt(localStorage.getItem("tsh_chalN")||"0",10)||0;}catch(e){}
+/* 도전 횟수·이스터에그: 저장하지 않음. 페이지를 새로고침하면 0부터.
+   생일 페이지 안에서는 앱을 닫았다 열어도 유지되도록 부모 페이지 메모리에 둔다 */
+var EGGST=(function(){try{if(window.parent&&window.parent!==window){window.parent.__tshEgg=window.parent.__tshEgg||{n:0,done:false};return window.parent.__tshEgg;}}catch(e){}return {n:0,done:false};})();
+var chalN=EGGST.n;
 var S={};
-var HERO_X=52, eggDone=false;
-try{eggDone=localStorage.getItem("tsh_egg")==="1";}catch(e){}
+var HERO_X=52, eggDone=EGGST.done;
+
 function reset(mode,gm){
   var keepSel=S.sel||0;
   S={mode:mode,gm:gm||"commute",sel:keepSel,t:0,tick:0,dist:0,speed:70,score:0,cakes:0,
@@ -2045,7 +2048,7 @@ function render(){
 var EGG={w1a:.8,w1b:3.2,b1a:3.5,b1b:4.6,b2a:4.7,b2b:6.4,shA:6.5,shB:7.7,w2a:8.0,w2b:10.4,bossA:10.8,bossB:12.8,end:13.4},EGGSTEP=.32;
 function startEgg(){ reset("egg","chal"); S.egT=0; S.bh=false; S.egStep=0; bgSet(null); }
 function eggFinish(){
-  eggDone=true; try{localStorage.setItem("tsh_egg","1");}catch(e){}
+  eggDone=true;EGGST.done=true;
   reset("play","chal");
 }
 function eggPos(t){
@@ -2117,7 +2120,7 @@ function showPanel(kind){
     stats([["ケーキ (케이크)",S.cakes+"/"+GOAL],["スコア (점수)",S.score]]);
   } else {
     var nb=noteBest(S.score);
-    try{chalN=(parseInt(localStorage.getItem("tsh_chalN")||"0",10)||0)+1;localStorage.setItem("tsh_chalN",String(chalN));}catch(e){chalN++;}
+    chalN++;EGGST.n=chalN;
     setTxt("pt","おつかれさま！");setTxt("pk","(수고했어!)");
     if(nb){setTxt("pl","ベスト更新！");setTxt("plk","(최고 기록 갱신!)");}
     stats([["スコア (점수)",S.score],["ケーキ (케이크)",S.cakes],["ベスト (최고)",best]]);
@@ -2223,12 +2226,20 @@ panel.addEventListener("pointerdown",function(e){e.stopPropagation();});
 el("shot").addEventListener("pointerdown",function(e){e.stopPropagation();});
 // ---------- loop / orientation ----------
 
+var rotated=false;
 function portrait(){return false;}
 function layout(){
-  var w=el("wrap").clientWidth; document.getElementById("stage").style.setProperty("--u",(w/320)+"px");
-  
+  var iw=window.innerWidth, ih=window.innerHeight, st=document.getElementById("stage"), wp=el("wrap");
+  rotated=ih>iw;                       // 세로 화면이면 게임 전체를 90° 눕혀서 가로로 표시
+  var ew=rotated?ih:iw, eh=rotated?iw:ih;
+  st.style.width=ew+"px"; st.style.height=eh+"px";
+  st.style.position="fixed"; st.style.left="0"; st.style.top="0";
+  st.style.transformOrigin="0 0";
+  st.style.transform=rotated?("translate("+iw+"px,0) rotate(90deg)"):"none";
+  var w=Math.min(ew,eh*16/9); wp.style.width=w+"px";
+  st.style.setProperty("--u",(w/320)+"px");
 }
-window.addEventListener("resize",layout);window.addEventListener("orientationchange",layout);layout();
+window.addEventListener("resize",layout);window.addEventListener("orientationchange",layout);if(window.visualViewport)window.visualViewport.addEventListener("resize",layout);layout();
 var last=0,acc=0;
 function frame(ts){
   if(!last)last=ts;var dt=Math.min(.1,(ts-last)/1000);last=ts;
@@ -2237,7 +2248,7 @@ function frame(ts){
 }
 requestAnimationFrame(frame);
 // ---------- input ----------
-function logical(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+function logical(e){var r=cv.getBoundingClientRect();if(rotated)return {x:(e.clientY-r.top)/r.height*W,y:(r.right-e.clientX)/r.width*H};return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 function inR(pt,b){return pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h;}
 document.getElementById("stage").addEventListener("pointerdown",function(e){
   if(e.target===sndBtn||panelOpen||portrait())return;
