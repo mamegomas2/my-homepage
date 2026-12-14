@@ -1333,10 +1333,11 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .gm-box{position:absolute;left:0;right:0;top:36px;bottom:18px;overflow:hidden}
 .gm-rot{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(13,16,32,.84);color:#fff2c8;text-align:center;pointer-events:none;opacity:1;transition:opacity .6s ease}
 .gm-rot.off{opacity:0}
-.gm-rot svg{width:70px;height:70px;animation:gmRot 2.2s ease-in-out infinite}
-.gm-rot b{display:block;font-size:17px;letter-spacing:.04em;font-weight:700}
-.gm-rot small{display:block;margin-top:5px;font-size:12.5px;color:#ffd9d0;font-weight:500}
-@keyframes gmRot{0%,18%{transform:rotate(0)}58%,100%{transform:rotate(-90deg)}}
+.gm-rot .gm-ph{width:46px;height:78px;border:4px solid #fff2c8;border-radius:9px;position:relative;animation:gmRot 2.4s ease-in-out infinite;box-sizing:content-box}
+.gm-rot .gm-ph:after{content:"";position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;background:#fff2c8;border-radius:2px}
+.gm-rot b{display:block;font-size:18px;font-weight:700}
+.gm-rot small{display:block;margin-top:5px;font-size:13px;color:#ffd9d0;font-weight:500}
+@keyframes gmRot{0%,15%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 .gm-box iframe{position:absolute;border:0;background:#0d1020;transform:rotate(90deg);transform-origin:50% 50%}
 .app-icon.ic-game{background:#c9b6f2;border:0;overflow:hidden}
 .app-icon.ic-game img{image-rendering:pixelated;image-rendering:crisp-edges}
@@ -2506,7 +2507,7 @@ window.__game={S:function(){return S;},step:function(n){for(var i=0;i<(n||1);i++
     f.srcdoc = document.getElementById("gmSrc").textContent.replace(/<\\\/script/g, "</script");
     gmBox.appendChild(f); gmFrame = f;
     var rt = document.createElement("div"); rt.className = "gm-rot";
-    rt.innerHTML = '<svg viewBox="0 0 64 64" fill="none" stroke="#fff2c8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="24" height="52" rx="5"/><line x1="28" y1="12" x2="36" y2="12"/><circle cx="32" cy="51" r="1.8" fill="#fff2c8"/></svg><div><b>スマホを横向きにしてね</b><small>(휴대폰 가로로 돌리세요)</small></div>';
+    rt.innerHTML = '<div class="gm-ph"></div><div><b>スマホを横向きにしてね</b><small>(휴대폰을 가로로 돌려주세요)</small></div>';
     gmBox.appendChild(rt);
     setTimeout(function(){ rt.classList.add("off"); }, 3200);
     setTimeout(function(){ if(rt.parentNode) rt.remove(); }, 3900);
