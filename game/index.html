@@ -293,6 +293,7 @@ function spawn(){
   var com=S.gm==="commute";
   var r=rnd(),k=r<.42?"rock":(r<.72?"sake":"boss");
   if(S.dist<(com?300:400)&&k==="boss")k="rock";
+  var wasClu=S.clu; S.clu=false; if(wasClu&&k==="boss")k=rnd()<.5?"rock":"sake";
   var d=typeDef(k);
   if(k==="boss"&&S.bh)d.sk="emp";
   if(k==="rock"){ if(rnd()<.5){d.sk="paper";d.w=20;d.h=14;d.sy=GROUND-13;d.hb=[3,3,14,9];}else{d.sk="crow";d.w=18;d.h=16;d.sy=GROUND-15;d.hb=[3,4,11,10];} }
@@ -307,7 +308,12 @@ function spawn(){
     var hs3=(k==="boss")?[80,86,80]:[52-drop,52,52-drop];   // boss: above the speech bubble (needs the 2nd jump)
     for(var i=0;i<3;i++)cakeAt(ccx-6+(i-1)*sp,hs3[i]);
   }
-  S.nextGap=com?S.speed*(1.0+rnd()*.95)+40:S.speed*(.76+rnd()*.86)+30;
+  if(com) S.nextGap=S.speed*(1.0+rnd()*.95)+40;
+  else {
+    var rp=Math.min(.1,S.t/500);
+    if(S.t>8&&k!=="boss"&&rnd()<Math.min(.34,.14+S.t/200)){S.clu=true;S.nextGap=d.w+S.speed*(.1+rnd()*.08)+6;}   // tight pair: one jump clears both
+    else S.nextGap=S.speed*(.64+rnd()*.68-rp)+26;
+  }
 }
 function addPop(x,y,txt){S.parts.push({x:x,y:y,vx:0,vy:-24,life:.7,t:0,k:"txt",txt:txt});}
 function calcScore(){return Math.floor(S.dist/8)+S.cakes*20+(S.bonus||0);}
