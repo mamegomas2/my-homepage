@@ -719,7 +719,7 @@ function makeShot(blink){
   txt(TITLE,CW/2,92,58,"#fff2c8","center",true);txt(TITLE_KO,CW/2,142,26,"#ffd9d0","center",true);
   txt(S.gm==="commute"?"退勤モード (퇴근 모드)":"チャレンジ (도전 모드)",CW/2,184,24,"#cfd4ff","center",true);
   // tower + hero (hero shrinks, tower grows)
-  var top=250,avail=GY-top,cs=6,cm=META.cake,hm=(S.gm==="commute")?META.s0:META.f0;
+  var top=250,avail=GY-top,cs=6,cm=(S.bh&&S.gm==="chal")?META.beer:META.cake,hm=(S.gm==="commute")?META.s0:(S.bh?META.b0:META.f0);
   for(cs=6;cs>1;cs--){ if(N<=1)break; if((avail-cm[3]*cs)/(N-1)>=cm[3]*cs*.34)break; }
   var st=N>1?Math.min(cm[3]*cs*.58,(avail-cm[3]*cs)/(N-1)):0;
   var hs=Math.max(2,Math.min(10,Math.round(10*cs/6*2)/2)), tx=520, hx=222;
@@ -728,13 +728,14 @@ function makeShot(blink){
     g.globalAlpha=.25;g.fillStyle="#000";if(i===0)g.fillRect(tx-cm[2]*cs/2-6,GY-6,cm[2]*cs+12,10);g.globalAlpha=1;
     g.drawImage(sheet,cm[0],cm[1],cm[2],cm[3],Math.round(tx-cm[2]*cs/2+jx),Math.round(cy),cm[2]*cs,cm[3]*cs);}
   var hw=hm[2]*hs,hh=hm[3]*hs, hyy=Math.round(GY-hh+hs), hxx=Math.round(hx-hw/2);
-  var gone=chalN>=5&&S.gm==="chal";
+  var gone=chalN>=5&&S.gm==="chal"&&!S.bh;
   if(!gone){
     g.globalAlpha=.3;g.fillStyle="#000";g.fillRect(hx-hw/2,GY-4,hw,8);g.globalAlpha=1;
     g.drawImage(sheet,hm[0],hm[1],hm[2],hm[3],hxx,hyy,hw,hh);
     // speech bubble above the hero (Toshiyuki heads home)
     var L;
-    if(S.gm==="chal"&&chalN===2) L=[["俺、退勤しなければ","なりません。"],["(저, 퇴근해야","합니다.)"]];
+    if(S.bh&&S.gm==="chal") L=[["もう飲み会はやらせないから、","帰らせてくれ…"],["(이제 회식 안 시킬 테니까","집에 보내줘...)"]];
+    else if(S.gm==="chal"&&chalN===2) L=[["俺、退勤しなければ","なりません。"],["(저, 퇴근해야","합니다.)"]];
     else if(S.gm==="chal"&&chalN===3) L=[["退勤。"],["(퇴근.)"]];
     else if(S.gm==="commute") L=[["こゆ🥰"],["(코유🥰)"]];
     else L=[["すごいですね。","では、お先に失礼します。"],["(대단하시네요.","그럼, 전 퇴근해 보겠습니다.)"]];
@@ -777,7 +778,7 @@ var blinkT=null;
 function stopBlink(){if(blinkT){clearInterval(blinkT);blinkT=null;}}
 function openShot(){
   stopBlink();shotCanvas=makeShot(true);var img=el("shotimg");img.src=shotCanvas.toDataURL("image/png");el("shot").classList.add("on");
-  if(S.gm==="chal"&&chalN>=5){var off=makeShot(false).toDataURL("image/png"),on=img.src,f=true;blinkT=setInterval(function(){f=!f;img.src=f?on:off;},550);}
+  if(S.gm==="chal"&&chalN>=5&&!S.bh){var off=makeShot(false).toDataURL("image/png"),on=img.src,f=true;blinkT=setInterval(function(){f=!f;img.src=f?on:off;},550);}
 }
 el("psave").addEventListener("click",openShot);
 el("shotclose").addEventListener("click",function(){stopBlink();el("shot").classList.remove("on");});
