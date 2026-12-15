@@ -6552,10 +6552,10 @@ MR認定 継続研修（今年度分）
     var t = lnEl.querySelector("#lnTx"), v = t.value.trim(); if(!v || !lnCur) return;
     lnCur.m.push(["2026-12-16", "12:00", "me", v, 1]); t.value = "";
     var ms = lnEl.querySelector("#lnMs"); ms.innerHTML = lnRoom(lnCur); ms.scrollTop = ms.scrollHeight;
-    /* こゆ: 메시지를 보낼 때마다 답장 4개가 순서대로 하나씩 오고, 그 뒤에 긍정 반응(감동/고마워/사랑해 등)을 보내면 마지막 장면이 한 번 나온다 */
+    /* こゆ: 첫 메시지를 보내면 답장 4개가 연달아 오고, 그 뒤에 긍정 반응(감동/고마워/사랑해 등)을 보내면 마지막 장면이 한 번 나온다 */
     if(lnCur.id === "koyu" && !lnBusy){
       var c1 = lnCur;
-      if(lnRi < LNREP.length){ var rp = LNREP[lnRi]; lnRi++; setTimeout(function(){ lnKPush(c1, rp); }, 1000); }
+      if(lnRi < LNREP.length){ lnRi = LNREP.length; lnBusy = true; lnKSeq(c1, LNREP, 0, 1000); }
       else if(!lnFin && lnPos(v)){ lnFin = true; lnBusy = true; lnKSeq(c1, LNFIN, 0, 1000); }
     }
   }
