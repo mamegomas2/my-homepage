@@ -2478,7 +2478,14 @@ window.__game={S:function(){return S;},step:function(n){for(var i=0;i<(n||1);i++
 </script>
 <script>
 (function(){
-  var PASSWORD = "1216yukishonen";
+  var PASSWORD = "happybirthday";
+  /* 허용 목록: 대소문자·띄어쓰기·특수문자 무시, 꾸밈 글자(𝗁𝖺𝗉𝗉𝗒)·전각 글자도 일반 글자로 바꿔서 비교 */
+  var PW_OK = ["happybirthday","pwhappybirthday","hbd","생일축하해","happybday","해피버스데이","해피벌스데이","해피버쓰데이","해피벌쓰데이","해피버스데이","ハッピーバースデー","ハッピーバースデイ","ハッピーバースデ","ハッピーバースディ"];
+  function norm(v){
+    var t = String(v);
+    try{ t = t.normalize("NFKC"); }catch(e){}
+    return t.toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\uac00-\ud7a3]+/g, "");
+  }
   var OPEN_ANY = false; /* true: 아무 비밀번호나 입력해도 입장. 실제 비밀번호로 되돌리려면 false */
   var gate = document.getElementById("gate");
   var form = document.getElementById("gateForm");
@@ -2493,7 +2500,7 @@ window.__game={S:function(){return S;},step:function(n){for(var i=0;i<(n||1);i++
   /* 비밀번호 확인 */
   form.addEventListener("submit", function(e){
     e.preventDefault();
-    if(OPEN_ANY || input.value.trim() === PASSWORD){
+    if(OPEN_ANY || PW_OK.indexOf(norm(input.value)) >= 0){
       input.blur();
       gate.classList.add("hide");
       stage.classList.add("show");
