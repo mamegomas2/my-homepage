@@ -6585,11 +6585,11 @@ MR認定 継続研修（今年度分）
       if(it === "T"){
         var ty = null;
         if(lnKShow(c1)){ var ms3 = lnEl.querySelector("#lnMs"); ty = document.createElement("div"); ty.className = "ln-m ln-ty"; ty.innerHTML = '<div class="av sp"></div><div class="col"><div class="bb"><div class="bu"><i></i><i></i><i></i></div></div></div>'; ms3.appendChild(ty); ms3.scrollTop = ms3.scrollHeight; }
-        setTimeout(function(){ if(ty && ty.parentNode) ty.parentNode.removeChild(ty); if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, 150); else lnBusy = false; }, 1300);
+        setTimeout(function(){ if(ty && ty.parentNode) ty.parentNode.removeChild(ty); if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, 0); else lnBusy = false; }, 1500);
         return;
       }
       lnKPush(c1, it);
-      if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, LNSLOW.indexOf(it[0]) >= 0 ? 2200 : (it[0].length > 8 ? 1500 : 1100)); else lnBusy = false;
+      if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, LNSLOW.indexOf(it[0]) >= 0 ? 1500 : 1100); else lnBusy = false;
     }, wait);
   }
   lnEl.addEventListener("click", function(e){
