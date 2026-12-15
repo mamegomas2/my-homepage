@@ -6571,6 +6571,7 @@ MR認定 継続研修（今年度分）
     var K = /[^a-z0-9\u3040-\u30ff\u3131-\u318e\uac00-\ud7a3\u4e00-\u9fff]+/g;
     return LNSOLO.indexOf(t2.replace(K, "")) >= 0 || LNSOLO.indexOf(o2.replace(K, "")) >= 0;
   }
+  var LNSLOW = ["わたしのイベント、かんどうした？", "いざ言われると、ちょっとはずかしいね", "あ、そうだ、ケーキも用意したんだ", "じゃあ、ケーキたべに行こ！"]; /* 이 줄들은 다음 답장까지 읽을 시간을 더 준다 */
   function lnKShow(c1){ var rm1 = lnEl.querySelector("#lnRm"); return lnCur === c1 && rm1.classList.contains("show"); }
   function lnKPush(c1, rp){
     c1.m.push(["2026-12-16", "12:00", "koyu", rp[0]]); LNT.koyu[c1.m.length - 1] = rp[1];
@@ -6588,7 +6589,7 @@ MR認定 継続研修（今年度分）
         return;
       }
       lnKPush(c1, it);
-      if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, it[0].length > 8 ? 1100 : 800); else lnBusy = false;
+      if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, LNSLOW.indexOf(it[0]) >= 0 ? 2200 : (it[0].length > 8 ? 1500 : 1100)); else lnBusy = false;
     }, wait);
   }
   lnEl.addEventListener("click", function(e){
