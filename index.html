@@ -1099,6 +1099,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:v
 .ln-m.me .bb{flex-direction:row-reverse}
 .ln-m .bu{padding:7px 10px;border-radius:15px;background:#fff;font-size:11.5px;line-height:1.45;word-break:break-all;white-space:pre-wrap;box-shadow:0 .5px 1px rgba(0,0,0,.08)}
 .ln-m.me .bu{background:#8fe05a}
+.ln-ty .bu{display:flex;gap:4px;padding:11px 12px}.ln-ty .bu i{width:5px;height:5px;border-radius:50%;background:#9aa0ad;animation:lnty 1s ease-in-out infinite}.ln-ty .bu i:nth-child(2){animation-delay:.15s}.ln-ty .bu i:nth-child(3){animation-delay:.3s}@keyframes lnty{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-2px)}}
 .ln-m .tm{font-size:8px;color:#2d3d57;line-height:1.25;flex:none;white-space:nowrap}
 .ln-m.me .tm{text-align:right}
 .ln-stp{width:74px;height:74px;border-radius:50%;background:#fff3c4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:#6a5522;font-weight:700;gap:1px}
@@ -6551,6 +6552,44 @@ MR認定 継続研修（今年度分）
     var t = lnEl.querySelector("#lnTx"), v = t.value.trim(); if(!v || !lnCur) return;
     lnCur.m.push(["2026-12-16", "12:00", "me", v, 1]); t.value = "";
     var ms = lnEl.querySelector("#lnMs"); ms.innerHTML = lnRoom(lnCur); ms.scrollTop = ms.scrollHeight;
+    /* こゆ: 메시지를 보낼 때마다 답장 4개가 순서대로 하나씩 오고, 그 뒤에 긍정 반응(감동/고마워/사랑해 등)을 보내면 마지막 장면이 한 번 나온다 */
+    if(lnCur.id === "koyu" && !lnBusy){
+      var c1 = lnCur;
+      if(lnRi < LNREP.length){ var rp = LNREP[lnRi]; lnRi++; setTimeout(function(){ lnKPush(c1, rp); }, 1000); }
+      else if(!lnFin && lnPos(v)){ lnFin = true; lnBusy = true; lnKSeq(c1, LNFIN, 0, 1000); }
+    }
+  }
+  var LNREP = [["うわっ、おへんじはやい！", "우왓, 답장 빨라!"], ["それでそれで？", "그래서 그래서?"], ["わたしのイベント、かんどうした？", "내 이벤트, 감동 받았어?"], ["いっしょうけんめい考えたんだよ！", "열심히 고민했다구!"]], lnRi = 0, lnFin = false, lnBusy = false;
+  var LNFIN = [["(〃ω〃)", "(〃ω〃)"], ["なんか", "뭔가"], ["いざ言われると、ちょっとはずかしいね", "막상 들으니까 조금 부끄럽네"], ["えへへ", "헤헤"], ["でも、すっごくうれしい！", "그래도 엄청 기뻐!"], "T", ["あ、そうだ、ケーキも用意したんだ", "아 맞다, 케이크도 준비했어"], ["じゃあ、ケーキたべに行こ！", "이제 케이크 먹으러 가자!"], ["おたんじょうびほんとにおめでとう、にいさん🤍", "생일 정말 축하해, 오빠🤍"]];
+  var LNPOS = /감동|고마|고맙|감사|대단|좋아|좋았|좋은|좋네|좋더|좋다|좋겠|사랑|최고|행복|기뻐|기쁘|기뻤|귀여|귀엽|예뻐|예쁘|예뻤|이뻐|이쁘|멋져|멋지|멋졌|짱|울컥|울었|울뻔|눈물|울것|마음에들|마음에쏙|맘에들|맘에쏙|설레|설렜|두근|심쿵|완벽|천재|역시|수고|고생|기특|대견|잘했|잘한|잘해|쓰담|토닥|느껴졌|느껴져|전해졌|전해져|덕분|완전|엄청|대박|소름|찡|뭉클|벅차|벅찼|감격|황홀|사랑스|러블리|보고싶|안아줄|안아주|헤헤|히히|호호|하하|우와|우왕|꺄|꺅|앗싸|야호|ㅠ|ㅜ|ㅎㅎ|ㅋㅋ|힐링|따뜻|포근|든든|뿌듯|만족|흡족|센스|정성|진심|열심히했|애썼|애쓴|노력|귀염|고민해줘|챙겨줘|생각해줘|준비해줘|해줘서|줘서|感動|かんどう|ありがと|あざ|有難|感謝|かんしゃ|すごい|すごく|すご|凄|好き|すき|大好き|だいすき|愛|あいし|うれし|嬉|最高|さいこう|かわい|可愛|素敵|すてき|しあわせ|幸せ|泣|なきそう|ないた|ないちゃ|なみだ|涙|うるっ|うるう|ほろっ|ぐっと|きゅん|キュン|ドキドキ|どきどき|胸がいっぱい|むねがいっぱい|胸いっぱい|よかった|良かった|いいね|いいよ|いいな|いいじゃん|気に入|きにいっ|さすが|流石|完璧|かんぺき|天才|てんさい|えらい|偉い|がんばった|頑張った|がんばって|頑張って|よくやった|お疲れ|おつかれ|よしよし|伝わ|つたわ|もちろん|当然|あたりまえ|当たり前|めっちゃ|やばい|ヤバい|神|最強|感激|かんげき|胸熱|ほっこり|あったか|癒|いやされ|やった|わーい|わあ|わぁ|イェーイ|ふふ|えへ|へへ|にこ|笑|ありがたい|助かる|たすかる|頼もしい|たのもしい|一生懸命|いっしょうけんめい|考えてくれ|用意してくれ|準備してくれ|thank|thx|love|luv|great|awesome|amazing|touch|moved|cried|tear|happy|glad|nice|best|perfect|wow|cute|sweet|proud|yay|ily|lovely|adorable|precious|blessed|grateful|appreciate|♡|♥|❤|🤍|💕|💖|💗|💓|💞|💝|❣|🥹|😭|🥰|😍|😊|☺|🥺|✨|🎉|👏|🥳|😆|😄|👍|🙏|🫶|🤗|💐|🎂|🍰|<3|\^_\^|\^\^|:\)|;\)|w{2,}/, LNNEG = /않|아니|싫|별로|안(?:좋|감동|대단|고마|고맙|사랑|설레|느껴|기쁘|기뻐|행복|귀엽|예쁘|예뻐|멋)|없|ない(?![てたち])|じゃな|嫌|やだ|いやだ|いやや|\bno\b|\bnot\b|don'?t|isn'?t|never/;
+  var LNSOLO = ["응","응응","웅","웅웅","으응","네","넹","넵","예","옙","그럼","그럼요","그렇지","당연","당연하지","당연하죠","물론","물론이지","물론이죠","ㅇㅇ","ㅇㅋ","오케이","오케","굿","굳","굿굿","와","와아","우와","오","오오","헐","대박","うん","うんうん","ええ","はい","はーい","もちろん","当然","そう","そうだね","ok","okay","yes","yeah","yep","yup","sure","wow","yay","ty","thx","nice","good","cool"];
+  function lnPos(v){
+    var o = String(v).toLowerCase(), t = o; try{ t = o.normalize("NFKC"); }catch(e){}
+    var t2 = t.replace(/\s+/g, ""), o2 = o.replace(/\s+/g, ""), tn = t2.replace(/(いい|すごい|かわいい|えらい|最高|素敵|すてき|さいこう)じゃない/g, "$1");
+    if(LNNEG.test(tn) || /\bno\b|\bnot\b|don'?t|isn'?t|never/.test(t)) return false;
+    if(LNPOS.test(t2) || LNPOS.test(o2)) return true;
+    var K = /[^a-z0-9\u3040-\u30ff\u3131-\u318e\uac00-\ud7a3\u4e00-\u9fff]+/g;
+    return LNSOLO.indexOf(t2.replace(K, "")) >= 0 || LNSOLO.indexOf(o2.replace(K, "")) >= 0;
+  }
+  function lnKShow(c1){ var rm1 = lnEl.querySelector("#lnRm"); return lnCur === c1 && rm1.classList.contains("show"); }
+  function lnKPush(c1, rp){
+    c1.m.push(["2026-12-16", "12:00", "koyu", rp[0]]); LNT.koyu[c1.m.length - 1] = rp[1];
+    if(lnKShow(c1)){ var ms2 = lnEl.querySelector("#lnMs"); ms2.innerHTML = lnRoom(c1); ms2.scrollTop = ms2.scrollHeight; }
+    else { c1.u = (c1.u || 0) + 1; }
+    lnDraw();
+  }
+  function lnKSeq(c1, seq, k, wait){
+    setTimeout(function(){
+      var it = seq[k];
+      if(it === "T"){
+        var ty = null;
+        if(lnKShow(c1)){ var ms3 = lnEl.querySelector("#lnMs"); ty = document.createElement("div"); ty.className = "ln-m ln-ty"; ty.innerHTML = '<div class="av sp"></div><div class="col"><div class="bb"><div class="bu"><i></i><i></i><i></i></div></div></div>'; ms3.appendChild(ty); ms3.scrollTop = ms3.scrollHeight; }
+        setTimeout(function(){ if(ty && ty.parentNode) ty.parentNode.removeChild(ty); if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, 150); else lnBusy = false; }, 1300);
+        return;
+      }
+      lnKPush(c1, it);
+      if(k + 1 < seq.length) lnKSeq(c1, seq, k + 1, it[0].length > 8 ? 1100 : 800); else lnBusy = false;
+    }, wait);
   }
   lnEl.addEventListener("click", function(e){
     var t;
