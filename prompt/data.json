@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxt45ddcgl0u",
+   "title": "아이돌 천사",
+   "cat": "의상",
+   "comment": "별게 다 있죠",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "white idol costume, short dress, frilled skirt, tiered skirt, sequins, ribbon on waist, \noff shoulder sleeves, frilled sleeves, \nwhite boots, frilled socks, \nstar hair ornament, hair ribbon, \n2::small angel wings on back, sparkling wings::, \nhalo, holding microphone, stage lights, sparkles, cheerful"
+    }
+   ],
+   "created": 1797605915376,
+   "updated": 1797605915376,
+   "img": "img/mxt45ddhxxhf.jpg",
+   "thumb": "img/mxt45ddhxxhf_t.jpg"
+  },
+  {
    "id": "mxt3kcywljg4",
    "title": "흉길라라",
    "cat": "2인",
