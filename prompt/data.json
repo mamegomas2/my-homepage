@@ -121,7 +121,7 @@
    "id": "mxsjgl4f05w9",
    "title": "캐릭터 시트 콜라주",
    "cat": "1인",
-   "comment": "",
+   "comment": "메인 상반신 + 상체 샷 + 스디 모음",
    "blocks": [
     {
      "label": "프롬프트",
@@ -129,7 +129,7 @@
     }
    ],
    "created": 1797571166703,
-   "updated": 1797572174379,
+   "updated": 1797596512474,
    "img": "img/mxsk26ngodwv.jpg",
    "thumb": "img/mxsk26ngodwv_t.jpg"
   }
