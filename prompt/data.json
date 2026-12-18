@@ -4,5 +4,24 @@
   "2인",
   "의상"
  ],
- "posts": []
+ "posts": [
+  {
+   "id": "mxsjgl4f05w9",
+   "title": "시트 콜라주",
+   "cat": "1인",
+   "tags": [
+    "콜라주"
+   ],
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "2::multiple views, collage, character sheet, cowboy shot in center, large main character, thighs up, upper body inset on lower left, chibi inset, chibi comic panels on right::, white background, simple background, pastel colors, sketchy lineart, halftone dots, manga style panels, scattered objects, small doodles, stars, ribbon, sparkles, cute, slice of life, 0.5::dynamic pose::,"
+    }
+   ],
+   "created": 1797571166703,
+   "updated": 1797571166703,
+   "img": "img/mxsjgl4gwj6g.jpg",
+   "thumb": "img/mxsjgl4gwj6g_t.jpg"
+  }
+ ]
 }
