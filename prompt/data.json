@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsyggleog7k",
+   "title": "고딕 타락 천사",
+   "cat": "의상",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "black and white dress, frilled dress, layered frills, lace trim, corset, \nlong sleeves, frilled cuffs, \nfrilled collar, black choker, cross necklace, \nblack lace gloves, \n2::small black angel wings, feathered wings, torn wings::, \nbroken halo, dark halo, gothic, melancholic, elegant"
+    }
+   ],
+   "created": 1797596355074,
+   "updated": 1797596355074,
+   "img": "img/mxsygglebi0a.jpg",
+   "thumb": "img/mxsygglebi0a_t.jpg"
+  },
+  {
    "id": "mxsyfinijrv8",
    "title": "귀욤 악마",
    "cat": "의상",
