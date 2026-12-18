@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt35o1fgi19",
+   "title": "밤바다 불꽃놀이",
+   "cat": "2인",
+   "comment": "여캐 쪽 의상/표정 전부 지정되어 있으니 원하시는 대로 수정해서 사용해 주세요",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "summer festival, night, fireworks, aerial fireworks, colorful fireworks in sky,\nwaterfront, sea, shore, city lights in distance, mountains in background,\nlight reflections on water, starry sky,\nsparkles, glowing particles,\ncouple, standing side by side,\nsummer, festive, romantic"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "black yukata, dark obi,\nholding sparkler, sparkler in hand,\nlooking at sparkler, gentle smile,\nstanding close to girl"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "cute yukata, white yukata, pink floral print, goldfish print,\nlarge obi bow, pink obi,\nupdo, hair up, hair bun,\nfloral hair ornament, kanzashi,\nholding sparkler, sparkler in hand,\nlooking at sparkler, happy, smile"
+    }
+   ],
+   "created": 1797604249587,
+   "updated": 1797604249587,
+   "img": "img/mxt35o1fby8u.jpg",
+   "thumb": "img/mxt35o1fby8u_t.jpg"
+  },
+  {
    "id": "mxt32hdvjshh",
    "title": "웨딩 야반도주",
    "cat": "2인",
