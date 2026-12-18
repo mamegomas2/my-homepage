@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt2yxyvflb8",
+   "title": "발렌타인",
+   "cat": "2인",
+   "comment": "페어 색감 맞춰서 테마 색 바꾸면 예쁩니다 \nex) 연분홍, 민트 등",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "indoors, room, pink wallpaper, polka dot wallpaper, white window frames, wooden floor, pillows, heart balloons, red heart balloons, pink heart balloons, foil balloons, scattered heart confetti, red heart petals on floor, valentine, sweet, cute, red and black theme, couple, sitting on floor, sitting close together, heads together, from below, -2::ita bag, bag, plushie, nui, chibi figure::,"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "sitting on floor, legs to side, leaning on boy, \nholding heart lollipop, red lollipop, lollipop near face, looking at viewer, \nmatching outfits, white collared shirt, black jacket, \nred necktie, \nwhite frilled apron, red heart print apron, \nblack skirt, frilled skirt, \nmaid headdress, \nwhite frilled socks, ankle strap shoes, black mary janes"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "sitting on floor, knee up, leaning on girl, \nholding heart balloon on stick, red heart balloon, \nlooking at viewer, \nmatching outfits, white collared shirt, black jacket, \nred necktie, red heart brooch, \nblack pants, chain, \nblack shoes, parted bangs,"
+    }
+   ],
+   "created": 1797603935863,
+   "updated": 1797603935863,
+   "img": "img/mxt2yxyv7272.jpg",
+   "thumb": "img/mxt2yxyv7272_t.jpg"
+  },
+  {
    "id": "mxt2pbp4lk0s",
    "title": "trick or treat",
    "cat": "2인",
