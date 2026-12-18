@@ -6,6 +6,26 @@
  ],
  "posts": [
   {
+   "id": "mxt2hcnta0hi",
+   "title": "책장 사이로",
+   "cat": "1인",
+   "comment": "도서관에서 책장 사이로 . . .",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "library, bookshelf, \n2::looking through bookshelf, view through gap between books, peeking through books::, \nbooks in foreground, blurry foreground, depth of field, \nrows of books, bookshelves in background, \nsunlight through window, light rays, dust particles, \nindoors,"
+    },
+    {
+     "label": "캐릭터(공용, 의상x)",
+     "text": "upper body, \nstanding behind bookshelf, \npulling book from shelf, holding book, \n2::looking at viewer, eye contact::"
+    }
+   ],
+   "created": 1797603115097,
+   "updated": 1797603115097,
+   "img": "img/mxt2hcntaek9.jpg",
+   "thumb": "img/mxt2hcntaek9_t.jpg"
+  },
+  {
    "id": "mxt2erec9pgj",
    "title": "이 푸딩 내 거지 응 네 거야",
    "cat": "1인",
