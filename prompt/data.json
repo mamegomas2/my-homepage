@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxt2l7t244o7",
+   "title": "분홍 토끼 잠옷",
+   "cat": "의상",
+   "comment": "글자 프롬프트\n\n2::cute lettering, hand-drawn text, rounded font, bubble letters, \nText: ::",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "fluffy pajamas, rabbit hood, hood up, rabbit ears on hood, long sleeves, sleeves past wrists, fluffy shorts, fluffy socks, holding pillow"
+    }
+   ],
+   "created": 1797603295430,
+   "updated": 1797603295430,
+   "img": "img/mxt2l7t2377g.jpg",
+   "thumb": "img/mxt2l7t2377g_t.jpg"
+  },
+  {
    "id": "mxt2hcnta0hi",
    "title": "책장 사이로",
    "cat": "1인",
