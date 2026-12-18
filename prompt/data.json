@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt32hdvjshh",
+   "title": "웨딩 야반도주",
+   "cat": "2인",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "night, road, highway, overpass, steel bridge structure,\ncar headlights in background, car behind,\nlight streaks, red and blue lights,\nflying petals, scattered flower petals, wind,\ncouple, holding hands, running,\nrunaway bride, escape, carefree, joyful, dynamic pose, motion blur"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "black tuxedo, open jacket, wedding suit, white dress shirt,\nloosening necktie, pulling necktie off,\nrunning, holding girl's hand,\nlooking back at girl, smile, hair blowing in wind"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "wedding dress, flowing dress, long skirt,\nwhite elbow gloves, choker,\nbarefoot, throwing shoes, high heels in air,\narm raised, running, holding boy's hand,\nlaughing, closed eyes, open mouth, messy hair, hair blowing in wind"
+    }
+   ],
+   "created": 1797604100996,
+   "updated": 1797604100996,
+   "img": "img/mxt32hdwp6hj.jpg",
+   "thumb": "img/mxt32hdwp6hj_t.jpg"
+  },
+  {
    "id": "mxt2yxyvflb8",
    "title": "발렌타인",
    "cat": "2인",
