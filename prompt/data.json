@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsyfinijrv8",
+   "title": "귀욤 악마",
+   "cat": "의상",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "black dress, short dress, frilled dress, layered frills, puffy skirt, lace trim, \npuffy short sleeves, frilled sleeves, \nfrilled collar, red neck ribbon, pom pom (clothes), \nblack elbow gloves, frilled gloves, \nheart hair ornament, hair ribbon, \n2::small demon wings on back, small bat wings, devil horns::, devil tail, \nlittle devil, mischievous, cute"
+    }
+   ],
+   "created": 1797596311086,
+   "updated": 1797596311086,
+   "img": "img/mxsyfinjjne2.jpg",
+   "thumb": "img/mxsyfinjjne2_t.jpg"
+  },
+  {
    "id": "mxsydjx3a9vd",
    "title": "롱 드레스 악마",
    "cat": "의상",
