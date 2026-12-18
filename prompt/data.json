@@ -7,7 +7,7 @@
  "posts": [
   {
    "id": "mxsjgl4f05w9",
-   "title": "시트 콜라주",
+   "title": "캐릭터 시트 콜라주",
    "cat": "1인",
    "tags": [],
    "blocks": [
@@ -17,7 +17,7 @@
     }
    ],
    "created": 1797571166703,
-   "updated": 1797571210291,
+   "updated": 1797571222971,
    "img": "img/mxsjgl4gwj6g.jpg",
    "thumb": "img/mxsjgl4gwj6g_t.jpg"
   }
