@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt28xi8wq4w",
+   "title": "남친 수박 깨는 중에 촬영 ♡",
+   "cat": "2인",
+   "comment": "바다에서 수박 깨기\n근데 이제 남자만 열심히 하고 여자: ^_^v\n참고로 여캐 쪽 수영복은 큐트/프릴 태그 달려있으니 자유롭게 수정해 주세요",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "beach, sandy beach, ocean, waves, blue sky, clouds, \nsummer, daytime, bright sunlight, \n2::camera viewfinder, recording screen, camcorder ui, focus frame, corner brackets, red recording dot::, girl in foreground, boy in background, \nsuikawari, watermelon on sand, \nbeach towel, beach ball, selfie, pov, \n\n\nText: REC"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "full body, in background, \nswim trunks, shirtless, \nwhite blindfold, \nholding wooden stick, raising stick, about to swing, \nwalking on sand, swing to watermelon"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "upper body, close-up, \nselfie, v, peace sign, \nlooking at viewer, \ncute swimsuit, frilled swimsuit"
+    }
+   ],
+   "created": 1797602722208,
+   "updated": 1797602722208,
+   "img": "img/mxt28xi8m4ha.jpg",
+   "thumb": "img/mxt28xi8m4ha_t.jpg"
+  },
+  {
    "id": "mxt25ew87sfi",
    "title": "케이크 위 치비 2인",
    "cat": "2인",
