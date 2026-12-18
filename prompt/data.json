@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsydjx3a9vd",
+   "title": "롱 드레스 악마",
+   "cat": "의상",
+   "comment": "덜 귀엽습니다",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "dark charcoal dress, long dress, long skirt, flowing skirt, layered frills, dark grey lace trim, \npuffy short sleeves, frilled sleeves, \nfrilled collar, deep rose neck ribbon, \ncharcoal elbow gloves, \ndusty rose hair ornament, hair ribbon, \n2::demon wings on back, dark grey bat wings, small black devil horns::, devil tail, \ndemon, muted colors, soft colors, elegant, mysterious"
+    }
+   ],
+   "created": 1797596219415,
+   "updated": 1797596219415,
+   "img": "img/mxsydjx3ysca.jpg",
+   "thumb": "img/mxsydjx3ysca_t.jpg"
+  },
+  {
    "id": "mxsybm82s8p0",
    "title": "롱 드레스 천사",
    "cat": "의상",
