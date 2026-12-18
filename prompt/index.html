@@ -28,10 +28,6 @@ header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop
 .ct.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:var(--ink)}
 .ct.edit{font-weight:500;font-size:12px;color:#a3a7ae;margin-left:auto}
 .catlab{font-size:11.5px;color:var(--mut);margin:0 0 3px;font-weight:600}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 11px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;height:28px;padding:0 12px;border-radius:14px;background:var(--chip);font-size:12.5px;color:#555;transition:.15s}
-.chip.on{background:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px;padding:16px 0 90px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:18px 14px}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
@@ -63,9 +59,10 @@ body.admin .fab{display:flex}
 .ibtn:disabled{opacity:.5}
 .sh-body{overflow-y:auto;padding:4px 18px 24px;-webkit-overflow-scrolling:touch}
 .hero{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;display:block;background:#f4f5f7;margin-bottom:14px}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.top{margin:0 0 20px}
 .dt{margin:0;font-size:18px;font-weight:700;letter-spacing:-.4px}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 14px}
-.tag{height:23px;padding:0 9px;border-radius:12px;background:var(--chip);font-size:11.5px;color:#666;display:inline-flex;align-items:center}
+.cm{margin:9px 0 0;font-size:13.5px;line-height:1.65;color:#555;white-space:pre-wrap;word-break:break-word}
 .blk{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
 .blk-h{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 13px;background:#fafafb;border-bottom:1px solid var(--line)}
 .blk-h span{font-size:12px;font-weight:600;color:#555}
@@ -103,7 +100,6 @@ label.f{display:block;font-size:12px;font-weight:600;color:#555;margin:14px 0 6p
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" size="1" placeholder="검색" autocomplete="off"></label>
   </div>
   <div class="cats" id="cats"></div>
-  <div class="chips" id="chips"></div>
 </div></header>
 <main class="wrap"><div class="grid" id="grid"></div></main>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
@@ -111,8 +107,10 @@ label.f{display:block;font-size:12px;font-weight:600;color:#555;margin:14px 0 6p
 <script>
 (function(){
 "use strict";
+  document.addEventListener("contextmenu", function(e){ if(e.target && e.target.tagName === "IMG") e.preventDefault(); });
+  document.addEventListener("dragstart", function(e){ if(e.target && e.target.tagName === "IMG") e.preventDefault(); });
 var $ = function(s){ return document.querySelector(s); };
-var posts = [], cats = [], catSel = "", tagSel = "", query = "";
+var posts = [], cats = [], catSel = "", query = "";
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function toast(t){ var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("on"); }, 1700); }
 function src(p){ return p || ""; }
@@ -124,38 +122,31 @@ function load(){
 
 /* ---------- 목록 ---------- */
 var admBtn = function(){ return ""; };
-function allTags(){ var m = {}; posts.filter(inCat).forEach(function(p){ (p.tags || []).forEach(function(t){ m[t] = (m[t] || 0) + 1; }); }); return Object.keys(m).sort(function(a, b){ return m[b] - m[a] || a.localeCompare(b); }); }
 function inCat(p){ return !catSel || p.cat === catSel; }
 function match(p){
   if(!inCat(p)) return false;
-  if(tagSel && (p.tags || []).indexOf(tagSel) < 0) return false;
   if(!query) return true;
-  var h = (p.title + " " + (p.tags || []).join(" ") + " " + (p.blocks || []).map(function(b){ return b.label + " " + b.text; }).join(" ")).toLowerCase();
+  var h = (p.title + " " + (p.comment || "") + " " + (p.cat || "") + " " + (p.blocks || []).map(function(b){ return b.label + " " + b.text; }).join(" ")).toLowerCase();
   return h.indexOf(query) >= 0;
 }
 function render(){
   if(catSel && cats.indexOf(catSel) < 0) catSel = "";
-  var tg = allTags();
-  if(tagSel && tg.indexOf(tagSel) < 0) tagSel = "";
   var ab = admBtn();
   $("#cats").innerHTML = (cats.length || ab) ? '<button class="ct' + (catSel ? "" : " on") + '" data-c="">전체</button>' + cats.map(function(c){ return '<button class="ct' + (catSel === c ? " on" : "") + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + ab : "";
   $("#cats").style.display = (cats.length || ab) ? "flex" : "none";
   $("#cats").style.marginBottom = "2px";
-  $("#chips").innerHTML = tg.length ? '<button class="chip' + (tagSel ? "" : " on") + '" data-t="">전체</button>' + tg.map(function(t){ return '<button class="chip' + (tagSel === t ? " on" : "") + '" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join("") : "";
-  $("#chips").style.display = tg.length ? "flex" : "none";
   var list = posts.filter(match);
   $("#grid").innerHTML = list.length ? list.map(function(p){
     var th = p.thumb ? '<img loading="lazy" src="' + esc(src(p.thumb)) + '" alt="" onerror="this.style.display=\'none\'">' : "";
     var n = (p.blocks || []).length;
-    return '<button class="card" data-id="' + esc(p.id) + '"><div class="th">' + (p.thumb ? "" : '<div class="ph">' + esc((p.title || "P").charAt(0).toUpperCase()) + '</div>') + th + (n > 1 ? '<span class="n">' + n + '칸</span>' : "") + '</div><h3>' + esc(p.title) + '</h3><p>' + esc((p.tags || []).map(function(t){ return "#" + t; }).join(" ") || " ") + '</p></button>';
+    return '<button class="card" data-id="' + esc(p.id) + '"><div class="th">' + (p.thumb ? "" : '<div class="ph">' + esc((p.title || "P").charAt(0).toUpperCase()) + '</div>') + th + (n > 1 ? '<span class="n">' + n + '칸</span>' : "") + '</div><h3>' + esc(p.title) + '</h3><p>' + esc(p.cat || " ") + '</p></button>';
   }).join("") : '<div class="empty">' + (posts.length ? "검색 결과가 없어요" : "아직 올라온 프롬프트가 없어요") + '</div>';
 }
 $("#cats").addEventListener("click", function(e){
   var b = e.target.closest(".ct"); if(!b) return;
   if(b.getAttribute("data-act") === "cats"){ if(window.openCats) window.openCats(); return; }
-  catSel = b.getAttribute("data-c"); tagSel = ""; render();
+  catSel = b.getAttribute("data-c"); render();
 });
-$("#chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if(!b) return; tagSel = b.getAttribute("data-t"); render(); });
 $("#q").addEventListener("input", function(){ query = this.value.trim().toLowerCase(); render(); });
 $("#grid").addEventListener("click", function(e){ var c = e.target.closest(".card"); if(c) openDetail(c.getAttribute("data-id")); });
 
@@ -185,9 +176,7 @@ function openDetail(id){
   var p = posts.filter(function(x){ return x.id === id; })[0]; if(!p) return;
   var h = '<div class="sh-top"><b></b><button class="ibtn" data-a="close">닫기</button></div><div class="sh-body">';
   if(p.img) h += '<img class="hero" src="' + esc(src(p.img)) + '" alt="" onerror="this.style.display=\'none\'">';
-  if(p.cat) h += '<div class="catlab">' + esc(p.cat) + '</div>';
-  h += '<h2 class="dt">' + esc(p.title) + '</h2>';
-  if((p.tags || []).length) h += '<div class="tags">' + p.tags.map(function(t){ return '<span class="tag">#' + esc(t) + '</span>'; }).join("") + '</div>';
+  h += '<div class="top">' + (p.cat ? '<div class="catlab">' + esc(p.cat) + '</div>' : "") + '<h2 class="dt">' + esc(p.title) + '</h2>' + (p.comment ? '<p class="cm">' + esc(p.comment) + '</p>' : "") + '</div>';
   (p.blocks || []).forEach(function(b, i){ h += '<div class="blk"><div class="blk-h"><span>' + esc(b.label) + '</span><button class="cp" data-cp="' + i + '">복사</button></div><pre>' + esc(b.text) + '</pre></div>'; });
   if((p.blocks || []).length > 1) h += '<button class="all" data-a="all">전체 복사</button>';
   h += '</div>';
