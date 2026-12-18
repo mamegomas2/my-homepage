@@ -6,6 +6,42 @@
  ],
  "posts": [
   {
+   "id": "mxt3kcywljg4",
+   "title": "흉길라라",
+   "cat": "2인",
+   "comment": "일본/한국 둘 다 있습니다",
+   "blocks": [
+    {
+     "label": "프롬프트(일본)",
+     "text": "dynamic angle, dynamic pose, dynamic couple pose, close-up, upper body, \n\nhatsumode, new year, shrine visit, japanese shrine, red torii, shrine grounds, stone lantern, crowd in background, silhouettes of people, red banner, nobori, winter, clear sky, cold air, daytime, soft lighting, couple, standing side by side, omikuji, fortune slip, daikyou, bad fortune, Text: 大凶"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "black kimono, haori, gray scarf, looking at girl, light smile, leaning toward girl, -2::wedding kimono::,"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "furisode, white kimono, plum blossom print, flower pattern, obi, obijime, white lace collar, hair ornament, kanzashi, plum flower hair ornament, holding omikuji, holding fortune slip, opening fortune slip, looking at fortune slip, surprised, o_o, open mouth, blush,  pout, sweatdrop, staring at fortune slip, 1::cute sad, sad face, disappointed, angry::, updo, hair up, neat hairstyle, braided updo, hair bun,\n\nspeech bubble, Text: えっ？！"
+    },
+    {
+     "label": "프롬프트(한국)",
+     "text": "seollal, korean new year, korean palace, hanok, traditional korean architecture, dancheong, giwa roof, palace gate, stone wall, palace courtyard, \ncrowd in background, silhouettes of people, \nwinter, clear sky, cold air, daytime, soft lighting, \ncouple, standing side by side, \nnew year fortune paper, fortune slip, bad fortune, Text: 대흉,"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "black hanbok, jeogori, durumagi, gray scarf, looking at girl, light smile, leaning toward girl,"
+    },
+    {
+     "label": "캐릭터",
+     "text": "white hanbok, jeogori, chima, plum blossom embroidery, flower pattern, otgoreum, dongjeong, binyeo, hair ornament, plum flower hair ornament, norigae, holding fortune slip, opening fortune slip, looking at fortune slip, surprised, o_o, open mouth, blush, pout, sweatdrop, staring at fortune slip, 1::cute sad, sad face, disappointed, angry::, updo, hair up, neat hairstyle, braided updo, hair bun, \n\nspeech bubble, Text: 음?!"
+    }
+   ],
+   "created": 1797604935080,
+   "updated": 1797604935080,
+   "img": "img/mxt3kcywb9ez.jpg",
+   "thumb": "img/mxt3kcywb9ez_t.jpg"
+  },
+  {
    "id": "mxt39s0vvr5q",
    "title": "대길라라",
    "cat": "2인",
