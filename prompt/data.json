@@ -9,7 +9,7 @@
    "id": "mxt2pbp4lk0s",
    "title": "trick or treat",
    "cat": "2인",
-   "comment": "#할로윈 의상 미포함 입니다",
+   "comment": "#할로윈 \n의상은 전부 테스트 해보진 않아서 구릴 수도 ...",
    "blocks": [
     {
      "label": "프롬프트",
@@ -22,10 +22,34 @@
     {
      "label": "캐릭터(여)",
      "text": "holding pumpkin bucket, jack-o'-lantern candy bucket,\nbucket filled with candy, candy, wrapped candy,\nholding bucket out toward viewer,\nsmile, open mouth, looking at viewer"
+    },
+    {
+     "label": "의상/드라큘라",
+     "text": "vampire costume, count dracula, black cape, high collar cape, red lining,\nvictorian suit, black vest, cravat,\nfake fangs, slicked back hair"
+    },
+    {
+     "label": "의상/프랑켄슈타인",
+     "text": "frankenstein's monster costume, bolts on neck, stitches on face,\ngreen-tinted makeup, flat top hair,\ntattered dark suit, oversized jacket,\ntorn sleeves"
+    },
+    {
+     "label": "의상/수녀",
+     "text": "nun costume, black habit, white coif, veil,\ncross necklace,\ngothic makeup, dark lipstick"
+    },
+    {
+     "label": "의상/마녀",
+     "text": "witch costume, witch hat, black dress,\nlong sleeves, cape,\nbroom, striped stockings"
+    },
+    {
+     "label": "의상/늑대인간",
+     "text": "werewolf costume, fake wolf ears, fur,\nfake claws, plaid shirt, torn clothes"
+    },
+    {
+     "label": "의상/사신",
+     "text": "grim reaper costume, black hooded cloak, hood up,\ntoy scythe, holding scythe,\nskull mask, tattered cloak"
     }
    ],
    "created": 1797603487096,
-   "updated": 1797603487096,
+   "updated": 1797603695381,
    "img": "img/mxt2pbp41cni.jpg",
    "thumb": "img/mxt2pbp41cni_t.jpg"
   },
