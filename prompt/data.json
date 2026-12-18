@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt1enhoef24",
+   "title": "네코미미 메이드 생크림 ♡",
+   "cat": "2인",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "light pink and white vertical stripes, light pink grid floor, decorative frame, \nscattered sweets, wrapped candy, chocolate bar, pretzel, \nheart symbols, heart with arrow, sparkles, small cat doodles, \nvalentine, pastel colors, cute, \nsize difference,"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "low twintails,maid, black maid dress, white frilled apron, puffy short sleeves, \ncat ear headband, \nwhite thighhighs, \nholding whisk, whipped cream on whisk, \nfinger to mouth, tasting cream, licking finger,"
+    },
+    {
+     "label": "캐릭터(남/의상x)",
+     "text": "upper body, close-up, \nwhipped cream on head, \n::flustered, embarrassed, full-face blush::, \n sweatdrop, \nhand over mouth, covering mouth with hand"
+    }
+   ],
+   "created": 1797601309548,
+   "updated": 1797601309548,
+   "img": "img/mxt1enhp3fdq.jpg",
+   "thumb": "img/mxt1enhp3fdq_t.jpg"
+  },
+  {
    "id": "mxt1bilbb4xb",
    "title": "폴라로이드",
    "cat": "2인",
