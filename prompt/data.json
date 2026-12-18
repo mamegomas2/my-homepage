@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt39s0vvr5q",
+   "title": "대길라라",
+   "cat": "2인",
+   "comment": "운수 뽑기 한국 ver",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "dynamic angle, dynamic pose, dynamic couple pose, close-up, upper body, \n\nseollal, korean new year, korean palace, hanok, traditional korean architecture, dancheong, giwa roof, palace gate, stone wall, palace courtyard, crowd in background, silhouettes of people, winter, clear sky, cold air, daytime, soft lighting, couple, standing side by side, fortune paper, fortune slip, 2::Text: 대길::"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "2::black male hanbok, jeogori, durumagi, otgoreum::, 2::fur-lined durumagi, fur collar, thick fabric::, looking at girl, light smile, leaning toward girl, -2::wedding hanbok, kimono, haori::,  fur muffler,"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "white hanbok, jeogori, chima, otgoreum, red ribbon, dongjeong, plum blossom embroidery, 2::baeja, fur-trimmed vest, fur trim::, jobawi, binyeo, hair ornament, norigae, holding fortune slip, opening fortune slip, looking at fortune slip, fur muffler, fur earmuffs, fluffy earmuffs, smile,"
+    }
+   ],
+   "created": 1797604441375,
+   "updated": 1797604441375,
+   "img": "img/mxt39s0vbmjq.jpg",
+   "thumb": "img/mxt39s0vbmjq_t.jpg"
+  },
+  {
    "id": "mxt35o1fgi19",
    "title": "밤바다 불꽃놀이",
    "cat": "2인",
