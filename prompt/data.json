@@ -6,6 +6,26 @@
  ],
  "posts": [
   {
+   "id": "mxt21vl7y5h1",
+   "title": "케이크 위 치비",
+   "cat": "1인",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "white background, simple background,soft colors, \n2::chibi, minigirl, size difference, tiny characters with giant desserts::, \n2::giant strawberry shortcake, slice of shortcake, sponge cake layers, whipped cream frosting, sliced strawberries in cream layers, strawberry on top::, \npink jelly pudding, pudding in glass dessert cup, strawberry on top, whipped cream on top, \ngiant fork, lace doily, \npink ribbon, ribbon bow, small white wings, \nstrawberries, cute, sweet,\n2::pale colors, washed-out colors, desaturated, low saturation, faded colors::, whitish tone, milky colors, light pastel, high key lighting, airy, soft watercolor"
+    },
+    {
+     "label": "캐릭터",
+     "text": "2::chibi::, full body, \n2::sitting on cake, sitting on top of cake::, legs dangling over edge, hands on cake, \nwhite bow, hairband, white dress, frilled dress, white socks, \nstrawberry hat, mini strawberry hat, \nsmall white wings on back"
+    }
+   ],
+   "created": 1797602393131,
+   "updated": 1797602393131,
+   "img": "img/mxt21vl7uvv6.jpg",
+   "thumb": "img/mxt21vl7uvv6_t.jpg"
+  },
+  {
    "id": "mxt1znb8hoqo",
    "title": "꽃집 단독",
    "cat": "1인",
