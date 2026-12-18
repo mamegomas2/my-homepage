@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt1bilbb4xb",
+   "title": "폴라로이드",
+   "cat": "2인",
+   "comment": "페어에 맞게 오브젝트 수정하시면 예쁩니다",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "3::still life, photo (object), polaroid photo on table, couple inside polaroid, picture-in-picture, photo of people::, \nfrom above, flat lay, white table, white polaroid border, \ncar key, white phone, old cell phone, flip phone, four-leaf clover, flower sticker, \nvintage, faded colors, soft lighting, \n\ncouple sleeping together, cuddling, bed, pillow, blanket, cozy, warm atmosphere"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "2::inside photo::, white pajamas, lying on bed, lying on side, in boy's arms, face against chest, closed eyes, sleeping, peaceful"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "2::inside photo::, black pajamas, lying on bed, lying on side, hugging girl, arms around girl, closed eyes, sleeping, peaceful"
+    }
+   ],
+   "created": 1797601163231,
+   "updated": 1797601163231,
+   "img": "img/mxt1bilb844i.jpg",
+   "thumb": "img/mxt1bilb844i_t.jpg"
+  },
+  {
    "id": "mxt18sfqvwb4",
    "title": "접시 위에서",
    "cat": "1인",
