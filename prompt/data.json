@@ -9,7 +9,7 @@
    "id": "mxsjgl4f05w9",
    "title": "캐릭터 시트 콜라주",
    "cat": "1인",
-   "tags": [],
+   "comment": "",
    "blocks": [
     {
      "label": "프롬프트",
@@ -17,9 +17,9 @@
     }
    ],
    "created": 1797571166703,
-   "updated": 1797572142711,
-   "img": "img/mxsk1i7sz0tc.jpg",
-   "thumb": "img/mxsk1i7sz0tc_t.jpg"
+   "updated": 1797572174379,
+   "img": "img/mxsk26ngodwv.jpg",
+   "thumb": "img/mxsk26ngodwv_t.jpg"
   }
  ]
 }
