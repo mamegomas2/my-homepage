@@ -6,6 +6,34 @@
  ],
  "posts": [
   {
+   "id": "mxt1znb8hoqo",
+   "title": "꽃집 단독",
+   "cat": "1인",
+   "comment": "꽃집 1인 ver",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "flower shop, florist, storefront, outdoors, \nawning, open sign, hanging plants, flower wreath on wall, \nbuckets of flowers, tin buckets, tulips, lilies, purple lilies, small blue flowers, baby's breath, \nwicker basket, \ndaytime,"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "florist, apron, white collar shirt, sleeves rolled up, standing, looking away"
+    },
+    {
+     "label": "프롬프트(로우앵글/여캐에 적합)",
+     "text": "flower shop, florist, storefront, outdoors, \nawning, open sign, hanging plants, flower wreath on wall, \nbuckets of flowers, tin buckets, tulips, orange tulips, lilies, purple lilies, small blue flowers, baby's breath, \nwicker basket, \ndaytime, \ncouple, \nlow angle, from below,"
+    },
+    {
+     "label": "캐릭터",
+     "text": "white skirt, headscarf, sitting, holding bouquet, wrapped bouquet, looking away"
+    }
+   ],
+   "created": 1797602289092,
+   "updated": 1797602289092,
+   "img": "img/mxt1znb8sgcx.jpg",
+   "thumb": "img/mxt1znb8sgcx_t.jpg"
+  },
+  {
    "id": "mxt1sjmuazat",
    "title": "꽃집 꽁냥",
    "cat": "2인",
