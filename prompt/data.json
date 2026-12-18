@@ -45,7 +45,7 @@
     },
     {
      "label": "캐릭터(남)",
-     "text": "florist, apron, white collar shirt, sleeves rolled up, wristwatch, \nleaning forward, standing, \nreaching out hand, holding girl's hand, helping girl up, \nlooking down at girl"
+     "text": "florist, apron, white collar shirt, sleeves rolled up, leaning forward, standing, \nreaching out hand, holding girl's hand, helping girl up, \nlooking down at girl"
     },
     {
      "label": "캐릭터(여)",
@@ -53,7 +53,7 @@
     }
    ],
    "created": 1797601957734,
-   "updated": 1797601957734,
+   "updated": 1797602306928,
    "img": "img/mxt1sjmujtuf.jpg",
    "thumb": "img/mxt1sjmujtuf_t.jpg"
   },
