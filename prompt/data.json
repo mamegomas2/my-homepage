@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsxs3srb8vd",
+   "title": "귀욤 천사",
+   "cat": "의상",
+   "comment": "귀여움",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "white dress, short dress, frilled dress, layered frills, puffy skirt, lace trim, \npuffy short sleeves, frilled sleeves, \nfrilled collar, neck ribbon, pom pom (clothes), \nwhite elbow gloves, frilled gloves, \nheart hair ornament, hair ribbon, \n2::small angel wings on back, small white wings, feathered wings::, \nhalo, angel, pure white, ethereal, soft glow, cute"
+    }
+   ],
+   "created": 1797595218747,
+   "updated": 1797595218747,
+   "img": "img/mxsxs3swf2fn.jpg",
+   "thumb": "img/mxsxs3swf2fn_t.jpg"
+  },
+  {
    "id": "mxsjgl4f05w9",
    "title": "캐릭터 시트 콜라주",
    "cat": "1인",
