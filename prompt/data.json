@@ -6,6 +6,26 @@
  ],
  "posts": [
   {
+   "id": "mxt1ojfxhgek",
+   "title": "자판기 앞에서",
+   "cat": "1인",
+   "comment": "베이스 two people, standing side by side, \n캐릭터 looking at another 넣으면 2인 됩니다",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "vending machines, row of vending machines, drinks on display, \nbottles, cans, \nposters on vending machine, \nindoors, \ndappled sunlight, light and shadow, \nleaning against vending machine"
+    },
+    {
+     "label": "캐릭터",
+     "text": "standing, leaning back against vending machine, \nhand in pocket, \nholding drink, drinking with straw, juice box, \nlooking away"
+    }
+   ],
+   "created": 1797601770861,
+   "updated": 1797601770861,
+   "img": "img/mxt1ojfy52os.jpg",
+   "thumb": "img/mxt1ojfy52os_t.jpg"
+  },
+  {
    "id": "mxt1i6ns7rc0",
    "title": "울먹 간호사",
    "cat": "1인",
