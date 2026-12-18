@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsybm82s8p0",
+   "title": "롱 드레스 천사",
+   "cat": "",
+   "comment": "덜 귀여운 쪽",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "white dress, long dress, long skirt, flowing skirt, layered frills, lace trim, \npuffy short sleeves, frilled sleeves, \nfrilled collar, neck ribbon, \nwhite elbow gloves, \nwhite flower hair ornament, hair ribbon, \n2::angel wings on back, white wings, feathered wings::, \nhalo, angel, pure white, ethereal, soft glow, elegant, graceful"
+    }
+   ],
+   "created": 1797596129090,
+   "updated": 1797596129090,
+   "img": "img/mxsybm835yol.jpg",
+   "thumb": "img/mxsybm835yol_t.jpg"
+  },
+  {
    "id": "mxsxs3srb8vd",
    "title": "귀욤 천사",
    "cat": "의상",
