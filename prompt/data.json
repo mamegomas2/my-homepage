@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "mxt2erec9pgj",
+   "title": "이 푸딩 내 거지 응 네 거야",
+   "cat": "1인",
+   "comment": "남자는 푸딩 넣고 여자는 꺼냅니다 \n텍스트 칸에 원하는 문구 넣어주세요",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "2::from inside refrigerator, pov from inside fridge, looking out of fridge::, \nrefrigerator shelf, fridge interior, \njars, bottles, sauce bottle, jam jar, food containers, cup noodle, \nopen fridge door, \nkitchen in background, wall clock, \nfridge light, cool light, \nindoors, 2::custard pudding in clear cup, caramel sauce at bottom, caramel layer visible through cup::,\n2::sticky note on pudding, note taped to pudding lid, black text::, \nText:"
+    },
+    {
+     "label": "캐릭터(남)",
+     "text": "upper body, leaning forward, \nreaching into fridge, 2::putting pudding into fridge, \nholding pudding cup, placing pudding on shelf, \nlooking at shelf, pudding::"
+    },
+    {
+     "label": "캐릭터(여)",
+     "text": "upper body, standing in front of open fridge, \n2::holding pudding cup with both hands, pudding in hands, \nlooking at pudding::, happy smile, open mouth,"
+    }
+   ],
+   "created": 1797602994228,
+   "updated": 1797602994228,
+   "img": "img/mxt2erecloeh.jpg",
+   "thumb": "img/mxt2erecloeh_t.jpg"
+  },
+  {
    "id": "mxt28xi8wq4w",
    "title": "남친 수박 깨는 중에 촬영 ♡",
    "cat": "2인",
