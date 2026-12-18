@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "mxsyi832nr9i",
+   "title": "롭이어 토끼 메이드",
+   "cat": "의상",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "maid, short maid dress, black dress, puffy short sleeves, white cuffs, \nfrilled skirt, short skirt, puffy skirt, petticoat, \nwhite apron, frilled apron, apron pocket, \nfrilled choker, frilled collar, \n2::floppy ears, lop rabbit ears, droopy rabbit ears::, rabbit tail, \ncute"
+    }
+   ],
+   "created": 1797596437358,
+   "updated": 1797596437358,
+   "img": "img/mxsyi8321ur8.jpg",
+   "thumb": "img/mxsyi8321ur8_t.jpg"
+  },
+  {
    "id": "mxsyggleog7k",
    "title": "고딕 타락 천사",
    "cat": "의상",
