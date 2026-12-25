@@ -6,6 +6,30 @@
  ],
  "posts": [
   {
+   "id": "my2m2uw885je",
+   "title": "🐼🎋",
+   "cat": "의상",
+   "comment": "~만두 찌자~ 중국풍 의상",
+   "blocks": [
+    {
+     "label": "의상(여/헤어 포함)",
+     "text": "chinese clothes, white blouse, mandarin collar, frog buttons, \nwide sleeves, floral embroidery, black floral pattern, \nlight beige skirt, pleated skirt, layered skirt, floral embroidery on skirt, black frilled underskirt, \nthigh strap, \n\n2::low double bun, low buns, buns at nape of neck::, \n2::low twintails, twintails hanging from buns::, \n tassel hair ornament"
+    },
+    {
+     "label": "의상(남)",
+     "text": "chinese clothes, white cropped jacket, mandarin collar, frog buttons, \nwide sleeves, cuffed sleeves, floral embroidery, black floral pattern, \nlong black robe, side slit, tassel, \nsleeves rolled up"
+    },
+    {
+     "label": "프롬프트",
+     "text": "panda, bamboo, 2::bamboo steamer, dim sum steamer, holding steamer up, stacked steamers::,  small bear in steamer,"
+    }
+   ],
+   "created": 1798180226792,
+   "updated": 1798180226792,
+   "img": "img/my2m2uw9xw7g.jpg",
+   "thumb": "img/my2m2uw9xw7g_t.jpg"
+  },
+  {
    "id": "my2kqovk07uk",
    "title": "토끼 산타",
    "cat": "의상",
