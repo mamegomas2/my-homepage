@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "my2ktgp0brte",
+   "title": "키티 산타",
+   "cat": "의상",
+   "comment": "",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "2::white fluffy hood, cat ear hood, hello kitty hood, red bow on hood::, \npom pom strings, \n2::red capelet, fur-trimmed capelet, white fur collar, big red bow on chest::, pom pom, \n2::red dress, full skirt, flared skirt, white fur trim on hem, red bows on skirt::, \nwhite undershirt, long sleeves, white sleeves, fur-trimmed cuffs,"
+    }
+   ],
+   "created": 1798178108868,
+   "updated": 1798178108868,
+   "img": "img/my2ktgp0be8y.jpg",
+   "thumb": "img/my2ktgp0be8y_t.jpg"
+  },
+  {
    "id": "my2kqovk07uk",
    "title": "토끼 산타",
    "cat": "의상",
