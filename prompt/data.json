@@ -6,6 +6,22 @@
  ],
  "posts": [
   {
+   "id": "my2kqovk07uk",
+   "title": "토끼 산타",
+   "cat": "의상",
+   "comment": "토끼 케이프 산타걸",
+   "blocks": [
+    {
+     "label": "프롬프트",
+     "text": "2::red hooded capelet, rabbit ear hood, bunny ears hood, fur-trimmed hood::, \n2::white inner ear, ears facing forward, floppy ears::, \n2::short capelet, capelet ending at chest::, white fur trim, \nwhite neck ribbon, long ribbon, bow, \n2::santa costume, christmas::, \n2::red dress, white ribbon belt, waist ribbon::, \nred skirt, white fur trim on hem, \nholly embroidery, small bell ornament, pom pom,"
+    }
+   ],
+   "created": 1798177979504,
+   "updated": 1798177979504,
+   "img": "img/my2kqovk8mnu.jpg",
+   "thumb": "img/my2kqovk8mnu_t.jpg"
+  },
+  {
    "id": "mxt4c9pe0kh3",
    "title": "겨울 천사",
    "cat": "의상",
